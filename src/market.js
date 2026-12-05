@@ -1,0 +1,215 @@
+export const snapshot = {
+  BTC: { value: 42916.39522209, time: 1796484656 },
+  ETH: { value: 1309.89815849, time: 1796484656 },
+};
+export const assets = {
+  BTC: { name: "Bitcoin", step: 0.001, decimals: 3, scale: 1 },
+  ETH: { name: "Ethereum", step: 0.01, decimals: 2, scale: 3 },
+};
+export const makers = ["Kestrel", "Meridian", "Orbit"];
+export const usd = (n, digits = 2) =>
+  n.toLocaleString("en-US", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+export const compact = (n) =>
+  new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    maximumFractionDigits: 2,
+  }).format(n);
+export const utc = (t) => new Date(t * 1000).toISOString().slice(11, 16);
+const interval = 300;
+function noise(n) {
+  const wave = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+  return wave - Math.floor(wave);
+}
+function midPrice(point, symbol) {
+  const offset =
+    (symbol === "BTC" ? 1 : -1) * (1.1 + Math.sin(point.time / 83) * 0.7);
+  return Math.round(point.value * (1 + offset / 10000) * 100) / 100;
+}
+function bar(t, open, close, seed) {
+  const wick = open * (0.00019 + noise(seed) * 0.00075);
+  return {
+    t,
+    open,
+    close,
+    high: Math.max(open, close) + wick,
+    low: Math.min(open, close) - wick * 0.8,
+    volume: open * (0.14 + 15 * noise(seed + 8) ** 3),
+  };
+}
+export function marketSeries(symbol, point, previous) {
+  const end = Math.floor(point.time / interval) * interval;
+  const mid = midPrice(point, symbol);
+  const last = previous?.at(-1);
+  if (last && end >= last.t && end - last.t < 86400) {
+    const result = previous.slice();
+    if (end === last.t) {
+      result[result.length - 1] = {
+        ...last,
+        close: mid,
+        high: Math.max(last.high, mid),
+        low: Math.min(last.low, mid),
+      };
+    } else {
+      const count = (end - last.t) / interval;
+      for (let i = 1; i <= count; i++) {
+        const t = last.t + i * interval;
+        result.push(
+          bar(
+            t,
+            result.at(-1).close,
+            last.close + ((mid - last.close) * i) / count,
+            t,
+          ),
+        );
+      }
+    }
+    return result.slice(-288);
+  }
+  const series = [];
+  let close = mid;
+  for (let i = 0; i < 288; i++) {
+    const t = end - interval * i;
+    const seed = t / interval + (symbol === "BTC" ? 9 : 210);
+    const change =
+      (noise(seed) - 0.49) * 0.0037 + Math.sin(seed / 12) * 0.00048;
+    const open = close / (1 + change);
+    series.push(bar(t, open, close, seed));
+    close = open;
+  }
+  return series.reverse();
+}
+
+export function groupBars(series, minutes) {
+  const groups = [];
+  for (const bar of series) {
+    const t = Math.floor(bar.t / (minutes * 60)) * minutes * 60;
+    const prior = groups.at(-1);
+    if (prior?.t === t) {
+      prior.high = Math.max(prior.high, bar.high);
+      prior.low = Math.min(prior.low, bar.low);
+      prior.close = bar.close;
+      prior.volume += bar.volume;
+    } else groups.push({ ...bar, t });
+  }
+  return groups;
+}
+
+// Each tier adds quantity at its own price. All trading math uses cents and whole lots.
+const tiers = [
+  [
+    [0.7, 240],
+    [3.8, 530],
+    [8.6, 480],
+  ],
+  [
+    [1.4, 520],
+    [4.6, 650],
+    [9.8, 770],
+  ],
+  [
+    [2.0, 320],
+    [5.3, 740],
+    [11.3, 950],
+  ],
+];
+export function makeBook(symbol, mid) {
+  const asset = assets[symbol];
+  function levels(sign) {
+    return tiers
+      .flatMap((rows, maker) =>
+        rows.map(([bps, lots]) => ({
+          maker: makers[maker],
+          lots: lots * asset.scale,
+          cents:
+            Math.round(mid * 100) +
+            sign * Math.max(1, Math.round((mid * 100 * bps) / 10000)),
+        })),
+      )
+      .sort((a, b) => sign * (a.cents - b.cents));
+  }
+  return { buy: levels(1), sell: levels(-1) };
+}
+export function ladder(levels) {
+  const rows = [];
+  let cumulative = 0;
+  for (const { lots, cents } of levels) {
+    cumulative += lots;
+    if (rows.at(-1)?.cents === cents) {
+      rows.at(-1).lots += lots;
+      rows.at(-1).cumulative = cumulative;
+    } else rows.push({ cents, lots, cumulative });
+  }
+  return rows;
+}
+export function preview(symbol, side, input, book, mid) {
+  const { step, decimals } = assets[symbol];
+  const quantity = Number(input);
+  const lots = Math.round(quantity / step);
+  if (
+    !Number.isSafeInteger(lots) ||
+    lots <= 0 ||
+    Math.abs(lots * step - quantity) > 1e-9 ||
+    !new RegExp("^\\d*(?:\\.\\d{0," + decimals + "})?$").test(input)
+  )
+    return {
+      error:
+        "Enter a positive size in increments of " + step + " " + symbol + ".",
+    };
+  const levels = book[side];
+  let best,
+    capacity = 0;
+  for (let a = 0; a < makers.length; a++) {
+    for (let b = a + 1; b < makers.length; b++) {
+      const available = levels.filter(
+        (level) => level.maker === makers[a] || level.maker === makers[b],
+      );
+      capacity = Math.max(
+        capacity,
+        available.reduce((sum, level) => sum + level.lots, 0),
+      );
+      let left = lots,
+        cost = 0;
+      const legs = new Map();
+      for (const level of available) {
+        const take = Math.min(level.lots, left);
+        cost += take * level.cents;
+        legs.set(level.maker, (legs.get(level.maker) || 0) + take);
+        left -= take;
+        if (left === 0) break;
+      }
+      if (
+        !left &&
+        (!best || (side === "buy" ? cost < best.cost : cost > best.cost))
+      )
+        best = {
+          cost,
+          legs: [...legs].map(([maker, size]) => ({
+            maker,
+            quantity: size * step,
+          })),
+        };
+    }
+  }
+  if (!best)
+    return {
+      error:
+        "Maximum two-maker size is " +
+        (capacity * step).toFixed(decimals) +
+        " " +
+        symbol +
+        ".",
+    };
+  const average = best.cost / lots / 100;
+  const value = (best.cost * step) / 100;
+  return {
+    quantity,
+    average,
+    value,
+    fee: value * 0.0002,
+    legs: best.legs,
+    impact: ((side === "buy" ? average - mid : mid - average) / mid) * 100,
+  };
+}
