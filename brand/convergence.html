@@ -71,6 +71,55 @@
       .signal {
         fill: var(--r-signal);
       }
+      .forum-blue {
+        --on-paper: #4454cf;
+        --on-ink: #a8b6ff;
+      }
+      .forum-mulberry {
+        --on-paper: #903865;
+        --on-ink: #e6a3c4;
+      }
+      .forum-petrol {
+        --on-paper: #14677c;
+        --on-ink: #80cbdf;
+      }
+      .forum-blue .specimen svg,
+      .palette-mark {
+        fill: var(--on-paper);
+      }
+      .forum-blue .applications .signal,
+      .palette-signature .signal {
+        fill: var(--on-ink);
+      }
+      .palette-face {
+        display: grid;
+        place-items: center;
+        min-height: 160px;
+        background: var(--r-paper);
+        border: 1px solid var(--r-rule-light);
+        border-bottom: none;
+      }
+      .palette-mark {
+        width: 96px;
+        height: 96px;
+      }
+      .palette-signature {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px clamp(12px, 2vw, 22px);
+        background: var(--r-ink);
+        color: var(--on-ink);
+      }
+      .palette-signature .wordmark {
+        width: 116px;
+        height: auto;
+      }
+      .color-pair {
+        font: 12px/1.6 var(--r-mono);
+        color: var(--r-muted-light);
+        margin: 8px 0 0;
+      }
       .round-heading {
         margin-top: 50px;
         scroll-margin-top: 22px;
@@ -153,40 +202,6 @@
             d="M5 26Q6 17 13 13L31 4Q37 1 43 5L56 15Q61 19 60 26L56 48Q55 54 49 56L29 61Q23 63 18 59L7 50Q2 46 3 39Z"
           />
         </symbol>
-        <symbol id="forum" viewBox="0 0 64 64">
-          <defs>
-            <mask
-              id="forum-center"
-              maskUnits="userSpaceOnUse"
-              x="0"
-              y="0"
-              width="64"
-              height="64"
-            >
-              <rect width="64" height="64" fill="white" />
-              <circle cx="32" cy="32" r="7" fill="black" />
-            </mask>
-          </defs>
-          <g mask="url(#forum-center)">
-            <path
-              fill-rule="evenodd"
-              d="M32 15a17 17 0 1 1 0 34a17 17 0 1 1 0-34Zm0 10a7 7 0 1 0 0 14a7 7 0 1 0 0-14Z"
-            />
-            <path
-              d="M12 6C26 1 39 8 45 18C48 23 50 30 48 36L38 34C41 26 37 20 32 17C27 14 22 14 18 16Z"
-            />
-            <g transform="rotate(120 32 32)">
-              <path
-                d="M12 6C26 1 39 8 45 18C48 23 50 30 48 36L38 34C41 26 37 20 32 17C27 14 22 14 18 16Z"
-              />
-            </g>
-            <g transform="rotate(240 32 32)">
-              <path
-                d="M12 6C26 1 39 8 45 18C48 23 50 30 48 36L38 34C41 26 37 20 32 17C27 14 22 14 18 16Z"
-              />
-            </g>
-          </g>
-        </symbol>
         <symbol id="dovetail" viewBox="0 0 64 64">
           <g transform="rotate(-12 32 32)">
             <path
@@ -251,7 +266,7 @@
       <h1>Convergence studies</h1>
       <p class="intro-line">
         Ways to draw independent liquidity sources meeting at one venue.
-        <a href="#new-studies">Jump to the five new studies ↓</a>
+        <a href="#forum-colors">Forum color studies ↓</a> · <a href="#new-studies">Five more symbols ↓</a>
       </p>
       <section class="concepts" aria-label="Proposed symbols">
         <article>
@@ -330,16 +345,16 @@
             </svg>
           </div>
         </article>
-        <article>
+        <article class="forum-blue">
           <div class="specimen">
             <svg aria-label="Forum symbol" role="img" viewBox="0 0 64 64">
-              <use href="#forum" />
+              <use href="/brand/forum-ultramarine.svg#forum" />
             </svg>
           </div>
           <h2>Forum</h2>
           <p>
             Three curved approaches lead into the same ring. The open center is
-            the shared clearing venue.
+            the shared clearing venue. <a href="#forum-colors">Compare colors ↓</a>
           </p>
           <div class="applications">
             <svg
@@ -348,7 +363,7 @@
               aria-label="16 pixel icon"
               role="img"
             >
-              <use href="#forum" />
+              <use href="/brand/forum-ultramarine.svg#forum" />
             </svg>
             <svg
               class="wordmark"
@@ -357,7 +372,7 @@
               aria-label="Rivalt wordmark with Forum"
             >
               <use
-                href="#forum"
+                href="/brand/forum-ultramarine.svg#forum"
                 x="0"
                 y="0"
                 width="48"
@@ -369,6 +384,59 @@
           </div>
         </article>
       </section>
+      <h2 class="round-heading" id="forum-colors">Forum in color</h2>
+      <p>The mark on Paper, with its wordmark and a 16 px icon on Ink.</p>
+      <section class="concepts" aria-labelledby="forum-colors">
+        <article class="forum-blue">
+          <div class="palette-face">
+            <svg class="palette-mark" aria-hidden="true" viewBox="0 0 64 64">
+              <use href="/brand/forum-ultramarine.svg#forum" />
+            </svg>
+          </div>
+          <div class="palette-signature" aria-hidden="true">
+            <svg class="wordmark" viewBox="0 0 212 48">
+              <use href="/brand/forum-ultramarine.svg#forum" width="48" height="48" class="signal" />
+              <use href="#lettering" />
+            </svg>
+            <svg class="small-icon" viewBox="0 0 64 64"><use href="/brand/forum-ultramarine.svg#forum" /></svg>
+          </div>
+          <h3>Ultramarine</h3>
+          <div class="color-pair">On Paper #4454CF · On Ink #A8B6FF</div>
+        </article>
+        <article class="forum-mulberry">
+          <div class="palette-face">
+            <svg class="palette-mark" aria-hidden="true" viewBox="0 0 64 64">
+              <use href="/brand/forum-ultramarine.svg#forum" />
+            </svg>
+          </div>
+          <div class="palette-signature" aria-hidden="true">
+            <svg class="wordmark" viewBox="0 0 212 48">
+              <use href="/brand/forum-ultramarine.svg#forum" width="48" height="48" class="signal" />
+              <use href="#lettering" />
+            </svg>
+            <svg class="small-icon" viewBox="0 0 64 64"><use href="/brand/forum-ultramarine.svg#forum" /></svg>
+          </div>
+          <h3>Mulberry</h3>
+          <div class="color-pair">On Paper #903865 · On Ink #E6A3C4</div>
+        </article>
+        <article class="forum-petrol">
+          <div class="palette-face">
+            <svg class="palette-mark" aria-hidden="true" viewBox="0 0 64 64">
+              <use href="/brand/forum-ultramarine.svg#forum" />
+            </svg>
+          </div>
+          <div class="palette-signature" aria-hidden="true">
+            <svg class="wordmark" viewBox="0 0 212 48">
+              <use href="/brand/forum-ultramarine.svg#forum" width="48" height="48" class="signal" />
+              <use href="#lettering" />
+            </svg>
+            <svg class="small-icon" viewBox="0 0 64 64"><use href="/brand/forum-ultramarine.svg#forum" /></svg>
+          </div>
+          <h3>Petrol</h3>
+          <div class="color-pair">On Paper #14677C · On Ink #80CBDF</div>
+        </article>
+      </section>
+      <p><a download href="/brand/forum-ultramarine.svg">Download the ultramarine Forum mark ↓</a></p>
       <h2 class="round-heading" id="new-studies">Five more directions</h2>
       <p>
         Joinery, hardware, architecture, sound and optics offer different ways
