@@ -1,6 +1,6 @@
 # Rivalt identity
 
-The primary mark is the **Cut R**. Two bands drawn on the same diagonal form its bowl and leg. The open gap keeps the shapes distinct when the mark is reduced to a favicon. The hero takes those two bands and draws them as maker contributions to a fill. The product can use either the compact mark or the full lockup without relying on the illustration.
+The symbol is **Terrace**. Two rounded banks enclose a stepped channel. The steps echo the price levels quoted by independent makers, and the gap stays visible in one color. Pair the symbol with the Rivalt wordmark for introductions and use it alone for app icons and avatars.
 
 ## Assets
 
@@ -12,7 +12,7 @@ The [brand sheet](brand/kit.html) is available at `/brand/kit.html` on the runni
 | App icon, single-color print, partner grid | [Signal](public/brand/mark-signal.svg) · [Ink](public/brand/mark-ink.svg) · [Paper](public/brand/mark-paper.svg) | Use Ink on light materials and Paper on dark ones. Use the symbol alone at 16 px. |
 | Social or team profile | [Square avatar](public/brand/avatar.png) | Upload at 512 × 512. The inset leaves room for a circular crop. |
 
-[Design studies](design/identity-studies.svg) show two other directions for discussion. Junction describes the path of an order. Depth Stack describes the shape of liquidity. Cut R carries the Rivalt initial as well as the idea of competing routes.
+[Compare the three symbol studies](public/brand/symbol-studies.svg). Terrace uses stepped negative space. Undertow curls around an off-center eye. Pleat gathers three folded planes along one edge.
 
 ## Color and typography
 
