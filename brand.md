@@ -14,6 +14,8 @@ The [brand sheet](brand/kit.html) is available at `/brand/kit.html` on the runni
 
 [Compare the three symbol studies](public/brand/symbol-studies.svg). Terrace uses stepped negative space. Undertow curls around an off-center eye. Pleat gathers three folded planes along one edge.
 
+[Convergence studies](brand/convergence.html) explore the many-to-one brief. Estuary joins three streams into a single outlet, Assembly fits separate pieces into one silhouette, and Forum draws independent approaches into a common clearing ring.
+
 ## Color and typography
 
 [Shared CSS tokens](public/brand/tokens.css) define the palette for the website, terminal and presentation assets.
