@@ -1,0 +1,150 @@
+@import "./fonts.css";
+:root {
+  font-family: var(--r-font);
+  color: var(--r-ink);
+  background: var(--r-paper);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 900px;
+  margin: auto;
+  padding: 0 clamp(18px, 5vw, 52px) 40px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--r-rule-light);
+  padding: 22px 0;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  font-size: 14px;
+}
+a:focus-visible {
+  outline: 2px solid var(--r-rust);
+  outline-offset: 4px;
+}
+h1,
+h2 {
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+h1 {
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 560;
+  margin: 40px 0 7px;
+}
+h2 {
+  font-size: 30px;
+  margin: 0 0 15px;
+  font-weight: 580;
+}
+p {
+  color: var(--r-muted-light);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 68ch;
+}
+.intro-line {
+  margin: 0 0 36px;
+}
+section {
+  border-top: 1px solid var(--r-rule-light);
+  padding: 22px 0;
+  break-inside: avoid;
+}
+.specimens,
+.type {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+figure {
+  margin: 0;
+  min-height: 128px;
+  display: grid;
+  place-items: center;
+  padding: 25px 10px 10px;
+  border: 1px solid var(--r-rule-light);
+}
+figure img {
+  width: 145px;
+}
+figcaption {
+  align-self: end;
+}
+.reverse {
+  background: var(--r-ink);
+  color: var(--r-paper);
+  border-color: var(--r-ink);
+}
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.swatches i {
+  height: 45px;
+  background: var(--swatch);
+  border: 1px solid var(--r-rule-light);
+  display: block;
+  margin-bottom: 5px;
+}
+.swatches b,
+.swatches code {
+  display: block;
+  font-size: 12px;
+}
+code {
+  font-family: var(--r-mono);
+}
+.type strong,
+.type code {
+  font-size: clamp(18px, 3vw, 29px);
+}
+.type p {
+  margin: 5px 0;
+}
+@media (max-width: 460px) {
+  .specimens {
+    grid-template-columns: 1fr;
+  }
+  .swatches {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media print {
+  body {
+    padding: 0;
+  }
+  header a:last-child,
+  .files,
+  figcaption,
+  section > a {
+    display: none;
+  }
+  h1 {
+    margin-top: 16px;
+  }
+  section {
+    padding: 14px 0;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+}

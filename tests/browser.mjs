@@ -16,13 +16,40 @@ try {
   await page.goto(origin);
   assert.match(
     await page.getByRole("heading", { level: 1 }).textContent(),
-    /Many makers.*One trade/,
+    /Perpetuals with\s*competing makers/,
   );
   await page.evaluate(() => document.fonts.ready);
   if (process.env.SCREEN_DIR)
     await page.screenshot({
       path: process.env.SCREEN_DIR + "/rivalt-home.png",
     });
+  const sectionNav = page.getByRole("navigation", { name: "Main" });
+  for (const [label, id] of [
+    ["Liquidity", "liquidity"],
+    ["Execution", "execution"],
+    ["Risk engine", "risk"],
+    ["Markets", "markets"],
+  ]) {
+    await sectionNav.getByRole("link", { name: label, exact: true }).click();
+    assert.equal(new URL(page.url()).hash, "#" + id);
+  }
+  const example = page.locator("#execution");
+  await example.getByRole("button", { name: "0.1 BTC", exact: true }).click();
+  assert.equal(await example.locator(".allocation-row").count(), 1);
+  await example.getByRole("button", { name: "0.5 BTC", exact: true }).click();
+  assert.equal(await example.locator(".allocation-row").count(), 2);
+  await page.getByText("Local scheduling measurement").click();
+  assert.equal(await page.locator("details[open]").count(), 1);
+  await page.getByRole("link", { name: "Brand kit" }).click();
+  await page.getByRole("heading", { name: "Brand kit" }).waitFor();
+  for (const href of await page
+    .locator("a[download]")
+    .evaluateAll((links) => links.map((a) => a.href))) {
+    const res = await page.request.get(href);
+    assert.equal(res.status(), 200, href);
+    assert.doesNotMatch(res.headers()["content-type"], /text\/html/, href);
+  }
+  await page.getByRole("link", { name: "Return to site" }).click();
   await page.getByRole("link", { name: "Explore terminal" }).click();
   await page.getByRole("heading", { name: "Order intent" }).waitFor();
   const depth = page.getByRole("button", { name: "Depth", exact: true });
@@ -95,7 +122,7 @@ try {
   await fixture.getByRole("button", { name: "Connect wallet" }).waitFor();
   for (const width of [375, 768, 1280]) {
     await fixture.setViewportSize({ width, height: 850 });
-    for (const path of ["/", "/app"]) {
+    for (const path of ["/", "/brand/kit.html", "/app"]) {
       await fixture.goto(origin + path);
       await fixture.getByRole("main").waitFor();
       assert.ok(
@@ -104,7 +131,7 @@ try {
         ),
         path + " overflow at " + width,
       );
-      if (width === 375 && process.env.SCREEN_DIR)
+      if (width === 375 && path !== "/brand/kit.html" && process.env.SCREEN_DIR)
         await fixture.screenshot({
           path:
             process.env.SCREEN_DIR +

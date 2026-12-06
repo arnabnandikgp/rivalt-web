@@ -16,6 +16,7 @@ function installPrices(server) {
 }
 
 export default defineConfig({
+  build: { rollupOptions: { input: ["index.html", "brand/kit.html"] } },
   plugins: [
     {
       name: "local-oracle",

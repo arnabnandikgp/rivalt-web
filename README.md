@@ -15,3 +15,7 @@ Use Node 22.12+ or 24 LTS. Run `npm ci`, then `npm run dev`. Run `npm test` for 
 ## Vercel
 
 Import this repository with the Vite preset and the repository root as the project directory. Vercel serves the static frontend and the read-only `api/prices.js` function. The default public RPC needs no credentials. An optional server-only `SOLANA_RPC_URL` can provide a different mainnet RPC. Keep that value out of browser-prefixed environment variables. The Vite development and preview servers serve the same price handler locally.
+
+## Visual identity
+
+The [brand guide](brand.md) covers the mark, typography, color and reuse. Open `/brand/kit.html` for downloadable assets and a printable brand sheet. The sections on the landing page describe the protocol. The interactive order example uses the terminal's simulated maker curves.

@@ -13,7 +13,7 @@ function useCanvas(paint, deps) {
       canvas.height = Math.round(height * scale);
       const ctx = canvas.getContext("2d");
       ctx.scale(scale, scale);
-      paint(ctx, width, height);
+      paint(ctx, width, height, getComputedStyle(canvas));
     }
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);
@@ -25,13 +25,15 @@ function useCanvas(paint, deps) {
 
 export function Spark({ series }) {
   const ref = useCanvas(
-    (ctx, w, h) => {
+    (ctx, w, h, style) => {
+      const token = (name) => style.getPropertyValue(name).trim();
       const nums = series
         .filter((_, i) => i % 4 === 0 || i === series.length - 1)
         .map((b) => b.close);
       const low = Math.min(...nums),
         high = Math.max(...nums);
-      const color = nums.at(-1) >= nums[0] ? "#7cd3a7" : "#ec958c";
+      const color =
+        nums.at(-1) >= nums[0] ? token("--r-up-ink") : token("--r-down-ink");
       ctx.strokeStyle = color;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -57,7 +59,8 @@ export function CandleChart({ series, minutes, symbol }) {
       ? current
       : bars[Math.min(bars.length - 1, Math.floor(cursor * bars.length))];
   const ref = useCanvas(
-    (ctx, w, h) => {
+    (ctx, w, h, style) => {
+      const token = (name) => style.getPropertyValue(name).trim();
       const left = 5,
         top = 16,
         bottom = h - 25,
@@ -79,21 +82,21 @@ export function CandleChart({ series, minutes, symbol }) {
       for (let i = 0; i <= 4; i++) {
         const price = low + (spread * i) / 4,
           row = y(price);
-        line(left, row, right, row, "#30312e");
-        ctx.fillStyle = "#a8aaa2";
+        line(left, row, right, row, token("--r-rule-dark"));
+        ctx.fillStyle = token("--r-muted-dark");
         ctx.fillText(usd(price, 0), right + 7, row + 3);
       }
       for (let i = 0; i < 4; i++) {
         const index = Math.floor((i * bars.length) / 4),
           x = left + (index + 0.5) * step;
-        line(x, top, x, bottom, "#282925");
-        ctx.fillStyle = "#aaaba4";
+        line(x, top, x, bottom, token("--r-raised"));
+        ctx.fillStyle = token("--r-muted-dark");
         ctx.fillText(utc(bars[index].t), Math.max(2, x - 11), h - 7);
       }
       const maxVolume = Math.max(...bars.map((b) => b.volume));
       bars.forEach((b, i) => {
         const x = left + (i + 0.5) * step;
-        const color = b.close >= b.open ? "#79d7aa" : "#ef968c";
+        const color = b.close >= b.open ? token("--r-up") : token("--r-down");
         const bw = Math.max(1, Math.min(13, step * 0.66));
         line(x, y(b.high), x, y(b.low), color);
         ctx.fillStyle = color;
@@ -110,11 +113,11 @@ export function CandleChart({ series, minutes, symbol }) {
       });
       const lastY = y(current.close);
       ctx.setLineDash([3, 4]);
-      line(left, lastY, right, lastY, "#ce884f");
+      line(left, lastY, right, lastY, token("--r-signal-light"));
       ctx.setLineDash([]);
-      ctx.fillStyle = "#ff9a64";
+      ctx.fillStyle = token("--r-signal-light");
       ctx.fillRect(right, lastY - 9, 70, 18);
-      ctx.fillStyle = "#181410";
+      ctx.fillStyle = token("--r-ink");
       ctx.fillText(usd(current.close), right + 3, lastY + 3);
       if (cursor !== null) {
         const x =
@@ -122,7 +125,7 @@ export function CandleChart({ series, minutes, symbol }) {
           (Math.min(bars.length - 1, Math.floor(cursor * bars.length)) + 0.5) *
             step;
         ctx.setLineDash([3, 3]);
-        line(x, top, x, bottom, "#bdbbb4");
+        line(x, top, x, bottom, token("--r-muted-dark"));
         ctx.setLineDash([]);
       }
     },
