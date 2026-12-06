@@ -18,4 +18,4 @@ Import this repository with the Vite preset and the repository root as the proje
 
 ## Visual identity
 
-The [brand guide](brand.md) covers the mark, typography, color and reuse. Open `/brand/kit.html` for downloadable assets and a printable brand sheet. The sections on the landing page describe the protocol. The interactive order example uses the terminal's simulated maker curves.
+The [brand guide](brand.md) covers the mark, typography, color and reuse. Open `/brand/kit.html` for downloadable assets and a printable brand sheet. The sections on the landing page describe the protocol. The landing page illustrates four quotation interfaces, execution-time admission, isolated risk cohorts and fee-account contention. Its order example uses a deterministic 100-lot book with landing-time repricing and a signed spending limit. The terminal has its own simulated BTC and ETH curves.

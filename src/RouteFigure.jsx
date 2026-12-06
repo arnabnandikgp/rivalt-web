@@ -1,64 +1,106 @@
 import React from "react";
 
-// Interleaved edges at the outlet keep both maker contributions visible in the fill.
-function strand(index, upper) {
-  const offset = index - 13;
-  const start = (upper ? 119 : 292) + offset * 1.1;
-  const bend = upper ? 40 + offset * 3.2 : 344 - offset * 2.8;
-  const crest = upper ? 72 + offset * 3 : 250 + offset * 2.3;
-  const end = 180 + offset * 1.95 + (upper ? 0 : 0.95);
-  return `M 0 ${start} C 92 ${start}, 110 ${bend}, 184 ${crest}
-    C 256 ${crest + (upper ? 20 : -38)}, 260 ${upper ? 298 - offset * 2.1 : 78 + offset * 2.4}, 351 ${upper ? 256 - offset * 2 : 119 + offset * 2}
-    S 458 ${end}, 520 ${end} H 568`;
+// Two engraved ribbons curl towards the same outlet. The third quote is read but unused.
+function ribbonPath(line, upper) {
+  const u = line / 17;
+  const y = upper ? 59 + 30 * u : 229 + 30 * u;
+  const end = upper ? 156 + 10 * u : 168 + 8 * u;
+  return `M23 ${y} H70 C138 ${y},156 ${upper ? -8 + 70 * u : 310 - 55 * u},231 ${upper ? 87 + 44 * u : 205 - 45 * u}
+    S314 ${upper ? 207 + 35 * u : 66 + 35 * u},376 ${upper ? 187 + 18 * u : 121 + 15 * u}
+    S459 ${end},477 ${end} H523`;
 }
+
 export function RouteFigure() {
   return (
-    <figure className="route-figure">
+    <figure className="route-print">
+      <figcaption>
+        <span>Execution view</span>
+        <span>Illustrative buy · 100 lots</span>
+      </figcaption>
       <svg
-        viewBox="0 0 560 362"
+        viewBox="0 0 550 290"
         role="img"
         aria-labelledby="route-title route-desc"
       >
-        <title id="route-title">Two makers, one fill</title>
+        <title id="route-title">
+          Two maker allocations converge into one fill
+        </title>
         <desc id="route-desc">
-          Two separate bands, one vermilion and one pale green, converge at the
-          right into one market order.
+          The router reads three signed candidates. Maker A supplies 40 lots and
+          maker B supplies 60. Maker C remains available. The two selected legs
+          commit together.
         </desc>
         <defs>
           <pattern
-            id="figure-grid"
-            width="24"
-            height="24"
+            id="plot-grid"
+            width="22"
+            height="22"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="1" cy="1" r="1" fill="currentColor" opacity=".25" />
+            <path
+              d="M22 0H0V22"
+              fill="none"
+              stroke="currentColor"
+              strokeOpacity=".1"
+              strokeWidth=".8"
+            />
           </pattern>
         </defs>
-        <rect width="560" height="362" fill="url(#figure-grid)" />
+        <rect width="550" height="290" fill="url(#plot-grid)" />
+        <path
+          d="M23 158H80C146 158 171 119 220 134S298 176 338 160"
+          fill="none"
+          stroke="var(--r-muted-dark)"
+          strokeDasharray="3 5"
+        />
+        <circle
+          cx="339"
+          cy="160"
+          r="3"
+          stroke="var(--r-muted-dark)"
+          fill="var(--r-base)"
+        />
         {[false, true].map((upper) => (
           <g
             key={String(upper)}
             fill="none"
             stroke={upper ? "var(--r-signal-light)" : "var(--r-sage)"}
-            strokeWidth="1.6"
+            strokeWidth="1.25"
           >
-            {Array.from({ length: 27 }, (_, i) => (
-              <path key={i} d={strand(i, upper)} />
+            {Array.from({ length: 18 }, (_, i) => (
+              <path key={i} d={ribbonPath(i, upper)} />
             ))}
+            <path
+              className="route-trace"
+              d={ribbonPath(9, upper)}
+              strokeWidth="3"
+              pathLength="100"
+            />
           </g>
         ))}
-        <g className="plot-label" fill="currentColor">
-          <text x="18" y="88">
-            MAKER A
+        <g className="plot-type" fill="currentColor">
+          <text x="23" y="45">
+            A / 40 LOTS
           </text>
-          <text x="18" y="330">
-            MAKER B
+          <text x="23" y="148">
+            C / UNUSED
           </text>
-          <text x="535" y="134" textAnchor="end">
+          <text x="23" y="215">
+            B / 60 LOTS
+          </text>
+          <text x="523" y="137" textAnchor="end">
             ATOMIC FILL
           </text>
         </g>
+        <path d="M530 153h5v26h-5" fill="none" stroke="var(--r-paper)" />
       </svg>
+      <div className="route-caption">
+        <span>Signed order</span>
+        <i />
+        <span>On-chain selection</span>
+        <i />
+        <span>One fill</span>
+      </div>
     </figure>
   );
 }

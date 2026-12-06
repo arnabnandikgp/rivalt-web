@@ -16,30 +16,100 @@ try {
   await page.goto(origin);
   assert.match(
     await page.getByRole("heading", { level: 1 }).textContent(),
-    /Perpetuals with\s*competing makers/,
+    /Programmable liquidity for perpetuals/,
   );
   await page.evaluate(() => document.fonts.ready);
   if (process.env.SCREEN_DIR)
     await page.screenshot({
       path: process.env.SCREEN_DIR + "/rivalt-home.png",
     });
-  const sectionNav = page.getByRole("navigation", { name: "Main" });
-  for (const [label, id] of [
-    ["Liquidity", "liquidity"],
+  const sections = [
+    ["Architecture", "architecture"],
+    ["Makers", "makers"],
     ["Execution", "execution"],
-    ["Risk engine", "risk"],
-    ["Markets", "markets"],
-  ]) {
+    ["Risk", "risk"],
+    ["Research", "research"],
+  ];
+  const sectionNav = page.getByRole("navigation", { name: "Main" });
+  for (const [label, id] of sections) {
     await sectionNav.getByRole("link", { name: label, exact: true }).click();
     assert.equal(new URL(page.url()).hash, "#" + id);
   }
-  const example = page.locator("#execution");
-  await example.getByRole("button", { name: "0.1 BTC", exact: true }).click();
-  assert.equal(await example.locator(".allocation-row").count(), 1);
-  await example.getByRole("button", { name: "0.5 BTC", exact: true }).click();
-  assert.equal(await example.locator(".allocation-row").count(), 2);
-  await page.getByText("Local scheduling measurement").click();
-  assert.equal(await page.locator("details[open]").count(), 1);
+  const maker = page.locator("#makers");
+  async function quote(method, size, value) {
+    await maker.getByRole("button", { name: method, exact: true }).click();
+    await maker
+      .getByRole("button", { name: size + " lots", exact: true })
+      .click();
+    assert.equal(await maker.locator("output").textContent(), value);
+  }
+  await quote("Ladder", 40, "4,040 gross units");
+  await quote("Spline", 40, "4,031.2 gross units");
+  await quote("Sparse menu", 40, "No quote at this size");
+  await quote("Sparse menu", 60, "6,180 gross units");
+  await quote("Maker program", 40, "4,040 gross units");
+  const lab = page.locator("#execution");
+  const actions = lab.getByRole("group", { name: "Order stage" });
+  const fills = () => lab.locator("tbody tr td:last-child").allTextContents();
+  assert.deepEqual(await fills(), ["40", "60", "0"]);
+  assert.match(await lab.locator(".lab-result").textContent(), /10,063/);
+  await lab.getByLabel("At landing").selectOption("1");
+  assert.deepEqual(await fills(), ["40", "0", "60"]);
+  assert.match(await lab.locator(".lab-result").textContent(), /10,123/);
+  await lab.getByRole("button", { name: "Replay" }).click();
+  assert.equal(
+    await actions
+      .getByRole("button", { name: "Discover" })
+      .getAttribute("aria-pressed"),
+    "true",
+  );
+  assert.deepEqual(await fills(), ["—", "—", "—"]);
+  await lab.getByRole("button", { name: "Next" }).click();
+  assert.match(await lab.locator(".lab-result").textContent(), /10,130/);
+  await actions.getByRole("button", { name: "Check", exact: true }).click();
+  assert.match(await lab.locator(".lab-result").textContent(), /40/);
+  await lab.getByLabel("At landing").selectOption("2");
+  assert.deepEqual(await fills(), ["0", "0", "0"]);
+  assert.match(
+    await lab.locator(".lab-result").textContent(),
+    /rolls back.*10,183/,
+  );
+  const risk = page.locator("#risk");
+  for (const [name, bands] of [
+    ["Initial book", 0],
+    ["Price falls", 2],
+    ["Add collateral", 2],
+  ]) {
+    await risk.getByRole("button", { name }).click();
+    assert.equal(await risk.locator(".band-review").count(), bands);
+  }
+  assert.match(
+    await risk.locator(".risk-explanation").textContent(),
+    /93 to 85/,
+  );
+  const parallel = page.locator("#clearing");
+  for (const [label, hot] of [
+    ["Shared accounting", 2],
+    ["Partitioned fees", 0],
+    ["Shared nominee", 1],
+  ]) {
+    await parallel.getByRole("button", { name: label }).click();
+    assert.equal(await parallel.locator(".lock-node.hot").count(), hot);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(
+    await page
+      .locator(".route-trace")
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationName),
+    "none",
+  );
+  assert.equal(
+    await risk
+      .locator(".risk-cursor")
+      .evaluate((el) => getComputedStyle(el).transitionDuration),
+    "0s",
+  );
   await page.getByRole("link", { name: "Brand kit" }).click();
   await page.getByRole("heading", { name: "Brand kit" }).waitFor();
   for (const href of await page
@@ -143,7 +213,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "Landing, BTC/ETH, depth, split preview, capacity refusal, history, wallet connection/disconnection, offline fallback and responsive layouts passed.",
+    "Maker gallery, JIT repricing and rollback, indexed risk, accounting locks, reduced motion, terminal and wallet flows, offline fallback and responsive layouts passed.",
   );
 } finally {
   await browser.close();

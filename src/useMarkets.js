@@ -13,9 +13,10 @@ function initial() {
     ]),
   );
 }
-export function useMarkets() {
+export function useMarkets(active = true) {
   const [markets, setMarkets] = useState(initial);
   useEffect(() => {
+    if (!active) return;
     const controller = new AbortController();
     let timer;
     let lastTick = performance.now();
@@ -116,6 +117,6 @@ export function useMarkets() {
       clearTimeout(timer);
       clearInterval(animation);
     };
-  }, []);
+  }, [active]);
   return markets;
 }

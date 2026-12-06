@@ -1,16 +1,19 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { Landing } from "./Landing.jsx";
-import { Terminal } from "./Terminal.jsx";
-import { useMarkets } from "./useMarkets.js";
 import "./styles.css";
 
-function App() {
-  const markets = useMarkets();
-  return location.pathname.replace(/\/$/, "") === "/app" ? (
-    <Terminal markets={markets} />
-  ) : (
-    <Landing markets={markets} />
-  );
+const root = createRoot(document.getElementById("root"));
+if (location.pathname.replace(/\/$/, "") === "/app") {
+  const [{ Terminal }, { useMarkets }] = await Promise.all([
+    import("./Terminal.jsx"),
+    import("./useMarkets.js"),
+  ]);
+  function DemoTerminal() {
+    const markets = useMarkets();
+    return <Terminal markets={markets} />;
+  }
+  root.render(<DemoTerminal />);
+} else {
+  const { Landing } = await import("./Landing.jsx");
+  root.render(<Landing />);
 }
-createRoot(document.getElementById("root")).render(<App />);
