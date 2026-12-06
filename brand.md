@@ -1,6 +1,6 @@
 # Rivalt identity
 
-The symbol is **Terrace**. Two rounded banks enclose a stepped channel. The steps echo the price levels quoted by independent makers, and the gap stays visible in one color. Pair the symbol with the Rivalt wordmark for introductions and use it alone for app icons and avatars.
+The symbol is **Forum**. Three curved arms meet at an open ring, representing independent makers quoting into one clearing venue. Signal orange (`#F15B35`) is the primary mark color on both Paper and Ink. Pair the symbol with the Rivalt wordmark for introductions and use it alone for app icons and avatars.
 
 ## Assets
 
@@ -12,9 +12,7 @@ The [brand sheet](brand/kit.html) is available at `/brand/kit.html` on the runni
 | App icon, single-color print, partner grid | [Signal](public/brand/mark-signal.svg) · [Ink](public/brand/mark-ink.svg) · [Paper](public/brand/mark-paper.svg) | Use Ink on light materials and Paper on dark ones. Use the symbol alone at 16 px. |
 | Social or team profile | [Square avatar](public/brand/avatar.png) | Upload at 512 × 512. The inset leaves room for a circular crop. |
 
-[Compare the three symbol studies](public/brand/symbol-studies.svg). Terrace uses stepped negative space. Undertow curls around an off-center eye. Pleat gathers three folded planes along one edge.
-
-[Convergence studies](brand/convergence.html) explore the many-to-one brief. Estuary joins three streams into a single outlet, Assembly fits separate pieces into one silhouette, and Forum draws independent approaches into a common clearing ring.
+Earlier sketches and color studies are available in the [design archive](brand/convergence.html).
 
 ## Color and typography
 
