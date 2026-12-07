@@ -32,7 +32,7 @@ export function Sequence({ className, label, titles, children }) {
     if (reduced || !inView || !foreground) return;
     const timer = window.setInterval(
       () => setStep((current) => (current + 1) % titles.length),
-      3000,
+      1200,
     );
     return () => window.clearInterval(timer);
   }, [reduced, inView, foreground, titles.length]);
