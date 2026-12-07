@@ -16,7 +16,7 @@ export function OrderTicket({
   onMarginModeChange,
 }) {
   const [side, setSide] = useState("buy"),
-    [size, setSize] = useState(symbol === "BTC" ? "0.1" : "1");
+    [size, setSize] = useState(symbol === "BTC" ? "0.5" : "15");
   const [review, setReview] = useState(null);
   const result = preview(symbol, side, size, book, mid);
   const ok = !result.error;
@@ -138,7 +138,10 @@ export function OrderTicket({
                   <i className={"dot leg-" + i} />
                   {l.maker}
                 </span>
-                <b>{((l.quantity / result.quantity) * 100).toFixed(1)}%</b>
+                <b>
+                  {l.quantity.toFixed(decimals)} {symbol} ·{" "}
+                  {((l.quantity / result.quantity) * 100).toFixed(1)}%
+                </b>
               </div>
             ))}
           </div>
