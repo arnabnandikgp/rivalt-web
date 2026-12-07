@@ -1,32 +1,69 @@
-import React, { useState } from "react";
+import React from "react";
+import { Sequence } from "./Sequence.jsx";
 
-const stories = ["Original quotes", "Maker B reprices", "Limit breached"];
-const orderLots = 100;
-const buyLimit = 10130;
-const feeLimit = 3;
-const lanes = [
-  { name: "Maker A", quoted: 100, funded: 40, price: 100 },
-  { name: "Maker B", quoted: 60, funded: 60, price: 101 },
-  { name: "Maker C", quoted: 100, funded: 100, price: 102 },
+// Prices are whole USDC per asset. Funded depth is expressed in sample lots.
+const btc = {
+  symbol: "BTC",
+  side: "buy",
+  lotsPerUnit: 100,
+  lots: 100,
+  limit: 60100,
+  feeLimit: 13,
+  depth: [40, 60, 100],
+};
+const eth = {
+  symbol: "ETH",
+  side: "sell",
+  lotsPerUnit: 10,
+  lots: 100,
+  limit: 30070,
+  feeLimit: 7,
+  depth: [100, 40, 60],
+};
+const scenes = [
+  { ...btc, title: "Buy 1 BTC to go long", prices: [60000, 60050, 60100] },
+  {
+    ...btc,
+    title: "Maker B raises its ask before landing",
+    prices: [60000, 60200, 60100],
+  },
+  { ...eth, title: "Sell 10 ETH to go short", prices: [3000, 3005, 3010] },
+  {
+    ...eth,
+    title: "Maker C cuts its bid before landing",
+    prices: [3000, 3005, 3000],
+  },
 ];
+const money = (cents) =>
+  (cents / 100).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 
-// In this exhibit each lane has a flat price and a contiguous funded range.
-// Compare every one- or two-lane allocation. The protocol supports more complex admission.
-function chooseSplit(book) {
+// Compare full fills across every pair using funded depth. Buy limits include
+// the taker fee; sell limits apply to proceeds after that fee.
+function chooseSplit(scene, book) {
   let best;
   for (let a = 0; a < book.length; a++) {
     for (let b = a + 1; b < book.length; b++) {
-      for (let q = 0; q <= orderLots; q++) {
-        const remaining = orderLots - q;
-        if (q > book[a].funded || remaining > book[b].funded) continue;
-        const gross = q * book[a].price + remaining * book[b].price;
+      for (let q = 0; q <= scene.lots; q++) {
+        const rest = scene.lots - q;
+        if (q > book[a].funded || rest > book[b].funded) continue;
+        const gross =
+          ((q * book[a].price + rest * book[b].price) * 100) /
+          scene.lotsPerUnit;
         const fee = Math.ceil((gross * 2) / 10000);
-        const allIn = gross + fee;
-        if (best && allIn >= best.allIn) continue;
-        const lots = Array(book.length).fill(0);
+        if (fee > scene.feeLimit * 100) continue;
+        const cash = scene.side === "buy" ? gross + fee : gross - fee;
+        if (
+          best &&
+          (scene.side === "buy" ? cash >= best.cash : cash <= best.cash)
+        )
+          continue;
+        const lots = [0, 0, 0];
         lots[a] = q;
-        lots[b] = remaining;
-        best = { lots, allIn, fee };
+        lots[b] = rest;
+        best = { lots, cash };
       }
     }
   }
@@ -34,44 +71,53 @@ function chooseSplit(book) {
 }
 
 export function ExecutionLab() {
-  const [scenario, setScenario] = useState(0);
-  const book = lanes.map((lane, i) => {
-    const repriced = (i === 1 && scenario >= 1) || (i === 2 && scenario === 2);
-    return { ...lane, price: lane.price + (repriced ? 2 : 0) };
-  });
-  const best = chooseSplit(book);
-  const allowed = best.allIn <= buyLimit && best.fee <= feeLimit;
-  const lots = allowed ? best.lots : [0, 0, 0];
   return (
-    <figure className="execution-lab routing-map">
-      <figcaption className="lab-order">
-        <strong>Buy 100 lots</strong>
+    <Sequence
+      label="routing sequence"
+      className="execution-lab routing-map"
+      titles={scenes.map((scene) => scene.title)}
+    >
+      {(step) => <RouteFrame scene={scenes[step]} />}
+    </Sequence>
+  );
+}
+
+function RouteFrame({ scene }) {
+  const book = scene.prices.map((price, i) => ({
+    name: ["Maker A", "Maker B", "Maker C"][i],
+    price,
+    funded: scene.depth[i],
+  }));
+  const best = chooseSplit(scene, book);
+  const buy = scene.side === "buy";
+  const allowed =
+    best &&
+    (buy ? best.cash <= scene.limit * 100 : best.cash >= scene.limit * 100);
+  const lots = allowed ? best.lots : [0, 0, 0];
+  const quoteLabel = buy ? "Ask" : "Bid";
+  const amount = (qty) => qty / scene.lotsPerUnit + " " + scene.symbol;
+  return (
+    <>
+      <div className="lab-order">
+        <strong>
+          {amount(scene.lots)} {buy ? "long" : "short"}
+        </strong>
         <span>Illustrative order</span>
-      </figcaption>
-      <div className="map-choices" role="group" aria-label="Routing scenario">
-        {stories.map((label, i) => (
-          <button
-            key={label}
-            aria-pressed={scenario === i}
-            onClick={() => setScenario(i)}
-          >
-            {label}
-          </button>
-        ))}
       </div>
       <svg
-        key={scenario}
+        key={scene.title}
         viewBox="0 0 460 223"
         role="img"
         aria-label={book
           .map(
             (lane, i) =>
               lane.name +
-              " asks " +
+              " " +
+              quoteLabel +
+              " " +
               lane.price +
               " and fills " +
-              lots[i] +
-              " lots",
+              amount(lots[i]),
           )
           .join(". ")}
       >
@@ -85,7 +131,7 @@ export function ExecutionLab() {
                 {lane.name}
               </text>
               <text x="2" y={y + 16}>
-                Ask {lane.price}
+                {quoteLabel} {lane.price.toLocaleString("en-US")}
               </text>
               <path
                 className="flow"
@@ -93,7 +139,7 @@ export function ExecutionLab() {
                 d={`M92 ${y} H140 C202 ${y},225 ${end},${active ? 289 : 237} ${end} H${active ? 348 : 250}`}
               />
               <text x="107" y={y - 9} className="leg-amount">
-                {lots[i]} lots
+                {amount(lots[i])}
               </text>
               {!active && (
                 <circle cx="250" cy={end} r="3" fill="currentColor" />
@@ -113,20 +159,23 @@ export function ExecutionLab() {
           {allowed ? "Atomic fill" : "No fill"}
         </text>
       </svg>
-      <div className="lab-result" aria-live="polite" aria-atomic="true">
+      <div className="lab-result">
         <h3>
           {allowed
             ? lots
-                .flatMap((q, i) => (q ? [q + " from " + book[i].name] : []))
+                .flatMap((q, i) =>
+                  q ? [amount(q) + " from " + book[i].name] : [],
+                )
                 .join(" + ")
             : "The order rolls back."}
         </h3>
         <p>
-          {allowed ? "Total cost" : "Cheapest funded split"} ·{" "}
-          {best.allIn.toLocaleString("en-US")} units including fees. Signed
-          limit · {buyLimit.toLocaleString("en-US")} units.
+          {buy ? "Cost with fee" : "Proceeds after fee"} ·{" "}
+          {best ? money(best.cash) : "—"} USDC. Signed{" "}
+          {buy ? "maximum" : "minimum"} · {scene.limit.toLocaleString("en-US")}{" "}
+          USDC.
         </p>
       </div>
-    </figure>
+    </>
   );
 }

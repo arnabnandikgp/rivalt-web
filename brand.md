@@ -14,10 +14,6 @@ The [brand sheet](brand/kit.html) is available at `/brand/kit.html` on the runni
 
 Earlier sketches and color studies are available in the [design archive](brand/convergence.html).
 
-## Landing-page artwork
-
-The machined shapes in `public/art/` illustrate the exchange. The silver stepped ribbon represents a maker’s pricing ladder. The orange three-arm form represents liquidity converging into one fill. Use the alternating metal finishes for the market-structure comparison and reserve orange for direct quoting. Keep the flat Forum mark for the logo and app icon.
-
 ## Color and typography
 
 [Shared CSS tokens](public/brand/tokens.css) define the palette for the website, terminal and presentation assets.

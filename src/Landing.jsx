@@ -4,7 +4,6 @@ import { Brand, Coin } from "./shared.jsx";
 import { assets, usd } from "./market.js";
 import { useMarkets } from "./useMarkets.js";
 import { Spark } from "./Chart.jsx";
-import { RouteFigure } from "./RouteFigure.jsx";
 import { MakerGallery } from "./architecture/MakerGallery.jsx";
 import { ExecutionLab } from "./architecture/ExecutionLab.jsx";
 import { RiskIndex } from "./architecture/RiskIndex.jsx";
@@ -121,9 +120,8 @@ export function Landing() {
         <section className="hero-stage" aria-labelledby="intro-title">
           <div className="hero-field" aria-hidden="true" />
           <div className="hero-scene landing-wrap">
-            <img className="hero-object hero-ladder" src="/art/ladder.webp" alt="" />
             <div className="hero-message">
-              <p className="hero-category"><i aria-hidden="true" />Solana perpetual exchange</p>
+              <p className="hero-category"><i aria-hidden="true" />Perpetuals on Solana</p>
               <h1 id="intro-title">Many makers.<br /><em>One market.</em></h1>
               <p className="hero-lead">
                 Independent makers compete for your trade. Rivalt reads their
@@ -134,9 +132,7 @@ export function Landing() {
                 <a className="text-link" href="#architecture">Explore architecture <ArrowRight size={16} /></a>
               </div>
             </div>
-            <img className="hero-object hero-wheel" src="/art/convergence.webp" alt="" />
           </div>
-          <RouteFigure />
         </section>
         <section
           id="architecture"
@@ -195,10 +191,9 @@ export function Landing() {
                 size.
               </p>
               <p>
-                A low ask can exceed a maker’s capacity once clearing accounts
-                for inventory, reserved collateral and outstanding claims. Here,
-                Maker A offers all 100 lots at the lowest price, but its
-                collateral covers only 40. A second maker supplies the balance.
+                Follow a BTC buy as one maker raises its ask. Then watch an ETH
+                sell take the highest funded bids. Each example compares whole-order
+                routes against the trader’s signed limit.
               </p>
             </div>
             <ExecutionLab />

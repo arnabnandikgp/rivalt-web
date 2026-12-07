@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
+import { Sequence } from "./Sequence.jsx";
 
 const modes = [
   {
@@ -28,21 +29,21 @@ function Node({ x, y, width, label, highlight = false }) {
   );
 }
 export function ParallelClearing() {
-  const [mode, setMode] = useState(1);
+  return (
+    <Sequence
+      label="clearing sequence"
+      className="parallel-figure"
+      titles={modes.map((item) => item.label)}
+    >
+      {(mode) => <ClearingFrame mode={mode} />}
+    </Sequence>
+  );
+}
+
+function ClearingFrame({ mode }) {
   const shared = mode !== 1;
   return (
-    <div className="parallel-figure">
-      <div className="case-select" role="group" aria-label="Accounting design">
-        {modes.map((m, i) => (
-          <button
-            key={m.label}
-            aria-pressed={mode === i}
-            onClick={() => setMode(i)}
-          >
-            {m.label}
-          </button>
-        ))}
-      </div>
+    <>
       <svg
         key={mode}
         viewBox="0 0 480 178"
@@ -101,10 +102,10 @@ export function ParallelClearing() {
         <strong>Common collateral vault</strong>
         <span>Tokens stay in custody during ordinary fills.</span>
       </div>
-      <div aria-live="polite" className="parallel-note">
+      <div className="parallel-note">
         <strong>{modes[mode].title}</strong>
         <p>{modes[mode].note}</p>
       </div>
-    </div>
+    </>
   );
 }

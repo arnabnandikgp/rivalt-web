@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
+import { Sequence } from "./Sequence.jsx";
 
 const positions = [
   { key: 81, shard: 0 },
@@ -34,11 +35,22 @@ const cases = [
 const bins = [80, 84, 88, 92];
 const scale = (k) => 56 + (k - 80) * 19;
 export function RiskIndex() {
-  const [step, setStep] = useState(1);
+  return (
+    <Sequence
+      label="risk sequence"
+      className="risk-instrument"
+      titles={cases.map((item) => item.name)}
+    >
+      {(step) => <RiskFrame step={step} />}
+    </Sequence>
+  );
+}
+
+function RiskFrame({ step }) {
   const state = cases[step],
     threshold = state.mark * 0.9;
   return (
-    <div className="risk-instrument">
+    <>
       <div className="figure-top">
         <strong>Isolated longs</strong>
         <span>Illustrative risk index</span>
@@ -110,25 +122,10 @@ export function RiskIndex() {
         Risk-key bands · 10% maintenance, zero funding. Shaded bands are
         candidates for review.
       </p>
-      <div
-        className="case-select"
-        role="group"
-        aria-label="Risk index scenario"
-      >
-        {cases.map((c, i) => (
-          <button
-            key={c.name}
-            aria-pressed={i === step}
-            onClick={() => setStep(i)}
-          >
-            {c.name}
-          </button>
-        ))}
-      </div>
-      <div className="risk-explanation" aria-live="polite">
+      <div className="risk-explanation">
         <strong>{state.title}</strong>
         <p>{state.body}</p>
       </div>
-    </div>
+    </>
   );
 }

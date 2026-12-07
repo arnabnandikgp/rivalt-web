@@ -50,59 +50,40 @@ try {
     await maker.getByText("Quote for 60 lots", { exact: true }).waitFor();
     assert.equal(await maker.locator("output").textContent(), expected);
   }
-  const lab = page.locator("#execution");
-  const fills = () => lab.locator(".leg-amount").allTextContents();
-  assert.deepEqual(await fills(), ["40 lots", "60 lots", "0 lots"]);
-  assert.match(await lab.locator(".lab-result").textContent(), /10,063/);
-  await lab.getByRole("button", { name: "Maker B reprices" }).click();
-  assert.deepEqual(await fills(), ["40 lots", "0 lots", "60 lots"]);
-  assert.match(await lab.locator(".lab-result").textContent(), /10,123/);
-  await lab.getByRole("button", { name: "Limit breached" }).click();
-  assert.deepEqual(await fills(), ["0 lots", "0 lots", "0 lots"]);
-  assert.match(
-    await lab.locator(".lab-result").textContent(),
-    /rolls back.*10,183/,
-  );
-  await page.emulateMedia({ colorScheme: "light" });
+  for (const [id, label] of [["execution","routing"],["risk","risk"],["clearing","clearing"]]) {
+    const panel = page.locator("#"+id);
+    const event = panel.locator(".sequence-event strong");
+    await event.scrollIntoViewIfNeeded();
+    const initial = await event.textContent();
+    await page.waitForFunction(({id,initial}) => document.querySelector("#"+id+" .sequence-event strong")?.textContent !== initial, {id,initial}, {timeout:12000});
+    await panel.getByRole("button",{name:"Pause "+label+" sequence"}).click();
+    await panel.getByRole("button",{name:"Play "+label+" sequence"}).waitFor();
+  }
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   await page.reload();
   await page.getByRole("button", { name: "Switch to light mode" }).waitFor();
-  const risk = page.locator("#risk");
-  for (const [name, bands] of [
-    ["Initial book", 0],
-    ["Price falls", 2],
-    ["Add collateral", 2],
-  ]) {
-    await risk.getByRole("button", { name }).click();
-    assert.equal(await risk.locator(".band-review").count(), bands);
+  const routes = page.locator("#execution .sequence-frame");
+  const fills = [
+    ["0.4 BTC","0.6 BTC","0 BTC"],
+    ["0.4 BTC","0 BTC","0.6 BTC"],
+    ["0 ETH","4 ETH","6 ETH"],
+    ["0 ETH","0 ETH","0 ETH"],
+  ];
+  for (const [i, expected] of fills.entries()) {
+    assert.deepEqual(await routes.nth(i).locator(".leg-amount").allTextContents(), expected);
   }
-  assert.match(
-    await risk.locator(".risk-explanation").textContent(),
-    /93 to 85/,
-  );
-  const parallel = page.locator("#clearing");
-  for (const [label, hot] of [
-    ["Shared accounting", 2],
-    ["Partitioned fees", 0],
-    ["Shared nominee", 1],
-  ]) {
-    await parallel.getByRole("button", { name: label }).click();
-    assert.equal(await parallel.locator(".lock-node.hot").count(), hot);
-  }
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  assert.equal(
-    await page
-      .locator(".route-trace")
-      .first()
-      .evaluate((el) => getComputedStyle(el).animationName),
-    "none",
-  );
-  assert.equal(
-    await risk
-      .locator(".risk-cursor")
-      .evaluate((el) => getComputedStyle(el).transitionDuration),
-    "0s",
-  );
+  assert.match(await routes.nth(0).innerText(),/60,042.01/);
+  assert.match(await routes.nth(1).innerText(),/60,072.02/);
+  assert.match(await routes.nth(2).innerText(),/30,073.98/);
+  assert.match(await routes.nth(3).innerText(),/rolls back/);
+  const risk = page.locator("#risk .sequence-frame");
+  const parallel = page.locator("#clearing .sequence-frame");
+  for(const [i,n] of [0,2,2].entries()) assert.equal(await risk.nth(i).locator(".band-review").count(),n);
+  for(const [i,n] of [2,0,1].entries()) assert.equal(await parallel.nth(i).locator(".lock-node.hot").count(),n);
+  assert.match(await risk.nth(2).textContent(), /93 to 85/);
+  assert.equal(await risk.first().locator(".risk-cursor").evaluate(el=>getComputedStyle(el).transitionDuration),"0s");
+  assert.equal(await page.locator("#architecture .market-diagram").count(),3);
   await page.getByRole("link", { name: "Brand kit" }).click();
   await page.getByRole("heading", { name: "Brand kit" }).waitFor();
   for (const href of await page

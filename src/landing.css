@@ -144,31 +144,7 @@
 .text-link {
   border-bottom: 1px solid var(--r-rule-light);
 }
-.route-trace {
-  opacity: 0;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .route-trace {
-    stroke: var(--r-paper);
-    stroke-dasharray: 10 110;
-    animation: trace-route 3.6s ease-out 0.2s 1;
-  }
-  @keyframes trace-route {
-    0% {
-      stroke-dashoffset: 12;
-      opacity: 0;
-    }
-    15% {
-      opacity: 0.9;
-    }
-    80% {
-      opacity: 0.85;
-    }
-    100% {
-      stroke-dashoffset: -106;
-      opacity: 0;
-    }
-  }
   .position-dot,
   .risk-cursor {
     transition: transform 0.5s ease-out;
@@ -371,23 +347,6 @@
   padding-top: 12px;
   flex-wrap: wrap;
 }
-.case-select {
-  display: flex;
-  gap: 4px;
-}
-.case-select button {
-  border: 1px solid var(--r-rule-light);
-  padding: 0 10px;
-  font-size: 12px;
-  font-weight: 600;
-  min-height: 36px;
-  border-radius: 2px;
-}
-.case-select button[aria-pressed="true"] {
-  background: var(--r-ink);
-  color: var(--r-paper);
-  border-color: var(--r-ink);
-}
 .quote-result output {
   font: 500 14px var(--r-mono);
 }
@@ -525,9 +484,6 @@
   stroke: var(--r-rust);
   fill: var(--r-rust);
   stroke-width: 1.5;
-}
-.case-select {
-  flex-wrap: wrap;
 }
 .risk-explanation,
 .parallel-note {
@@ -798,9 +754,6 @@
     min-height: 44px;
     padding-block: 9px;
   }
-  .case-select button {
-    min-height: 40px;
-  }
   .quote-result {
     align-items: start;
   }
@@ -922,22 +875,6 @@
 .routing-map {
   margin: 0;
   min-width: 0;
-}
-.map-choices {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.map-choices button {
-  font: 600 13px var(--r-font);
-  color: var(--r-muted-dark);
-  border-bottom: 2px solid var(--r-rule-dark);
-  padding: 8px 7px;
-  min-height: 40px;
-}
-.map-choices button[aria-pressed="true"] {
-  color: var(--r-paper);
-  border-color: var(--r-signal-light);
 }
 .routing-map svg {
   display: block;
