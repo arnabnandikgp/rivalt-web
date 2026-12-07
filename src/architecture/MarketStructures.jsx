@@ -10,8 +10,8 @@ const systems = [
     body: "Traders face a pool. Its inventory and pricing rules determine the terms of the trade.",
   },
   {
-    title: "Rivalt",
-    body: "Each maker prices its own capital. A router compares their terms inside one perpetual market.",
+    title: "Direct quoting",
+    body: "Makers publish prices against their own capital. Rivalt compares those quotes on-chain and can split one order across makers.",
   },
 ];
 function StructureDrawing({ kind }) {
@@ -77,10 +77,16 @@ export function MarketStructures() {
   return (
     <div className="market-structures">
       {systems.map((v, i) => (
-        <article key={v.title}>
+        <article key={v.title} className={i === 2 ? "direct-model" : undefined}>
           <StructureDrawing kind={i} />
+          {i === 2 && <span className="model-label">Rivalt’s approach</span>}
           <h3>{v.title}</h3>
           <p>{v.body}</p>
+          {i < 2 && (
+            <span className="model-arrow" aria-hidden="true">
+              →
+            </span>
+          )}
         </article>
       ))}
     </div>

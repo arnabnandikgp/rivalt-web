@@ -18,7 +18,11 @@ function useCanvas(paint, deps) {
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);
     draw();
-    return () => observer.disconnect();
+    window.addEventListener("rivalt-theme", draw);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("rivalt-theme", draw);
+    };
   }, deps);
   return ref;
 }

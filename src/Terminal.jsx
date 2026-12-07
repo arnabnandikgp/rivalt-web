@@ -43,6 +43,7 @@ export function Terminal({ markets }) {
             <i className="dot orange" />
             Demo
           </span>
+          <rivalt-theme></rivalt-theme>
           <Wallet />
         </div>
       </header>

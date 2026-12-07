@@ -49,31 +49,22 @@ try {
   await quote("Sparse menu", 60, "6,180 gross units");
   await quote("Maker program", 40, "4,040 gross units");
   const lab = page.locator("#execution");
-  const actions = lab.getByRole("group", { name: "Order stage" });
-  const fills = () => lab.locator("tbody tr td:last-child").allTextContents();
-  assert.deepEqual(await fills(), ["40", "60", "0"]);
+  const fills = () => lab.locator(".leg-amount").allTextContents();
+  assert.deepEqual(await fills(), ["40 lots", "60 lots", "0 lots"]);
   assert.match(await lab.locator(".lab-result").textContent(), /10,063/);
-  await lab.getByLabel("At landing").selectOption("1");
-  assert.deepEqual(await fills(), ["40", "0", "60"]);
+  await lab.getByRole("button", { name: "Maker B reprices" }).click();
+  assert.deepEqual(await fills(), ["40 lots", "0 lots", "60 lots"]);
   assert.match(await lab.locator(".lab-result").textContent(), /10,123/);
-  await lab.getByRole("button", { name: "Replay" }).click();
-  assert.equal(
-    await actions
-      .getByRole("button", { name: "Discover" })
-      .getAttribute("aria-pressed"),
-    "true",
-  );
-  assert.deepEqual(await fills(), ["—", "—", "—"]);
-  await lab.getByRole("button", { name: "Next" }).click();
-  assert.match(await lab.locator(".lab-result").textContent(), /10,130/);
-  await actions.getByRole("button", { name: "Check", exact: true }).click();
-  assert.match(await lab.locator(".lab-result").textContent(), /40/);
-  await lab.getByLabel("At landing").selectOption("2");
-  assert.deepEqual(await fills(), ["0", "0", "0"]);
+  await lab.getByRole("button", { name: "Limit breached" }).click();
+  assert.deepEqual(await fills(), ["0 lots", "0 lots", "0 lots"]);
   assert.match(
     await lab.locator(".lab-result").textContent(),
     /rolls back.*10,183/,
   );
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await page.reload();
+  await page.getByRole("button", { name: "Switch to light mode" }).waitFor();
   const risk = page.locator("#risk");
   for (const [name, bands] of [
     ["Initial book", 0],
@@ -122,6 +113,7 @@ try {
   await page.getByRole("link", { name: "Return to site" }).click();
   await page.getByRole("link", { name: "Explore terminal" }).click();
   await page.getByRole("heading", { name: "Order intent" }).waitFor();
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
   const depth = page.getByRole("button", { name: "Depth", exact: true });
   assert.equal(await depth.getAttribute("aria-pressed"), "false");
   await depth.click();

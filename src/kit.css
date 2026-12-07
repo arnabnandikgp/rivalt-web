@@ -148,3 +148,12 @@ code {
     print-color-adjust: exact;
   }
 }
+
+header rivalt-theme {margin-left:16px;}
+header > a:first-child {margin-right:auto;}
+:root[data-theme="dark"] {background:var(--r-base);color:var(--r-paper);color-scheme:dark;}
+[data-theme="dark"] p {color:var(--r-muted-dark);}
+[data-theme="dark"] header img {content:url("/brand/lockup-paper.svg");}
+[data-theme="dark"] .specimens figure:first-child {background:var(--r-paper);color:var(--r-ink);}
+[data-theme="dark"] .color-pair {color:var(--r-muted-dark);}
+@media print { header rivalt-theme {display:none;} }

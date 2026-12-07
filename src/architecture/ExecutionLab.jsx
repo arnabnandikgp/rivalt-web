@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 
-const phases = ["Discover", "Sign", "Check", "Commit"];
 const stories = ["Original quotes", "Maker B reprices", "Limit breached"];
 const orderLots = 100;
 const buyLimit = 10130;
@@ -37,127 +35,98 @@ function chooseSplit(book) {
 
 export function ExecutionLab() {
   const [scenario, setScenario] = useState(0);
-  const [step, setStep] = useState(3);
-  const atBank = step >= 2;
   const book = lanes.map((lane, i) => {
     const repriced = (i === 1 && scenario >= 1) || (i === 2 && scenario === 2);
-    return { ...lane, price: lane.price + (atBank && repriced ? 2 : 0) };
+    return { ...lane, price: lane.price + (repriced ? 2 : 0) };
   });
   const best = chooseSplit(book);
   const allowed = best.allIn <= buyLimit && best.fee <= feeLimit;
-  const committed = step === 3 && allowed;
-  const split = best.lots
-    .flatMap((q, i) => (q ? [q + " lots from " + book[i].name] : []))
-    .join(" and ");
-  const title = [
-    "The SDK finds three candidates.",
-    "The trader signs the limits.",
-    "Clearing reads the landing quotes.",
-    allowed ? "Two maker legs commit together." : "The order rolls back.",
-  ][step];
-  const body = [
-    "The preview considers A, B and C. Their quoted lots are offers. The trader has yet to authorize a fill.",
-    `Buy ${orderLots} lots from these makers for up to ${buyLimit.toLocaleString("en-US")} units in total, with a fee ceiling of ${feeLimit} units. The final split is open.`,
-    "A quotes all 100 lots at the lowest price. Its collateral supports only 40 here. Clearing checks both sides of each candidate split.",
-    allowed
-      ? `${split} fill the order for ${best.allIn.toLocaleString("en-US")} units including a ${best.fee}-unit fee. Positions, used depth and risk membership update together.`
-      : `The cheapest funded split costs ${best.allIn.toLocaleString("en-US")} units including fees, above the signed ceiling. Positions and maker depth stay as they were.`,
-  ][step];
+  const lots = allowed ? best.lots : [0, 0, 0];
   return (
-    <div className="execution-lab">
-      <div className="lab-order">
+    <figure className="execution-lab routing-map">
+      <figcaption className="lab-order">
         <strong>Buy 100 lots</strong>
-        <span>Illustrative order · quote units</span>
-      </div>
-      <div className="lab-stages" role="group" aria-label="Order stage">
-        {phases.map((phase, i) => (
+        <span>Illustrative order</span>
+      </figcaption>
+      <div className="map-choices" role="group" aria-label="Routing scenario">
+        {stories.map((label, i) => (
           <button
-            key={phase}
-            aria-pressed={step === i}
-            onClick={() => setStep(i)}
+            key={label}
+            aria-pressed={scenario === i}
+            onClick={() => setScenario(i)}
           >
-            {phase}
+            {label}
           </button>
         ))}
       </div>
-      <div className="book-scroll">
-        <table className="book-table">
-          <caption className="sr">
-            Example maker asks and quantities in lots
-          </caption>
-          <thead>
-            <tr>
-              {["Maker", "Ask", "Offered", "Funded¹", "Filled"].map((s) => (
-                <th key={s} scope="col">
-                  {s}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {book.map((lane, i) => (
-              <tr
-                key={lane.name}
-                className={committed && best.lots[i] ? "winning-row" : ""}
-              >
-                <th scope="row">{lane.name}</th>
-                <td>{lane.price}</td>
-                <td>{lane.quoted}</td>
-                <td>{atBank ? lane.funded : "—"}</td>
-                <td>{step === 3 ? (committed ? best.lots[i] : 0) : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="table-note">
-        ¹ Maximum accepted size in this example. Other books can admit some
-        sizes and skip others.
-      </p>
+      <svg
+        key={scenario}
+        viewBox="0 0 460 223"
+        role="img"
+        aria-label={book
+          .map(
+            (lane, i) =>
+              lane.name +
+              " asks " +
+              lane.price +
+              " and fills " +
+              lots[i] +
+              " lots",
+          )
+          .join(". ")}
+      >
+        {book.map((lane, i) => {
+          const y = 38 + 72 * i;
+          const active = lots[i] > 0;
+          const end = active ? 110 + (i === 0 ? -4 : 4) : y;
+          return (
+            <g key={lane.name} className={active ? "taken" : "idle"}>
+              <text x="2" y={y - 2} className="lane-name">
+                {lane.name}
+              </text>
+              <text x="2" y={y + 16}>
+                Ask {lane.price}
+              </text>
+              <path
+                className="flow"
+                pathLength="1"
+                d={`M92 ${y} H140 C202 ${y},225 ${end},${active ? 289 : 237} ${end} H${active ? 348 : 250}`}
+              />
+              <text x="107" y={y - 9} className="leg-amount">
+                {lots[i]} lots
+              </text>
+              {!active && (
+                <circle cx="250" cy={end} r="3" fill="currentColor" />
+              )}
+            </g>
+          );
+        })}
+        <rect
+          x="348"
+          y="88"
+          width="108"
+          height="44"
+          rx="4"
+          className="fill-station"
+        />
+        <text x="402" y="115" textAnchor="middle" className="fill-label">
+          {allowed ? "Atomic fill" : "No fill"}
+        </text>
+      </svg>
       <div className="lab-result" aria-live="polite" aria-atomic="true">
-        <div className="stage-report" key={step + "-" + scenario}>
-          <h3>{title}</h3>
-          <p>{body}</p>
-        </div>
+        <h3>
+          {allowed
+            ? lots
+                .flatMap((q, i) => (q ? [q + " from " + book[i].name] : []))
+                .join(" + ")
+            : "The order rolls back."}
+        </h3>
+        <p>
+          {allowed ? "Total cost" : "Cheapest funded split"} ·{" "}
+          {best.allIn.toLocaleString("en-US")} units including fees. Signed
+          limit · {buyLimit.toLocaleString("en-US")} units.
+        </p>
       </div>
-      <div className="lab-tools">
-        <label>
-          At landing
-          <select
-            value={scenario}
-            onChange={(e) => {
-              setScenario(Number(e.target.value));
-              setStep(3);
-            }}
-          >
-            {stories.map((s, i) => (
-              <option key={s} value={i}>
-                {s}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="step-tools">
-          <button
-            onClick={() => setStep(step - 1)}
-            disabled={step === 0}
-            aria-label="Previous order stage"
-          >
-            <ArrowLeft size={16} />
-          </button>
-          <button onClick={() => setStep((step + 1) % phases.length)}>
-            {step === 3 ? (
-              <>
-                Replay <RotateCcw size={14} />
-              </>
-            ) : (
-              <>
-                Next <ArrowRight size={14} />
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-    </div>
+    </figure>
   );
 }

@@ -95,32 +95,6 @@ function MarketLinks() {
     </div>
   );
 }
-function ArchitecturePath() {
-  return (
-    <ol className="arch-path" aria-label="Order path">
-      <li>
-        <strong>Trader + SDK</strong>
-        <span>Shortlist makers, sign limits</span>
-      </li>
-      <li>
-        <strong>On-chain router</strong>
-        <span>Read current terms</span>
-      </li>
-      <li>
-        <strong className="maker-trio">
-          <i>A</i>
-          <i>B</i>
-          <i>C</i>
-        </strong>
-        <span>Independently funded makers</span>
-      </li>
-      <li>
-        <strong>Common clearing</strong>
-        <span>Verify and commit</span>
-      </li>
-    </ol>
-  );
-}
 export function Landing() {
   return (
     <div className="landing">
@@ -137,6 +111,7 @@ export function Landing() {
               </a>
             ))}
           </nav>
+          <rivalt-theme></rivalt-theme>
           <a className="nav-demo" href="/app">
             Demo terminal <ArrowUpRight size={15} />
           </a>
@@ -188,7 +163,6 @@ export function Landing() {
             </p>
           </div>
           <MarketStructures />
-          <ArchitecturePath />
         </section>
         <section
           id="makers"
@@ -206,11 +180,12 @@ export function Landing() {
                 </h2>
               </div>
               <p>
-                A maker can keep its strategy private and publish firm prices
-                for specific sizes. Every interface supplies a quantity and a
-                gross amount before fees. Clearing authenticates the quote,
-                checks margin and updates balances. Makers have no authority
-                over trader collateral.
+                In many Solana perp markets, makers express their strategy
+                through the order types or pricing curves their venue supports.
+                Spot propAMMs give firms more freedom to design their own
+                quotes. Rivalt brings that freedom to perps. Makers choose which
+                sizes to offer and how to price them, while clearing
+                independently checks the capital behind each fill.
               </p>
             </div>
             <MakerGallery />
@@ -219,7 +194,7 @@ export function Landing() {
         <section id="execution" className="chapter ink-section">
           <div className="landing-wrap execution-spread">
             <div className="spread-copy">
-              <p className="kicker">Just-in-time execution</p>
+              <p className="kicker">On-chain routing</p>
               <h2>The route is decided when the trade lands.</h2>
               <p>
                 The SDK finds candidates. You sign the size, makers, fee ceiling
@@ -229,19 +204,10 @@ export function Landing() {
               </p>
               <p>
                 A low ask can exceed a maker’s capacity once clearing accounts
-                for inventory, reserved collateral and outstanding claims.
-                Reprice a maker after signing to see the split change.
+                for inventory, reserved collateral and outstanding claims. Here,
+                Maker A offers all 100 lots at the lowest price, but its
+                collateral covers only 40. A second maker supplies the balance.
               </p>
-              <details>
-                <summary>What does “best” cover?</summary>
-                <p>
-                  The canonical route searches up to three signed makers and
-                  fills with up to two. It can refuse if its work budget runs
-                  out. The explicit route fixes the split. The local integration
-                  also lets a trader sign a menu of exact splits for clearing to
-                  compare.
-                </p>
-              </details>
             </div>
             <ExecutionLab />
           </div>

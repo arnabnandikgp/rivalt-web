@@ -21,3 +21,16 @@
   --r-font: "DM Sans", Arial, sans-serif;
   --r-mono: "IBM Plex Mono", monospace;
 }
+
+rivalt-theme { display: inline-flex; }
+.theme-switch {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  background: transparent; border: 1px solid currentColor; color: inherit;
+  border-radius: 50%; cursor: pointer;
+}
+.theme-switch::before {
+  content: ""; display: block; width: 15px; height: 15px;
+  border: 1.5px solid currentColor; border-radius: 50%;
+  background: linear-gradient(90deg,currentColor 50%,transparent 50%);
+}
+[data-theme="dark"] .theme-switch::before { transform: rotate(180deg); }
