@@ -411,6 +411,20 @@
   line-height: 1.55;
   color: var(--r-muted-light);
 }
+.product-trade {
+  position: relative;
+}
+.product-trade a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.product-trade a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+}
 @media (hover: hover) {
   .product-cards > div:hover {
     border-color: var(--r-signal);

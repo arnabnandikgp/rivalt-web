@@ -236,8 +236,12 @@ export function Landing() {
         >
           <h2 id="ecosystem-title">Trade. Earn. Build.</h2>
           <dl className="product-cards" aria-labelledby="ecosystem-title">
-            <div>
-              <dt>Trade</dt>
+            <div className="product-trade">
+              <dt>
+                <a href="/app">
+                  Trade <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+              </dt>
               <dd>
                 Sign one order and reach competing makers and pools. Clearing
                 checks their margin and commits the entire fill atomically.
