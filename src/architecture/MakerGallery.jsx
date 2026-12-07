@@ -1,252 +1,256 @@
 import React, { useState } from "react";
+import "./maker-gallery.css";
 
-const capitalSources = [
-  {
-    name: "Professional firm",
-    label: "Private capital",
-    detail:
-      "A trading firm commits its own collateral and carries the inventory on its own balance sheet.",
-  },
-  {
-    name: "Community pool",
-    label: "Pooled capital",
-    detail:
-      "LPs fund a passive pool together. Its strategy quotes within its mandate, and shareholders share the trading result.",
-  },
-  {
-    name: "Strategy vault",
-    label: "Managed capital",
-    detail:
-      "An independent operator manages committed capital under a vault mandate. The venue checks the funded lane on every fill.",
-  },
+const capital = [
+  [
+    "Professional market makers",
+    "Private capital",
+    "A firm backs its quotes with its own balance sheet.",
+  ],
+  [
+    "Community liquidity pools",
+    "Pooled capital",
+    "LPs contribute funds and share the pool’s trading results.",
+  ],
+  [
+    "Strategy vaults",
+    "Managed capital",
+    "An operator deploys capital under a vault mandate.",
+  ],
 ];
-const methods = [
-  {
-    name: "Canonical curve",
-    title: "Canonical curve",
-    status: "Integrated",
-    detail:
-      "An anchor, spread, inventory adjustment and depth determine each lot’s price. The funded pool prototype used an oracle-linked anchor.",
-  },
-  {
-    name: "Ladder",
-    title: "Binding ladder",
-    status: "Integrated",
-    detail:
-      "Publish a price and depth for each step. Once a level is consumed, the next lot takes the next level’s price.",
-  },
-  {
-    name: "Spline",
-    title: "Binding spline",
-    status: "Integrated",
-    detail:
-      "Publish regions with a starting price and a slope per lot. Clearing sums the marginal prices over the exact quantity taken.",
-  },
-  {
-    name: "Sparse menu",
-    title: "Binding sparse menu",
-    status: "Research prototype",
-    detail:
-      "Offer blocks at exact sizes and totals. Each point stands alone. A size between two blocks can have no quote.",
-  },
-  {
-    name: "Maker program",
-    title: "Proprietary quote program",
-    status: "Research prototype",
-    detail:
-      "An approved program can compute a quote from current inputs through a bounded, read-only call. Code identity, upgrades and failure handling still need qualification.",
-  },
-];
-const blocks = new Map([
-  [20, 2020],
-  [60, 6180],
-  [100, 10600],
-]);
-const sampleLots = 60;
-function marginal(method, lot) {
-  if (method === "Canonical curve") return 100 + 3 * (lot - 1);
-  if (method === "Ladder") return lot <= 30 ? 100 : lot <= 70 ? 104 : 108;
-  return lot <= 50 ? 100 + (lot - 1) * 0.04 : 102 + (lot - 51) * 0.12;
-}
-const x = (q) => 48 + 3.66 * q;
 
-function PricePlot({ method, size }) {
-  if (method === "Maker program")
-    return (
-      <svg viewBox="0 0 450 200" aria-hidden="true" className="price-plot">
-        <path d="M64 105H377" className="diagram-wire" />
-        <g className="module-label">
-          <text x="64" y="70">
-            Request
-          </text>
-          <text x="64" y="136">
-            {size} lots
-          </text>
-          <text x="374" y="70">
-            Response
-          </text>
-          <text x="374" y="136">
-            Firm gross
-          </text>
-        </g>
-        <circle cx="64" cy="105" r="6" className="chart-point" />
-        <circle cx="374" cy="105" r="6" className="chart-point" />
-        <rect
-          x="154"
-          y="79"
-          width="142"
-          height="52"
-          rx="3"
-          className="module-box"
-        />
-        <text x="225" y="111" className="module-center">
-          quote(size)
-        </text>
-      </svg>
-    );
-  const canonical = method === "Canonical curve";
-  const y = (price) => 148 - (price - 100) * (canonical ? 0.32 : 12);
-  const ticks = canonical ? [100, 250, 400] : [100, 104, 108];
-  const sparse = method === "Sparse menu";
-  const unitPrice = (q) => (sparse ? blocks.get(q) / q : marginal(method, q));
-  const prices = Array.from({ length: 100 }, (_, i) => [
-    x(i + 1),
-    y(marginal(method, i + 1)),
-  ]);
-  const line =
-    method === "Ladder"
-      ? `M${x(0)} ${y(100)}H${x(30)}V${y(104)}H${x(70)}V${y(108)}H${x(100)}`
-      : "M" + prices.map((pair) => pair.join(" ")).join(" L");
+function CapitalMark({ index }) {
   return (
-    <svg className="price-plot" viewBox="0 0 450 200" aria-hidden="true">
-      {ticks.map((p) => (
-        <g key={p}>
-          <path d={`M48 ${y(p)}H414`} className="chart-guide" />
-          <text x="35" y={y(p) + 4} textAnchor="end">
-            {p}
-          </text>
-        </g>
-      ))}
-      <path d="M48 22V160H414" className="chart-guide" />
-      {[0, 20, 40, 60, 80, 100].map((q) => (
-        <text key={q} x={x(q)} y="181" textAnchor="middle">
-          {q}
-        </text>
-      ))}
-      {!sparse && (
+    <svg viewBox="0 0 76 50" className="atlas-mark" aria-hidden="true">
+      {index === 0 && (
         <>
-          <path d={line + ` V159H${x(0)}Z`} className="chart-wash" />
-          <path d={line} className="quote-line" />
+          <path d="m9 29 29-13 29 13-29 13z M9 24l29 13 29-13 M9 19l29 13 29-13" />
+          <path
+            className="signal"
+            d="m9 18 29-13 29 13-29 13z M27 18l11-5 11 5-11 5z"
+          />
         </>
       )}
-      <path d={`M${x(size)} 25V160`} className="quantity-guide" />
-      {sparse &&
-        [...blocks.keys()].map((q) => (
-          <circle
-            key={q}
-            cx={x(q)}
-            cy={y(unitPrice(q))}
-            r="5"
-            className="chart-point"
-          />
-        ))}
-      {(!sparse || blocks.has(size)) && (
-        <circle
-          cx={x(size)}
-          cy={y(unitPrice(size))}
-          r="7"
-          className="selected-point"
-        />
+      {index === 1 && (
+        <>
+          <path d="M12 25c0 7 12 13 26 13s26-6 26-13 M12 25v6c0 7 12 13 26 13s26-6 26-13v-6 M15 20c4-4 13-7 23-7s19 3 23 7" />
+          {[23, 38, 53].map((x, i) => (
+            <g key={x} className="signal">
+              <circle cx={x} cy={i === 1 ? 5 : 12} r="3" />
+              <path d={`M${x} ${i === 1 ? 10 : 17}v9`} />
+            </g>
+          ))}
+        </>
+      )}
+      {index === 2 && (
+        <>
+          <path d="m15 15 17-9 29 8v26l-17 7-29-9z M15 15l29 8 17-9 M44 23v24" />
+          <g className="signal">
+            <ellipse
+              cx="30"
+              cy="29"
+              rx="6"
+              ry="7"
+              transform="rotate(-20 30 29)"
+            />
+            <path d="m30 29 4-3 M21 21l2 1 M36 36l2 1" />
+          </g>
+        </>
       )}
     </svg>
   );
 }
 
-export function MakerGallery() {
-  const [method, setMethod] = useState(0);
-  const [sourceIndex, setSourceIndex] = useState(0);
-  const source = capitalSources[sourceIndex];
-  const selected = methods[method];
+const methods = [
+  {
+    name: "Canonical curve",
+    detail: "An anchor, spread and inventory determine the price.",
+    plot: <path d="M8 39 Q48 39 78 9" />,
+  },
+  {
+    name: "Binding ladder",
+    detail: "Each level offers a fixed price and quantity.",
+    plot: <path d="M8 38h17v-7h17v-9h17v-11h19" />,
+  },
+  {
+    name: "Binding spline",
+    detail: "Joined segments set the marginal price per lot.",
+    plot: (
+      <>
+        <path d="m8 38 20-6 20-14 30-7" />
+        {[
+          [28, 32],
+          [48, 18],
+        ].map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="2.8" />
+        ))}
+      </>
+    ),
+  },
+  {
+    name: "Sparse quotations",
+    detail: "Only the published block sizes carry a quote.",
+    plot: (
+      <>
+        {[
+          [14, 36],
+          [34, 29],
+          [58, 18],
+          [76, 13],
+        ].map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="3.3" />
+        ))}
+      </>
+    ),
+  },
+  {
+    name: "Proprietary maker program",
+    detail: "A bounded program computes a quote at execution.",
+    plot: (
+      <>
+        <path d="M6 14h13l10 10h5 M6 35h13l10-11 M56 24h22m-5-5 5 5-5 5" />
+        <rect x="34" y="11" width="22" height="26" rx="3" />
+        <path d="m43 19-4 5 4 5m4-10 4 5-4 5" />
+      </>
+    ),
+  },
+];
+
+function Strand({ from, to, active, delay }) {
+  const path = `M${from} 0 C${from} 42 ${to} 58 ${to} 100`;
   return (
-    <div className="liquidity-showcase">
-      <div className="capital-choice">
-        <h3>Who supplies the capital?</h3>
-        <div
-          role="group"
-          aria-label="Capital source"
-          className="capital-options"
-        >
-          {capitalSources.map((item, i) => (
-            <button
-              key={item.name}
-              aria-pressed={sourceIndex === i}
-              onClick={() => setSourceIndex(i)}
-            >
-              {item.name}
-            </button>
-          ))}
-        </div>
-        <p>{source.detail}</p>
-      </div>
-      <div className="maker-gallery">
-        <div
-          className="method-list"
-          role="group"
-          aria-label="Quotation interface"
-        >
-          <h3>How does it quote?</h3>
-          {methods.map((item, i) => (
-            <button
-              key={item.name}
-              aria-pressed={i === method}
-              onClick={() => setMethod(i)}
-            >
-              {item.name}
-              <span aria-hidden="true">↗</span>
-            </button>
-          ))}
-        </div>
-        <div className="maker-workbench">
-          <div className="bench-head">
-            <h3>{selected.title}</h3>
-            <span className="publication-status">{selected.status}</span>
-          </div>
-          <p>{selected.detail}</p>
-          <figure className="quote-chart">
-            <figcaption>
-              {selected.name === "Sparse menu"
-                ? "Block average per lot"
-                : selected.name === "Maker program"
-                  ? "Read-only quote request"
-                  : "Marginal ask per lot"}
-            </figcaption>
-            <PricePlot method={selected.name} size={sampleLots} />
-            {selected.name !== "Maker program" && (
-              <div className="chart-axis">Quantity in lots</div>
-            )}
-          </figure>
-        </div>
-      </div>
-      <figure
-        className="liquidity-flow"
-        aria-label="Selected funding and pricing flow into common clearing"
+    <g data-active={active}>
+      <path d={path} className="atlas-wire" />
+      <path
+        d={path}
+        pathLength="100"
+        className="atlas-pulse"
+        style={{ animationDelay: `-${delay}s` }}
+      />
+    </g>
+  );
+}
+
+function Strands({ outgoing = false, active }) {
+  const sources = capital.map((_, i) => ((i + 0.5) * 1000) / capital.length);
+  const targets = methods.map((_, i) => ((i + 0.5) * 1000) / methods.length);
+  return (
+    <div
+      className={`atlas-strands ${outgoing ? "outgoing" : "incoming"}`}
+      aria-hidden="true"
+    >
+      <svg
+        className="atlas-wide-wire"
+        viewBox="0 0 1000 100"
+        preserveAspectRatio="none"
       >
-        <div className="flow-inputs">
-          <span>{source.label}</span>
-          <span>{selected.name}</span>
-        </div>
-        <svg viewBox="0 0 60 66" aria-hidden="true" preserveAspectRatio="none">
-          <path d="M0 14H8C25 14 22 33 44 33H60 M0 52H8C25 52 22 33 44 33" />
-        </svg>
-        <div className="flow-clearing">
-          <strong>Rivalt clearing</strong>
-          <span>Route · check margin · settle</span>
-        </div>
-        <figcaption>
-          Every source competes on executable terms. The pool prototype used
-          canonical quotes; other combinations illustrate the design space.
-        </figcaption>
-      </figure>
+        {targets.map((x, i) =>
+          outgoing ? (
+            <Strand
+              key={i}
+              from={x}
+              to={500}
+              active={active === i}
+              delay={i * 0.83}
+            />
+          ) : (
+            sources.map((source, j) => (
+              <Strand
+                key={i + "-" + j}
+                from={source}
+                to={x}
+                active={active === i}
+                delay={i * 0.83 + j * 0.49}
+              />
+            ))
+          ),
+        )}
+      </svg>
+      <svg
+        className="atlas-narrow-wire"
+        viewBox="0 0 1000 100"
+        preserveAspectRatio="none"
+      >
+        {outgoing ? (
+          <Strand from={1000} to={500} delay={2} />
+        ) : (
+          sources.map((x, i) => (
+            <Strand key={i} from={x} to={0} delay={i * 0.8} />
+          ))
+        )}
+      </svg>
     </div>
+  );
+}
+
+export function MakerGallery() {
+  const [hover, setHover] = useState(null);
+  const [pinned, setPinned] = useState(null);
+  const active = hover ?? pinned;
+  return (
+    <figure
+      className="liquidity-atlas"
+      aria-label="Open Liquidity architecture"
+      data-tracing={active !== null}
+    >
+      <h3 className="atlas-label">Sources of capital</h3>
+      <ul className="atlas-sources">
+        {capital.map(([name, kind, detail], i) => (
+          <li key={name}>
+            <CapitalMark index={i} />
+            <small>{kind}</small>
+            <strong>{name}</strong>
+            <p>{detail}</p>
+          </li>
+        ))}
+      </ul>
+      <Strands active={active} />
+      <h3 className="atlas-label pricing-label">Programmable pricing</h3>
+      <ul className="atlas-methods">
+        {methods.map(({ name, detail, plot }, i) => (
+          <li key={name} data-active={active === i}>
+            <button
+              type="button"
+              aria-label={name}
+              aria-describedby={`quote-detail-${i}`}
+              aria-pressed={pinned === i}
+              onClick={() => setPinned(pinned === i ? null : i)}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setHover(i);
+              }}
+              onPointerLeave={() => setHover(null)}
+            >
+              <svg viewBox="0 0 86 48" aria-hidden="true">
+                {i !== 4 && <path className="atlas-axis" d="M5 7v35h76" />}
+                {plot}
+              </svg>
+              <strong>{name}</strong>
+            </button>
+            <p id={`quote-detail-${i}`}>{detail}</p>
+          </li>
+        ))}
+      </ul>
+      <Strands outgoing active={active} />
+      <div className="atlas-clearing">
+        <h3>
+          <img src="/brand/mark-signal.svg" width="36" height="36" alt="" />
+          Rivalt
+        </h3>
+        <ul>
+          {[
+            "On-chain JIT routing",
+            "Financial admission",
+            "Atomic clearing",
+          ].map((op) => (
+            <li key={op}>{op}</li>
+          ))}
+        </ul>
+      </div>
+      <figcaption>
+        Funded pool prototypes use canonical quotes. Ladders and splines are
+        integrated pricing interfaces. Sparse quotes and proprietary programs
+        remain prototypes. Production pool integration is pending.
+      </figcaption>
+    </figure>
   );
 }

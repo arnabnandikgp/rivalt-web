@@ -100,10 +100,7 @@
   color: var(--r-paper);
 }
 .kicker,
-.chart-axis,
-.quote-chart figcaption,
 .figure-top span,
-.publication-status,
 .research-list a > span {
   font: 500 11px/1.4 var(--r-mono);
   letter-spacing: 0.045em;
@@ -206,8 +203,7 @@
   padding-top: 15px;
 }
 .market-structures p,
-.outlook p,
-.maker-workbench > p {
+.outlook p {
   font-size: 15px;
   line-height: 1.55;
   color: var(--r-muted-light);
@@ -219,124 +215,18 @@
   border-block: 1px solid var(--r-rule-light);
   background: color-mix(in srgb, var(--r-sage) 38%, var(--r-paper));
 }
-.maker-gallery {
-  display: grid;
-  grid-template-columns: 0.6fr 1.4fr;
-  gap: clamp(25px, 5vw, 70px);
-  margin-top: clamp(26px, 4vw, 60px);
-  align-items: start;
-}
-.method-list {
-  display: grid;
-  border-top: 1px solid var(--r-rule-light);
-}
-.method-list button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  text-align: left;
-  padding: 17px 10px 17px 0;
-  border-bottom: 1px solid var(--r-rule-light);
-  font-size: clamp(17px, 1.8vw, 25px);
-  letter-spacing: -0.035em;
-}
-.method-list button span {
-  opacity: 0;
-}
-.method-list button[aria-pressed="true"] {
-  color: var(--r-rust);
-  font-weight: 650;
-}
-.method-list button[aria-pressed="true"] span,
-.method-list button:hover span {
-  opacity: 1;
-}
-.maker-workbench {
-  padding: clamp(16px, 2.4vw, 34px);
-  background: var(--r-paper);
-  border: 1px solid var(--r-rule-light);
-  border-radius: 4px;
-}
-.bench-head,
 .figure-top,
 .lab-order,
-.risk-metrics,
-.quote-chart figcaption {
+.risk-metrics {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
-.publication-status {
-  color: var(--r-muted-light);
-  text-align: right;
-  font-size: 10px;
-}
-.maker-workbench > p {
-  margin-top: 10px;
-  min-height: 3.1em;
-}
-.quote-chart {
-  margin: 18px 0 14px;
-  border-top: 1px solid var(--r-rule-light);
-  padding-top: 12px;
-}
-.quote-chart figcaption,
-.chart-axis {
-  color: var(--r-muted-light);
-  font-size: 10px;
-}
-.price-plot {
-  display: block;
-  width: 100%;
-  max-height: 235px;
-}
-.price-plot text,
 .risk-instrument svg text,
 .parallel-figure svg text {
   fill: var(--r-muted-light);
   font: 12px var(--r-mono);
-}
-.chart-guide,
-.diagram-wire,
-.quantity-guide {
-  stroke: var(--r-rule-light);
-  fill: none;
-}
-.quantity-guide {
-  stroke: var(--r-muted-light);
-  stroke-dasharray: 3 4;
-}
-.quote-line {
-  fill: none;
-  stroke: var(--r-rust);
-  stroke-width: 3;
-}
-.chart-wash {
-  fill: var(--r-signal);
-  opacity: 0.08;
-}
-.chart-point,
-.selected-point {
-  fill: var(--r-rust);
-}
-.selected-point {
-  stroke: var(--r-paper);
-  stroke-width: 2;
-}
-.chart-axis {
-  text-align: center;
-}
-.module-label text,
-.module-center {
-  text-anchor: middle;
-}
-.module-box {
-  fill: var(--r-ink);
-}
-.price-plot text.module-center {
-  fill: var(--r-paper);
-  font-size: 16px;
 }
 .ink-section {
   background: var(--r-base);
@@ -648,9 +538,6 @@
   .risk-metrics {
     gap: 8px;
   }
-  .maker-gallery {
-    grid-template-columns: 0.5fr 1fr;
-  }
 }
 @media (max-width: 700px) {
   .landing {
@@ -682,7 +569,6 @@
   .execution-spread,
   .risk-spread,
   .parallel-spread,
-  .maker-gallery,
   .demo-copy {
     grid-template-columns: 1fr;
   }
@@ -713,17 +599,6 @@
   }
   .market-structures h3 {
     margin: 0;
-  }
-  .maker-gallery {
-    gap: 14px;
-  }
-  .method-list {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 15px;
-  }
-  .method-list button {
-    min-height: 44px;
-    padding-block: 9px;
   }
   .risk-metrics {
     gap: 18px;
@@ -760,16 +635,9 @@
   .landing h3 {
     font-size: 19px;
   }
-  .bench-head {
-    align-items: start;
-  }
-  .publication-status {
-    max-width: 100px;
-  }
 }
 
 @media (max-width: 700px) {
-  .price-plot text,
   .risk-instrument svg text {
     font-size: 15px;
   }

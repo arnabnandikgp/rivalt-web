@@ -156,8 +156,7 @@ export function Landing() {
               <p>
                 Who funds a maker and how it quotes are separate choices. A firm
                 and a community pool can use the same curve, or compete with
-                different prices for the same order. Explore the combinations
-                below.
+                different prices for the same order.
               </p>
             </div>
             <MakerGallery />

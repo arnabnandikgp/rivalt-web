@@ -43,22 +43,22 @@ try {
   await page.getByRole("link", {name:"Open Liquidity research"}).waitFor();
   await page.getByRole("link", {name:"Execution architecture"}).waitFor();
   const maker = page.locator("#makers");
-  for (const name of ["Community pool", "Strategy vault", "Professional firm"]) {
-    await maker.getByRole("button", {name,exact:true}).click();
-    assert.equal(await maker.getByRole("button",{name:"Canonical curve",exact:true}).getAttribute("aria-pressed"), "true");
+  const atlas = maker.getByRole("figure", { name: "Open Liquidity architecture" });
+  for (const name of ["Professional market makers", "Community liquidity pools", "Strategy vaults"]) {
+    assert.ok(await atlas.getByText(name, { exact: true }).isVisible());
   }
-  assert.equal(await maker.getByRole("button", { name: /\d+ lots/ }).count(), 0);
-  for (const [method, title] of [
-    ["Canonical curve", "Canonical curve"],
-    ["Ladder", "Binding ladder"],
-    ["Spline", "Binding spline"],
-    ["Sparse menu", "Binding sparse menu"],
-    ["Maker program", "Proprietary quote program"],
-  ]) {
-    await maker.getByRole("button", { name: method, exact: true }).click();
-    await maker.getByRole("heading", { name: title, exact: true }).waitFor();
-    assert.deepEqual(await maker.locator(".flow-inputs span").allTextContents(), ["Private capital", method]);
-    assert.doesNotMatch(await maker.innerText(), /Quote for 60 lots|gross units/);
+  const pricing = atlas.getByRole("button");
+  assert.deepEqual(await pricing.evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label"))),
+    ["Canonical curve", "Binding ladder", "Binding spline", "Sparse quotations", "Proprietary maker program"]);
+  for (const button of await pricing.all()) {
+    assert.ok(await button.isVisible());
+    await button.hover();
+    assert.equal(await atlas.locator('.atlas-wide-wire g[data-active="true"]').count(), 4);
+    await button.click();
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+  }
+  for (const op of ["On-chain JIT routing", "Financial admission", "Atomic clearing"]) {
+    assert.ok(await atlas.getByText(op, { exact: true }).isVisible());
   }
   for (const [id, scenes] of [["execution",5],["risk",3],["clearing",3]]) {
     const panel = page.locator("#"+id);
