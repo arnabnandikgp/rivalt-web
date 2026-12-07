@@ -236,7 +236,7 @@ export function Landing() {
           aria-labelledby="ecosystem-title"
         >
           <h2 id="ecosystem-title">Trade. Earn. Build.</h2>
-          <dl className="product-lines">
+          <dl className="product-cards" aria-labelledby="ecosystem-title">
             <div>
               <dt>Trade</dt>
               <dd>
