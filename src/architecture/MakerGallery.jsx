@@ -139,30 +139,47 @@ function PricePlot({ method, size }) {
   );
 }
 
+function QuoteShape({ method }) {
+  return (
+    <svg viewBox="0 0 100 80" aria-hidden="true" className="quote-shape">
+      {method === 0 && <path d="M5 67H30V44H54V21H92" />}
+      {method === 1 && <path d="M4 69L31 51L56 22L96 5" />}
+      {method === 2 && [[9,68],[48,39],[88,9]].map(([cx,cy]) => (
+        <circle key={cx} cx={cx} cy={cy} r="6" />
+      ))}
+    </svg>
+  );
+}
+
 export function MakerGallery() {
-  const [method, setMethod] = useState(0);
+  const [method, setMethod] = useState(1);
   const [size, setSize] = useState(40);
   const selected = methods[method],
     total = gross(method, size);
   return (
     <div className="maker-gallery">
-      <div
-        className="method-list"
-        role="group"
-        aria-label="Quotation interface"
-      >
-        {methods.map((item, i) => (
-          <button
-            key={item.name}
-            aria-pressed={i === method}
-            onClick={() => setMethod(i)}
-          >
-            {item.name}
-            <span aria-hidden="true">↗</span>
-          </button>
-        ))}
+      <div className="maker-map" role="group" aria-label="Quotation interface">
+        <div className="quote-inputs">
+          {methods.slice(0, 3).map((item, i) => (
+            <button type="button" key={item.name} aria-pressed={method === i}
+              aria-controls="quote-detail" onClick={() => setMethod(i)}>
+              <QuoteShape method={i} />
+              <span>{item.name}</span>
+            </button>
+          ))}
+        </div>
+        <svg className="quote-wires" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">
+          {["M50 0V16L150 51", "M150 0V51", "M250 0V16L150 51"].map((path,i) => (
+            <path key={path} d={path} className={method === i ? "selected-wire" : undefined} />
+          ))}
+        </svg>
+        <div className="quote-router">Router</div>
+        <button type="button" className="program-input" aria-label="Maker program"
+          aria-pressed={method === 3} aria-controls="quote-detail" onClick={() => setMethod(3)}>
+          Maker program <span>Read-only quote call</span>
+        </button>
       </div>
-      <div className="maker-workbench">
+      <div className="maker-workbench" id="quote-detail">
         <div className="bench-head">
           <h3>{selected.title}</h3>
           <span className="publication-status">{selected.status}</span>

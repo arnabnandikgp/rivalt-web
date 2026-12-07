@@ -336,36 +336,55 @@
 }
 .maker-gallery {
   display: grid;
-  grid-template-columns: 0.6fr 1.4fr;
+  grid-template-columns: 1fr 1.12fr;
   gap: clamp(25px, 5vw, 70px);
   margin-top: clamp(26px, 4vw, 60px);
   align-items: start;
 }
-.method-list {
+.maker-map {
+  --map-accent: var(--r-rust);
+  border: 1px solid var(--r-rule-light);
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 44px) clamp(12px, 2vw, 28px) 0;
+  background: var(--r-paper);
+}
+.quote-inputs {
   display: grid;
-  border-top: 1px solid var(--r-rule-light);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.method-list button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  text-align: left;
-  padding: 17px 10px 17px 0;
-  border-bottom: 1px solid var(--r-rule-light);
-  font-size: clamp(17px, 1.8vw, 25px);
-  letter-spacing: -0.035em;
+.quote-inputs button {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: var(--r-muted-light);
+  padding: 4px 0 8px;
+  font-size: clamp(12px, 1vw, 15px);
 }
-.method-list button span {
-  opacity: 0;
+.quote-inputs button:is([aria-pressed=true], :hover),
+.program-input[aria-pressed=true] { color: var(--map-accent); }
+.quote-shape { width: 76%; max-width: 122px; }
+.quote-shape path { stroke: currentColor; stroke-width: 4; fill: none; }
+.quote-shape circle { fill: currentColor; }
+.quote-wires { display: block; width: 100%; height: clamp(54px, 6vw, 90px); }
+.quote-wires path { fill: none; stroke: var(--r-muted-light); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.quote-wires .selected-wire { stroke: var(--map-accent); }
+.quote-router {
+  width: 46%;
+  margin: 0 auto clamp(20px, 3vw, 38px);
+  padding: 9px;
+  text-align: center;
+  font-size: clamp(19px, 2vw, 28px);
+  font-weight: 560;
+  background: color-mix(in srgb, var(--map-accent) 8%, var(--r-paper));
+  border: 1.5px solid var(--map-accent);
+  border-radius: 8px;
 }
-.method-list button[aria-pressed="true"] {
-  color: var(--r-rust);
-  font-weight: 650;
+.program-input {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 46px;
+  border-top: 1px solid var(--r-rule-light); font-size: 14px;
 }
-.method-list button[aria-pressed="true"] span,
-.method-list button:hover span {
-  opacity: 1;
-}
+.program-input span { font: 11px var(--r-mono); color: var(--r-muted-light); }
 .maker-workbench {
   padding: clamp(16px, 2.4vw, 34px);
   background: var(--r-paper);
@@ -819,7 +838,7 @@
     gap: 8px;
   }
   .maker-gallery {
-    grid-template-columns: 0.5fr 1fr;
+    grid-template-columns: 0.95fr 1fr;
   }
 }
 @media (max-width: 700px) {
@@ -907,14 +926,6 @@
   }
   .maker-gallery {
     gap: 14px;
-  }
-  .method-list {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 15px;
-  }
-  .method-list button {
-    min-height: 44px;
-    padding-block: 9px;
   }
   .size-selector button,
   .case-select button {
