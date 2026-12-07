@@ -14,13 +14,11 @@
   outline: 2px solid var(--accent-text);
   outline-offset: 3px;
 }
-.landing > main > section {
-  min-block-size: 100svh;
-  align-content: center;
-}
 .landing > main > .hero-stage {
   min-block-size: calc(100svh - var(--landing-header-height, 0px));
+  align-content: center;
 }
+.landing section[id],
 .landing main {
   scroll-margin-top: 22px;
 }
