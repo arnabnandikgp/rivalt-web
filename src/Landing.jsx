@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Brand, Coin } from "./shared.jsx";
 import { assets, usd } from "./market.js";
@@ -64,12 +64,30 @@ function MarketLinks() {
   );
 }
 export function Landing() {
+  const landing = useRef(null);
+  const header = useRef(null);
+
+  useLayoutEffect(() => {
+    const page = landing.current;
+    const navigation = header.current;
+    const updateHeaderHeight = () => {
+      page.style.setProperty(
+        "--landing-header-height",
+        `${navigation.getBoundingClientRect().height}px`,
+      );
+    };
+    updateHeaderHeight();
+    const observer = new ResizeObserver(updateHeaderHeight);
+    observer.observe(navigation);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="landing">
+    <div className="landing" ref={landing}>
       <a className="skip" href="#overview">
         Skip to content
       </a>
-      <header className="site-header">
+      <header className="site-header" ref={header}>
         <div className="site-nav landing-wrap">
           <Brand tone="ink" />
           <nav aria-label="Main">
