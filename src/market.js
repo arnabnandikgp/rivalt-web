@@ -115,19 +115,26 @@ const tiers = [
     [11.3, 950],
   ],
 ];
-export function makeBook(symbol, mid) {
+export function makeBook(symbol, mid, quoteTick = 0) {
   const asset = assets[symbol];
   function levels(sign) {
     return tiers
-      .flatMap((rows, maker) =>
-        rows.map(([bps, lots]) => ({
+      .flatMap((rows, maker) => {
+        // Move depth between each maker's two closest levels while preserving total capacity.
+        const seed =
+          quoteTick * 24 + maker * 2 + asset.scale * 6 + (sign > 0 ? 1 : 0);
+        const shift = quoteTick
+          ? Math.round(rows[0][1] * (noise(seed) - 0.5) * 0.7)
+          : 0;
+        const adjustments = [shift, -shift, 0];
+        return rows.map(([bps, lots], tier) => ({
           maker: makers[maker],
-          lots: lots * asset.scale,
+          lots: (lots + adjustments[tier]) * asset.scale,
           cents:
             Math.round(mid * 100) +
             sign * Math.max(1, Math.round((mid * 100 * bps) / 10000)),
-        })),
-      )
+        }));
+      })
       .sort((a, b) => sign * (a.cents - b.cents));
   }
   return { buy: levels(1), sell: levels(-1) };

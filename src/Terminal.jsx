@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   ChevronDown,
   Layers3,
@@ -32,15 +32,20 @@ export function Terminal({ markets }) {
   const [symbol, setSymbol] = useState(
     Object.hasOwn(assets, query) ? query : "BTC",
   );
-  const [minutes, setMinutes] = useState(5),
-    [depth, setDepth] = useState(
-      () => matchMedia("(min-width: 1050px)").matches,
-    );
+  const [minutes, setMinutes] = useState(5);
+  const [depth, setDepth] = useState(false);
+  const [quoteTick, setQuoteTick] = useState(0);
   const [count, setCount] = useState(144);
   const [volume, setVolume] = useState(true);
   const [crosshair, setCrosshair] = useState(true);
   const [expanded, setExpanded] = useState(false);
-  React.useEffect(() => {
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setQuoteTick((tick) => tick + 1);
+    }, 1400);
+    return () => window.clearInterval(timer);
+  }, []);
+  useEffect(() => {
     if (!expanded) return;
     const close = (e) => {
       if (e.key === "Escape") setExpanded(false);
@@ -56,7 +61,10 @@ export function Terminal({ markets }) {
   );
   const visibleBars = Math.min(availableBars, count);
   const minimumBars = Math.min(availableBars, 12);
-  const book = useMemo(() => makeBook(symbol, mid), [symbol, mid]);
+  const book = useMemo(
+    () => makeBook(symbol, mid, quoteTick),
+    [symbol, mid, quoteTick],
+  );
   const change = (mid / series[0].open - 1) * 100;
   const date = new Date(point.time * 1000).toISOString().slice(0, 10);
   function changeMarket(s) {
@@ -143,8 +151,8 @@ export function Terminal({ markets }) {
               <span className="chart-source">Demo price</span>
               <button
                 className={"depth-toggle" + (depth ? " active" : "")}
-                aria-pressed={depth}
-                onClick={() => setDepth(!depth)}
+                aria-expanded={depth}
+                onClick={() => setDepth((visible) => !visible)}
               >
                 <Layers3 size={14} />
                 Depth

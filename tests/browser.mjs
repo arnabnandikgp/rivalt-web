@@ -106,12 +106,27 @@ try {
   await page.getByRole("heading", { name: "Order intent" }).waitFor();
   await page.getByRole("button", { name: "Switch to light mode" }).click();
   const depth = page.getByRole("button", { name: "Depth", exact: true });
-  assert.equal(await depth.getAttribute("aria-pressed"), "true");
-  await depth.click();
+  assert.equal(await depth.getAttribute("aria-expanded"), "false");
   assert.equal(await page.getByRole("heading", { name: "Maker depth" }).count(), 0);
   await depth.click();
   await page.getByRole("heading", { name: "Maker depth" }).waitFor();
-  await page.getByRole("button", {name:"Change depth units"}).click();
+  assert.equal(await depth.getAttribute("aria-expanded"), "true");
+  await page.getByRole("button", { name: "Change depth units" }).click();
+  const bestBidSize = ".book .book-mid + .bid span:nth-of-type(2)";
+  const initialSize = await page.locator(bestBidSize).textContent();
+  await page.waitForFunction(
+    ({ selector, initial }) => {
+      const size = document.querySelector(selector)?.textContent;
+      return Boolean(size && size !== initial);
+    },
+    { selector: bestBidSize, initial: initialSize },
+    { timeout: 7000 },
+  );
+  await depth.click();
+  assert.equal(await depth.getAttribute("aria-expanded"), "false");
+  await page.getByRole("heading", { name: "Maker depth" }).waitFor({ state: "hidden" });
+  await depth.click();
+  await page.getByRole("heading", { name: "Maker depth" }).waitFor();
   await page.getByRole("button", {name:"Max",exact:true}).click();
   assert.equal(await page.getByRole("button", {name:"Preview order"}).isEnabled(), true);
   await page.getByRole("button",{name:"Expand chart"}).click();

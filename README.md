@@ -9,7 +9,7 @@ Use Node 22.12+ or 24 LTS. Run `npm ci`, then `npm run dev`. Run `npm test` for 
 ## What the demo shows
 
 - The read-only API fetches the sponsored BTC/USD and ETH/USD accounts together from Solana mainnet. It checks the receiver, discriminator, verification level, feed ID, price and publish time. The demo uses the oracle index for its risk mark. The interface shows source time and marks late or unavailable data. A timestamped bundled snapshot also works offline. [Pyth sponsored feeds](https://docs.pyth.network/pro/sponsored-feeds)
-- Demo candles, volume, funding, three maker curves and example positions are simulated. The depth ladder combines incremental levels across the three makers. The preview searches all maker pairs for the best full-size fill from those same levels. It estimates a 2 bps taker fee. It neither executes a trade nor consumes depth.
+- Demo candles, volume, funding, three maker curves and example positions are simulated. Select **Depth** to open the collapsed orderbook. The ladder combines incremental levels across the three makers, whose quotes move size between their nearest price levels. The preview searches all maker pairs for the best full-size fill from those same levels. It estimates a 2 bps taker fee. It neither executes a trade nor consumes depth.
 - Solana Wallet Standard connection is optional and shares the public address. The example account is independent of the connected wallet. The app makes no wallet signing or transaction requests.
 
 ## Vercel

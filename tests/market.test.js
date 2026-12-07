@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   makeBook,
+  maxOrderLots,
   preview,
   ladder,
   assets,
@@ -51,6 +52,22 @@ test("the ladder groups overlapping levels and sums incremental sizes", () => {
       { cents: 102, lots: 2, cumulative: 10 },
     ],
   );
+});
+test("simulated quotes move near-mid quantities while preserving prices and capacity", () => {
+  for (const symbol of Object.keys(assets)) {
+    const opening = makeBook(symbol, mid);
+    const updated = makeBook(symbol, mid, 1);
+    for (const side of ["buy", "sell"]) {
+      assert.notEqual(updated[side][0].lots, opening[side][0].lots);
+      assert.deepEqual(
+        updated[side].map(({ cents }) => cents),
+        opening[side].map(({ cents }) => cents),
+      );
+      assert.deepEqual(updated[side].slice(6), opening[side].slice(6));
+      assert.ok(updated[side].every(({ lots }) => Number.isInteger(lots) && lots > 0));
+      assert.equal(maxOrderLots(updated[side]), maxOrderLots(opening[side]));
+    }
+  }
 });
 test("chart mid matches the book, and later ticks preserve closed candles", () => {
   for (const s of Object.keys(assets)) {
