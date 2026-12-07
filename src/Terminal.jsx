@@ -43,7 +43,7 @@ export function Terminal({ markets }) {
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (!document.hidden) setQuoteTick((tick) => tick + 1);
-    }, 1400);
+    }, 650);
     return () => window.clearInterval(timer);
   }, []);
   useEffect(() => {
@@ -159,7 +159,10 @@ export function Terminal({ markets }) {
               <button
                 className={"depth-toggle" + (depth ? " active" : "")}
                 aria-expanded={depth}
-                onClick={() => setDepth((visible) => !visible)}
+                onClick={() => {
+                  if (!depth) setQuoteTick((tick) => tick + 1);
+                  setDepth(!depth);
+                }}
               >
                 <Layers3 size={14} />
                 Depth
