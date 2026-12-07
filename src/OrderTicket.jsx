@@ -1,9 +1,20 @@
 import React, { useState } from "react";
-import { ArrowUpRight, Check, Info } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Info } from "lucide-react";
 import { assets, usd, preview, maxOrderLots } from "./market.js";
 import { Modal } from "./shared.jsx";
 
-export function OrderTicket({ symbol, book, mid }) {
+const marginModes = {
+  Cross: "Available margin is shared across positions in the cross-margin account.",
+  Isolated: "Collateral assigned to this position is kept separate from other positions.",
+};
+
+export function OrderTicket({
+  symbol,
+  book,
+  mid,
+  marginMode,
+  onMarginModeChange,
+}) {
   const [side, setSide] = useState("buy"),
     [size, setSize] = useState(symbol === "BTC" ? "0.1" : "1");
   const [review, setReview] = useState(null);
@@ -19,6 +30,42 @@ export function OrderTicket({ symbol, book, mid }) {
         <h2>Order intent</h2>
       </div>
       <div className="ticket-body">
+        <details
+          className="margin-mode"
+          onKeyDown={(event) => {
+            const disclosure = event.currentTarget;
+            if (event.key === "Escape" && disclosure.open) {
+              disclosure.open = false;
+              disclosure.querySelector("summary").focus();
+            }
+          }}
+        >
+          <summary>
+            <span>Margin mode</span>
+            <strong>
+              {marginMode} <ChevronDown size={15} aria-hidden="true" />
+            </strong>
+          </summary>
+          <fieldset className="margin-options">
+            <legend className="sr">Margin mode</legend>
+            {Object.entries(marginModes).map(([mode, description]) => (
+              <label className="margin-option" key={mode}>
+                <input
+                  type="radio"
+                  name="margin-mode"
+                  checked={marginMode === mode}
+                  onChange={() => onMarginModeChange(mode)}
+                  aria-labelledby={`margin-mode-${mode}`}
+                  aria-describedby={`margin-description-${mode}`}
+                />
+                <span>
+                  <strong id={`margin-mode-${mode}`}>{mode}</strong>
+                  <span id={`margin-description-${mode}`}>{description}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        </details>
         <div className="order-type">
           <strong>Market</strong>
           <span>Fill or kill</span>
@@ -103,7 +150,7 @@ export function OrderTicket({ symbol, book, mid }) {
         <button
           className="action wide"
           disabled={!ok}
-          onClick={() => setReview({ ...result, side })}
+          onClick={() => setReview({ ...result, side, marginMode })}
         >
           Preview order <ArrowUpRight size={16} />
         </button>
@@ -134,9 +181,12 @@ export function OrderTicket({ symbol, book, mid }) {
         <Modal title="Order preview" onClose={() => setReview(null)}>
           <p>
             {review.side === "buy" ? "Buy" : "Sell"} {review.quantity} {symbol}
-            -PERP
           </p>
           <dl className="summary">
+            <div>
+              <dt>Margin mode</dt>
+              <dd>{review.marginMode}</dd>
+            </div>
             <div>
               <dt>Average fill</dt>
               <dd>${usd(review.average)}</dd>

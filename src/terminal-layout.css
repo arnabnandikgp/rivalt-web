@@ -37,6 +37,20 @@
   height: 48px;
   padding-inline: 16px;
 }
+.terminal-destinations {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.portfolio-tab {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 30px;
+  padding-inline: 10px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 13px;
+}
 .terminal .trade-grid {
   display: grid;
   max-width: none;
@@ -68,6 +82,18 @@
 .terminal .instrument .coin {
   width: 27px;
   height: 27px;
+}
+.instrument-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.leverage-badge {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--ink);
+  font: 12px var(--mono);
 }
 .terminal .instrument small {
   font-size: 10px;
@@ -259,6 +285,74 @@
 .terminal .ticket-body {
   padding: 0 14px 14px;
 }
+.margin-mode {
+  margin-bottom: 6px;
+}
+.margin-mode summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+.margin-mode summary::-webkit-details-marker {
+  display: none;
+}
+.margin-mode summary strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+.margin-mode[open] summary svg {
+  transform: rotate(180deg);
+}
+.margin-options {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+}
+.margin-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.margin-option:has(input:checked) {
+  border-color: var(--orange);
+  background: color-mix(in srgb, var(--orange) 8%, var(--panel));
+}
+.margin-option input {
+  accent-color: var(--orange);
+  margin: 3px 2px 0 0;
+}
+.margin-option strong,
+.margin-option span span {
+  display: block;
+}
+.margin-option strong {
+  font-size: 13px;
+}
+.margin-option span span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
 .terminal .order-type {
   height: 42px;
   margin: 0 0 12px;
@@ -415,5 +509,22 @@
   }
   .terminal .chart-source {
     font-size: 10px;
+  }
+}
+@media (max-width: 530px) {
+  .terminal .terminal-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    gap: 4px 10px;
+    padding-block: 4px;
+  }
+  .terminal-destinations {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .terminal-label {
+    border: 0;
+    padding-left: 0;
   }
 }

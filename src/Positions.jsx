@@ -53,7 +53,7 @@ export function Positions({ markets }) {
               return (
                 <tr key={s}>
                   <td>
-                    <b>{s}-PERP</b>
+                    <b>{s}</b>
                   </td>
                   <td className={long ? "positive" : "negative"}>
                     {long ? "Long" : "Short"}

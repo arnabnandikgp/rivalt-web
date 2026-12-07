@@ -170,7 +170,6 @@ a.action:hover {
   gap: 16px;
   align-items: center;
 }
-.demo-tag,
 .sample-tag {
   display: inline-flex;
   gap: 7px;
@@ -755,9 +754,6 @@ dialog .summary {
   }
 }
 @media (max-width: 530px) {
-  .terminal-label {
-    display: none;
-  }
   .terminal-nav {
     height: 54px;
     padding-inline: 12px;
@@ -769,9 +765,6 @@ dialog .summary {
     min-height: 40px;
     font-size: 12px;
     padding: 0 10px;
-  }
-  .demo-tag {
-    font-size: 10px;
   }
   .chart-head {
     padding-inline: 9px;

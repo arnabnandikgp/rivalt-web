@@ -107,7 +107,7 @@ export function Landing() {
           </nav>
           <rivalt-theme></rivalt-theme>
           <a className="nav-demo" href="/app">
-            Demo terminal <ArrowUpRight size={15} />
+            Terminal <ArrowUpRight size={15} />
           </a>
         </div>
       </header>

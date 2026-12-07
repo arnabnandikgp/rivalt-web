@@ -39,6 +39,7 @@ export function Terminal({ markets }) {
   const [volume, setVolume] = useState(true);
   const [crosshair, setCrosshair] = useState(true);
   const [expanded, setExpanded] = useState(false);
+  const [marginMode, setMarginMode] = useState("Cross");
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (!document.hidden) setQuoteTick((tick) => tick + 1);
@@ -75,12 +76,13 @@ export function Terminal({ markets }) {
     <div className="terminal">
       <header className="terminal-nav">
         <Brand />
-        <span className="terminal-label">Terminal</span>
+        <div className="terminal-destinations">
+          <span className="terminal-label">Terminal</span>
+          <button className="portfolio-tab" type="button" disabled>
+            Portfolio
+          </button>
+        </div>
         <div className="wallet-group">
-          <span className="demo-tag">
-            <i className="dot orange" />
-            Demo
-          </span>
           <rivalt-theme></rivalt-theme>
           <Wallet />
         </div>
@@ -93,19 +95,24 @@ export function Terminal({ markets }) {
               <label className="sr" htmlFor="market">
                 Market
               </label>
-              <div className="select-wrap">
-                <select
-                  id="market"
-                  value={symbol}
-                  onChange={(e) => changeMarket(e.target.value)}
-                >
-                  {Object.keys(assets).map((s) => (
-                    <option key={s} value={s}>
-                      {s}-PERP
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown size={14} />
+              <div className="instrument-heading">
+                <div className="select-wrap">
+                  <select
+                    id="market"
+                    value={symbol}
+                    onChange={(e) => changeMarket(e.target.value)}
+                  >
+                    {Object.keys(assets).map((ticker) => (
+                      <option key={ticker} value={ticker}>
+                        {ticker}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown size={14} aria-hidden="true" />
+                </div>
+                <span className="leverage-badge" title="Illustrative leverage">
+                  40×<span className="sr"> illustrative leverage</span>
+                </span>
               </div>
               <small>{assets[symbol].name} perpetual</small>
             </div>
@@ -219,7 +226,14 @@ export function Terminal({ markets }) {
         </section>
         {depth && <OrderBook book={book} symbol={symbol} mid={mid} />}
         <Positions markets={markets} />
-        <OrderTicket key={symbol} symbol={symbol} book={book} mid={mid} />
+        <OrderTicket
+          key={symbol}
+          symbol={symbol}
+          book={book}
+          mid={mid}
+          marginMode={marginMode}
+          onMarginModeChange={setMarginMode}
+        />
         <div className="feed-status" role="status">
           <span>
             <i

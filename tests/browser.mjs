@@ -105,6 +105,18 @@ try {
   await page.getByRole("link", { name: "Explore terminal" }).click();
   await page.getByRole("heading", { name: "Order intent" }).waitFor();
   await page.getByRole("button", { name: "Switch to light mode" }).click();
+  assert.ok(await page.getByRole("button", { name: "Portfolio" }).isDisabled());
+  const market = page.getByLabel("Market", { exact: true });
+  assert.deepEqual(await market.locator("option").allTextContents(), ["BTC", "ETH"]);
+  assert.match(await page.locator(".leverage-badge").textContent(), /40×/);
+  const margin = page.locator(".margin-mode summary");
+  await margin.click();
+  assert.ok(await page.getByRole("radio", { name: "Cross" }).isChecked());
+  const isolated = page.getByRole("radio", { name: "Isolated" });
+  await isolated.check();
+  await isolated.press("Escape");
+  assert.match(await margin.textContent(), /Isolated/);
+  assert.equal(await isolated.isVisible(), false);
   const depth = page.getByRole("button", { name: "Depth", exact: true });
   assert.equal(await depth.getAttribute("aria-expanded"), "false");
   assert.equal(await page.getByRole("heading", { name: "Maker depth" }).count(), 0);
@@ -137,6 +149,7 @@ try {
   const dialog = page.getByRole("dialog");
   assert.match(await dialog.textContent(), /Kestrel/);
   assert.match(await dialog.textContent(), /Meridian/);
+  assert.match(await dialog.textContent(), /Margin mode\s*Isolated/);
   await page.keyboard.press("Escape");
   await page.getByLabel("Order size", {exact:true}).fill("4.5");
   assert.equal(
@@ -159,7 +172,7 @@ try {
     await page.screenshot({
       path: process.env.SCREEN_DIR + "/rivalt-terminal.png",
     });
-  await page.getByLabel("Market", { exact: true }).selectOption("ETH");
+  await market.selectOption("ETH");
   assert.match(page.url(), /market=ETH/);
   await page.locator('.instrument .coin[src="/markets/eth.svg"]').evaluate(image => image.decode());
   await page.getByRole("button", { name: "Connect wallet" }).click();
