@@ -1,0 +1,419 @@
+.terminal {
+  --deep: #08080b;
+  --bg: #101014;
+  --panel: #101014;
+  --soft: #212129;
+  --line: #2a2b34;
+  --ink: #f3f3f6;
+  --muted: #a4b0c5;
+  --green: #77d98b;
+  --red: #f46968;
+  --orange: #ffa149;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme="light"] .terminal {
+  --deep: #e5e6eb;
+  --bg: #fff;
+  --panel: #fff;
+  --soft: #f0f1f5;
+  --line: #d4d7df;
+  --ink: #20222b;
+  --muted: #566174;
+  --green: #19763f;
+  --red: #b53838;
+  --orange: #a74d00;
+}
+.terminal canvas {
+  --r-rule-dark: var(--line);
+  --r-raised: var(--soft);
+  --r-muted-dark: var(--muted);
+  --r-up: var(--green);
+  --r-down: var(--red);
+  --r-signal-light: var(--green);
+  --r-ink: var(--deep);
+}
+.terminal .terminal-nav {
+  height: 48px;
+  padding-inline: 16px;
+}
+.terminal .trade-grid {
+  display: grid;
+  max-width: none;
+  padding: 5px;
+  gap: 5px;
+  grid-template-columns: minmax(0, 1fr) minmax(275px, 23%);
+  grid-template-areas: "ticker ticket" "chart ticket" "positions ticket" "status status";
+  grid-template-rows: auto minmax(350px, 53vh) minmax(165px, 1fr) auto;
+  min-height: calc(100svh - 48px);
+}
+.terminal .trade-grid.with-depth {
+  grid-template-columns: minmax(0, 1fr) minmax(205px, 17%) minmax(275px, 23%);
+  grid-template-areas: "ticker book ticket" "chart book ticket" "positions positions ticket" "status status status";
+}
+.terminal .ticker {
+  grid-area: ticker;
+  min-width: 0;
+  padding: 10px 12px;
+  gap: clamp(10px, 1vw, 18px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  scrollbar-width: thin;
+  align-self: stretch;
+}
+.terminal .instrument {
+  padding-right: 12px;
+}
+.terminal .instrument .coin {
+  width: 27px;
+  height: 27px;
+}
+.terminal .instrument small {
+  font-size: 10px;
+}
+.terminal .stat {
+  gap: 4px;
+}
+.terminal .stat b {
+  font: 550 13px var(--body);
+}
+.terminal .stat span {
+  font-size: 11px;
+}
+.terminal .trade-chart {
+  grid-area: chart;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.terminal .trade-chart.expanded {
+  position: fixed;
+  inset: 5px;
+  z-index: 20;
+}
+.terminal .chart-head {
+  flex: none;
+  height: 43px;
+  padding: 0 10px;
+}
+.terminal .intervals {
+  border: 0;
+  background: transparent;
+  gap: 2px;
+}
+.terminal .intervals button,
+.terminal .depth-toggle,
+.terminal .chart-source {
+  font-size: 12px;
+}
+.terminal .intervals button {
+  padding: 5px 8px;
+}
+.terminal .intervals .active {
+  color: var(--orange);
+}
+.terminal .chart-source {
+  padding: 4px 7px;
+  border: 1px solid var(--orange);
+  border-radius: 4px;
+  color: var(--orange);
+}
+.terminal .chart-icon,
+.terminal .plot-rail button {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: 4px;
+  width: 30px;
+  height: 30px;
+}
+.terminal .plot-rail button:disabled {
+  opacity: 0.3;
+}
+.terminal .plot-rail button[aria-pressed="true"] {
+  color: var(--orange);
+  background: var(--soft);
+}
+.terminal .plot-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.terminal .plot-rail {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 4px;
+  border-right: 1px solid var(--line);
+}
+.terminal .plot-rail svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.5;
+}
+.terminal .plot-surface {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.terminal .plot-surface .ohlc {
+  padding: 0 8px;
+  margin: 8px 0 0;
+  font-size: 10px;
+}
+.terminal .ohlc b {
+  color: var(--ink);
+}
+.terminal .candles {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+}
+.terminal .plot-foot {
+  display: flex;
+  justify-content: space-between;
+  flex: none;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+.terminal .book {
+  grid-area: book;
+  display: flex;
+  flex-direction: column;
+}
+.terminal .book .panel-title,
+.terminal .ticket .panel-title {
+  height: 42px;
+  flex: none;
+  padding-inline: 12px;
+}
+.terminal .book .panel-title {
+  gap: 6px;
+}
+.terminal .book-unit {
+  margin-left: auto;
+  color: var(--ink);
+  font-size: 12px;
+}
+.terminal .book-label {
+  margin: 6px 0;
+}
+.terminal .book-cols,
+.terminal .depth-row {
+  padding-inline: 8px;
+  grid-template-columns: 1fr 0.83fr 1fr;
+  font: 400 12px var(--body);
+}
+.terminal .book-cols {
+  margin: 2px 0 6px;
+}
+.terminal .depth-row {
+  flex: 1;
+  min-height: 17px;
+}
+.terminal .depth-row i {
+  left: 0;
+  right: auto;
+  border-radius: 0 3px 3px 0;
+}
+.terminal .ask i {
+  background: color-mix(in srgb, var(--red) 17%, transparent);
+}
+.terminal .bid i {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+}
+.terminal .book-mid {
+  justify-content: space-between;
+  background: var(--soft);
+  margin: 3px 0;
+  height: 29px;
+  flex: none;
+}
+.terminal .book-mid :is(b, small) {
+  color: var(--ink);
+  font: 550 12px var(--body);
+}
+.terminal .positions {
+  grid-area: positions;
+  margin: 0;
+}
+.terminal .tabs button {
+  font-size: 13px;
+}
+.terminal td,
+.terminal th {
+  font: 400 12px var(--body);
+  padding: 11px 13px;
+}
+.terminal td {
+  border-color: var(--line);
+}
+.terminal .ticket {
+  grid-area: ticket;
+}
+.terminal .ticket-body {
+  padding: 0 14px 14px;
+}
+.terminal .order-type {
+  height: 42px;
+  margin: 0 0 12px;
+  border-bottom: 1px solid var(--line);
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 18px;
+}
+.terminal .order-type strong,
+.terminal .order-type span {
+  display: flex;
+  align-items: center;
+}
+.terminal .order-type strong {
+  border-bottom: 2px solid var(--orange);
+  padding-inline: 12px;
+}
+.terminal .side-pick {
+  background: var(--soft);
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+}
+.terminal .side-pick button {
+  min-height: 38px;
+  border-radius: 6px;
+}
+.terminal .buy.active {
+  background: #78d88a;
+  color: #112b17;
+}
+.terminal .sell.active {
+  background: #e87a78;
+  color: #260b0b;
+}
+.terminal .ticket-capacity {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 20px 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.terminal .ticket-capacity b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.terminal .quantity-box,
+.terminal .ticket-body > .summary {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 12px;
+}
+.terminal .quantity-box:focus-within {
+  border-color: var(--orange);
+}
+.terminal .quantity-box .field-label {
+  font-size: 12px;
+}
+.terminal .size-input {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.terminal .size-input b,
+.terminal .size-controls button {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+  color: var(--ink);
+}
+.terminal .size-input input {
+  font: 500 28px var(--body);
+  text-align: right;
+}
+.terminal .size-value {
+  color: var(--muted);
+  text-align: right;
+  font-size: 12px;
+}
+.terminal .size-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+.terminal .size-controls input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--muted);
+}
+.terminal .size-controls button {
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.terminal .route {
+  margin: 16px 0;
+}
+.terminal .ticket-body > .action {
+  min-height: 43px;
+  border: 1px solid var(--orange);
+  background: var(--deep);
+  color: var(--ink);
+  font-size: 15px;
+  border-radius: 6px;
+}
+.terminal .ticket-body > .action:hover:enabled {
+  background: var(--soft);
+}
+.terminal .ticket-body > .summary {
+  margin: 15px 0 0;
+  gap: 10px;
+}
+.terminal .summary dd {
+  font: 500 12px var(--body);
+}
+.terminal .feed-status {
+  grid-area: status;
+  padding: 2px 8px;
+}
+@media (max-width: 1049px) {
+  .terminal .trade-grid.with-depth {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 32%);
+    grid-template-areas: "ticker ticket" "chart ticket" "book ticket" "positions positions" "status status";
+    grid-template-rows: auto 49vh auto auto auto;
+  }
+}
+@media (max-width: 760px) {
+  .terminal .trade-grid,
+  .terminal .trade-grid.with-depth {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(305px, 43svh);
+    grid-template-areas: "ticker" "chart" "ticket" "positions" "status";
+  }
+  .terminal .trade-grid.with-depth {
+    grid-template-areas: "ticker" "chart" "book" "ticket" "positions" "status";
+  }
+  .terminal .book .depth-row {
+    min-height: 22px;
+  }
+  .terminal .ticker {
+    padding: 8px;
+  }
+  .terminal .plot-rail {
+    gap: 4px;
+  }
+  .terminal .terminal-nav {
+    padding-inline: 10px;
+  }
+  .terminal .chart-tools {
+    gap: 4px;
+  }
+  .terminal .chart-source {
+    font-size: 10px;
+  }
+}
