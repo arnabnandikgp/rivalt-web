@@ -170,8 +170,8 @@
   position: absolute;
   top: 12px;
   left: 12px;
-  color: var(--r-jade-deep);
-  background: color-mix(in srgb, var(--r-signal) 13%, white);
+  color: #27180f;
+  background: #ffe9da;
   padding: 6px 9px;
   border-radius: 30px;
   font-size: 10px;
@@ -260,7 +260,7 @@
   border-color: transparent;
 }
 .landing .demo-copy .primary-link:hover {
-  background: color-mix(in srgb, var(--r-signal-light) 75%, white);
+  background: #ffac8b;
 }
 .landing .demo-markets {
   overflow: hidden;
