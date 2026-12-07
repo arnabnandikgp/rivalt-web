@@ -12,11 +12,10 @@ import { ParallelClearing } from "./architecture/ParallelClearing.jsx";
 import { MarketStructures } from "./architecture/MarketStructures.jsx";
 import "./landing.css";
 
+/* Research notes are retained for a future public documentation page.
 const repo = "https://github.com/arnabnandikgp/rivalt/blob/";
 const r02 =
   repo + "3e06874c0e9c5234aa5d40897c6817bc25a90d99/research/r02/phase6/";
-const implementation =
-  repo + "27fec2b41b1a6a7351c78afa1e63e7627c1dbfb8/docs/unified-execution.md";
 const readings = [
   [
     "R01",
@@ -45,12 +44,12 @@ const readings = [
       "1c42cc8b1b5fc36efa8884b391a8dab21bd8779b/docs/design/01-architecture-and-math.md#3-risk-key-derivation-isolated",
   ],
 ];
+*/
 const links = [
   ["Architecture", "architecture"],
   ["Makers", "makers"],
   ["Execution", "execution"],
   ["Risk", "risk"],
-  ["Research", "research"],
 ];
 function MarketLinks() {
   const container = useRef(null);
@@ -262,6 +261,7 @@ export function Landing() {
             <ParallelClearing />
           </div>
         </section>
+        {/*
         <section
           className="chapter landing-wrap research-chapter"
           id="research"
@@ -288,6 +288,7 @@ export function Landing() {
             ))}
           </div>
         </section>
+        */}
         <section
           className="outlook landing-wrap"
           aria-label="Who Rivalt serves"
@@ -335,9 +336,6 @@ export function Landing() {
                 <div className="hero-actions">
                   <a className="primary-link" href="/app">
                     Explore terminal <ArrowUpRight size={16} />
-                  </a>
-                  <a className="text-link" href={implementation}>
-                    Implementation notes <ArrowUpRight size={15} />
                   </a>
                 </div>
               </div>

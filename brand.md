@@ -28,3 +28,5 @@ Earlier sketches and color studies are available in the [design archive](brand/c
 Use Rust for small accent text on Paper and Signal Light for interactions on Ink. Market gains and losses use their own green and red tokens. Pair color with signs, names or quantities whenever it carries financial meaning.
 
 Set display and body copy in DM Sans and prices, quantities and technical labels in IBM Plex Mono. Use one headline, one short explanation and one primary action in the hero. Explain execution and risk through observable mechanics. Scope performance figures to the workload and runtime that produced them. Name simulated market data where visitors encounter it.
+
+The BTC and ETH market icons come from [Cryptocurrency Icons](https://github.com/spothq/cryptocurrency-icons), distributed under CC0.

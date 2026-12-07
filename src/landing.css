@@ -706,7 +706,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(20px, 4vw, 65px);
-  padding-block: 0 clamp(50px, 6vw, 90px);
+  padding-block: clamp(50px, 6vw, 90px);
 }
 .outlook h3 {
   margin-bottom: 9px;

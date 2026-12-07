@@ -10,9 +10,7 @@ export function Brand({ tone = "paper" }) {
 }
 export function Coin({ symbol }) {
   return (
-    <span aria-hidden="true" className={"coin " + symbol.toLowerCase()}>
-      {symbol === "BTC" ? "₿" : "Ξ"}
-    </span>
+    <img className="coin" src={`/markets/${symbol.toLowerCase()}.svg`} width="38" height="38" alt="" />
   );
 }
 export function Modal({ title, onClose, children }) {

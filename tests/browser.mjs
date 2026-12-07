@@ -28,12 +28,15 @@ try {
     ["Makers", "makers"],
     ["Execution", "execution"],
     ["Risk", "risk"],
-    ["Research", "research"],
   ];
   const sectionNav = page.getByRole("navigation", { name: "Main" });
   for (const [label, id] of sections) {
     await sectionNav.getByRole("link", { name: label, exact: true }).click();
     assert.equal(new URL(page.url()).hash, "#" + id);
+  }
+  assert.equal(await page.locator('#research, a[href="#research"], main a[href*="github.com"]').count(), 0);
+  for (const asset of ["btc", "eth"]) {
+    await page.locator(`.demo-markets .coin[src="/markets/${asset}.svg"]`).evaluate(image => image.decode());
   }
   const maker = page.locator("#makers");
   async function quote(method, size, value) {
@@ -142,6 +145,7 @@ try {
     });
   await page.getByLabel("Market", { exact: true }).selectOption("ETH");
   assert.match(page.url(), /market=ETH/);
+  await page.locator('.instrument .coin[src="/markets/eth.svg"]').evaluate(image => image.decode());
   await page.getByRole("button", { name: "Connect wallet" }).click();
   assert.match(await dialog.textContent(), /No Solana wallet detected/);
   await page.keyboard.press("Escape");
