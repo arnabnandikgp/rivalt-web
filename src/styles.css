@@ -1,17 +1,18 @@
 @import "./fonts.css";
 :root {
-  --bg: var(--brand-bg);
-  --deep: var(--brand-bg);
-  --panel: var(--brand-surface);
-  --soft: var(--brand-tint);
-  --line: var(--brand-border);
-  --ink: var(--brand-text);
-  --muted: var(--brand-muted);
-
-  --green: var(--brand-positive);
-  --red: var(--brand-negative);
-  --mono: var(--rivalt-font-mono);
-  --body: var(--rivalt-font-sans);
+  color-scheme: dark;
+  --bg: var(--r-ink);
+  --deep: var(--r-base);
+  --panel: var(--r-panel);
+  --soft: var(--r-raised);
+  --line: var(--r-rule-dark);
+  --ink: var(--r-paper);
+  --muted: var(--r-muted-dark);
+  --orange: var(--r-signal-light);
+  --green: var(--r-up);
+  --red: var(--r-down);
+  --mono: var(--r-mono);
+  --body: var(--r-font);
   font-family: var(--body);
   color: var(--ink);
   background: var(--bg);
@@ -47,7 +48,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--brand-link);
+  outline: 2px solid var(--orange);
 }
 button {
   color: inherit;
@@ -99,15 +100,15 @@ button:disabled {
   display: inline-block;
   flex: none;
 }
-.accent,
+.orange,
 .leg-0 {
-  background: var(--brand-link);
+  background: var(--orange);
 }
 .green {
   background: var(--green);
 }
 .leg-1 {
-  background: var(--rivalt-sage);
+  background: var(--r-secondary-leg);
 }
 .terminal-nav {
   display: flex;
@@ -123,8 +124,8 @@ button:disabled {
   gap: 11px;
 }
 .action {
-  background: var(--brand-link);
-  color: var(--brand-action-text);
+  background: var(--orange);
+  color: #22160e;
   border: 1px solid transparent;
   border-radius: 6px;
   min-height: 44px;
@@ -134,8 +135,7 @@ button:disabled {
 }
 .action:hover:enabled,
 a.action:hover {
-  background: var(--brand-text);
-  color: var(--brand-bg);
+  background: #ff9b65;
 }
 .coin {
   width: 38px;
@@ -428,10 +428,10 @@ a.action:hover {
   color: var(--green);
 }
 .ask i {
-  background: color-mix(in srgb, var(--red) 19%, transparent);
+  background: #65393150;
 }
 .bid i {
-  background: color-mix(in srgb, var(--green) 19%, transparent);
+  background: #2b654650;
 }
 .book-mid {
   height: 32px;
@@ -441,7 +441,7 @@ a.action:hover {
 }
 .book-mid b {
   font: 13px var(--mono);
-  color: var(--brand-link);
+  color: var(--orange);
 }
 .ticket-body {
   padding: 16px;
@@ -461,12 +461,12 @@ a.action:hover {
   color: var(--muted);
 }
 .buy.active {
-  background: var(--green);
-  color: var(--brand-action-text);
+  background: #264234;
+  color: #b4f0cc;
 }
 .sell.active {
-  background: var(--red);
-  color: var(--brand-action-text);
+  background: #4c302d;
+  color: #ffc7bf;
 }
 .order-type {
   display: flex;
@@ -484,13 +484,13 @@ a.action:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--line);
+  border: 1px solid #56574f;
   border-radius: 4px;
   background: var(--bg);
   padding: 9px 11px;
 }
 .size-input:focus-within {
-  border-color: var(--brand-link);
+  border-color: var(--orange);
 }
 .size-input input {
   width: 100%;
@@ -591,7 +591,7 @@ a.action:hover {
 }
 .tabs .active {
   color: var(--ink);
-  border-bottom-color: var(--brand-link);
+  border-bottom-color: var(--orange);
 }
 .sample-tag {
   font-size: 10px;
@@ -615,7 +615,7 @@ th {
   color: var(--muted);
 }
 td {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #2d2e29;
 }
 th:first-child,
 td:first-child {
@@ -638,14 +638,14 @@ td:first-child {
 dialog {
   color: var(--ink);
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1px solid #51534b;
   border-radius: 10px;
   padding: 22px;
   width: min(390px, calc(100% - 32px));
   box-shadow: 0 24px 90px #0009;
 }
 dialog::backdrop {
-  background: color-mix(in srgb, var(--rivalt-pine) 72%, transparent);
+  background: #080907b8;
 }
 dialog p,
 .callout {
@@ -690,7 +690,7 @@ dialog p,
 .callout {
   background: var(--soft);
   padding: 10px 12px;
-  border-left: 2px solid var(--brand-link);
+  border-left: 2px solid var(--orange);
 }
 dialog .summary {
   margin: 18px 0;
@@ -814,9 +814,14 @@ dialog .summary {
 }
 .brand img {
   display: block;
-  width: 120px;
+  width: 110px;
   height: auto;
 }
 .terminal-nav .brand img {
-  width: 120px;
+  width: 99px;
 }
+
+:root[data-theme="light"] { color-scheme:light; --bg:#fffdf6; --deep:var(--r-paper); --panel:#f1f3eb; --soft:#e1e7dc; --line:#bac5b9; --ink:var(--r-ink); --muted:var(--r-muted-light); --orange:var(--r-rust); --green:var(--r-up-ink); --red:var(--r-down-ink); }
+[data-theme="light"] .terminal .brand img {content:url("/brand/lockup-ink.svg");}
+[data-theme="light"] :is(.terminal,.dialog) .action {color:#fff;background:var(--r-rust);}
+[data-theme="light"] .terminal canvas {--r-rule-dark:#bac5b9;--r-muted-dark:#526158;--r-raised:#dce4d6;--r-up:#23623d;--r-down:#943e32;--r-signal-light:#9a321b;--r-ink:#fffdf6;}

@@ -1,11 +1,11 @@
 .liquidity-atlas {
-  --wire: color-mix(in srgb, var(--brand-route-active) 76%, var(--brand-border));
+  --wire: color-mix(in srgb, var(--r-signal) 52%, var(--r-rule-light));
   margin: clamp(30px, 4vw, 60px) 0 0;
   position: relative;
   padding: 22px clamp(12px, 2vw, 36px) 16px;
-  border-block: 1px solid var(--brand-border);
-  background: var(--brand-bg);
-  color: var(--brand-text);
+  border-block: 1px solid var(--r-rule-light);
+  background: var(--r-paper);
+  color: var(--r-ink);
 }
 .liquidity-atlas ul {
   padding: 0;
@@ -13,10 +13,10 @@
   list-style: none;
 }
 .landing .atlas-label {
-  font: 500 11px/1.3 var(--rivalt-font-mono);
+  font: 500 11px/1.3 var(--r-mono);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--brand-muted);
+  color: var(--r-muted-light);
   margin: 0;
 }
 .atlas-sources,
@@ -44,12 +44,12 @@
   stroke-linecap: round;
 }
 .atlas-mark .signal {
-  stroke: var(--brand-link);
+  stroke: var(--r-rust);
 }
 .atlas-sources small {
   margin: 8px 0 4px;
-  color: var(--brand-link);
-  font: 500 11px/1.3 var(--rivalt-font-mono);
+  color: var(--r-rust);
+  font: 500 11px/1.3 var(--r-mono);
 }
 .liquidity-atlas strong {
   font-weight: 590;
@@ -62,7 +62,7 @@
 }
 .liquidity-atlas li p {
   max-width: 31ch;
-  color: var(--brand-muted);
+  color: var(--r-muted-light);
   font-size: 14px;
   line-height: 1.4;
   margin: 6px 0 0;
@@ -87,10 +87,10 @@
 .atlas-wire {
   stroke: var(--wire);
   stroke-width: 1;
-  opacity: 0.85;
+  opacity: 0.58;
 }
 .atlas-pulse {
-  stroke: var(--brand-accent);
+  stroke: var(--r-signal);
   opacity: 0;
   stroke-dasharray: 6 94;
 }
@@ -100,26 +100,26 @@
   opacity: 0.28;
 }
 .atlas-wide-wire g[data-active="true"] .atlas-wire {
-  stroke: var(--brand-link);
+  stroke: var(--r-rust);
   opacity: 1;
   stroke-width: 1.6;
 }
 .landing .pricing-label {
   position: absolute;
   transform: translateY(calc(-1 * clamp(52px, 6vw, 88px)));
-  background: var(--brand-bg);
+  background: var(--r-paper);
   padding-right: 6px;
 }
 .atlas-methods {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .atlas-methods li {
-  border-block: 1px solid var(--brand-border);
+  border-block: 1px solid var(--r-rule-light);
   padding-block: 14px;
 }
 .atlas-methods li[data-active="true"] {
-  background: color-mix(in srgb, var(--brand-accent) 7%, transparent);
-  border-color: var(--brand-link);
+  background: color-mix(in srgb, var(--r-signal) 7%, transparent);
+  border-color: var(--r-rust);
 }
 .atlas-methods button {
   display: grid;
@@ -136,17 +136,17 @@
 .atlas-methods button svg {
   width: clamp(66px, 7vw, 100px);
   fill: none;
-  stroke: var(--brand-link);
+  stroke: var(--r-rust);
   stroke-width: 2.2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 .atlas-methods svg circle,
 .atlas-methods svg rect {
-  fill: var(--brand-bg);
+  fill: var(--r-paper);
 }
 .atlas-methods svg .atlas-axis {
-  stroke: var(--brand-border);
+  stroke: var(--r-rule-light);
   stroke-width: 1;
 }
 .atlas-methods strong {
@@ -164,16 +164,16 @@
   margin: auto;
   padding: 16px clamp(12px, 3vw, 45px);
   text-align: center;
-  color: var(--rivalt-ivory);
-  background: var(--rivalt-pine);
-  border-top: 2px solid var(--brand-accent);
+  color: #faf9f5;
+  background: #242421;
+  border-top: 2px solid var(--r-signal);
 }
 .atlas-clearing::before {
   content: "";
   position: absolute;
   width: 7px;
   height: 7px;
-  background: var(--brand-accent);
+  background: var(--r-signal);
   border-radius: 50%;
   top: -5px;
   left: 50%;
@@ -193,10 +193,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 12px/1.4 var(--rivalt-font-mono);
+  font: 12px/1.4 var(--r-mono);
 }
 .atlas-clearing li + li {
-  border-left: 1px solid var(--rivalt-rule-dark);
+  border-left: 1px solid #67675e;
   padding-left: 12px;
   margin-left: 12px;
 }
@@ -204,7 +204,7 @@
   max-width: 94ch;
   text-align: center;
   margin: 16px auto 0;
-  color: var(--brand-muted);
+  color: var(--r-muted-light);
   font-size: 12px;
   line-height: 1.45;
 }
@@ -276,7 +276,7 @@
     border-bottom: 0;
   }
   .atlas-methods li:last-child {
-    border-bottom: 1px solid var(--brand-border);
+    border-bottom: 1px solid var(--r-rule-light);
   }
   .atlas-methods li::before,
   .atlas-methods li::after {
@@ -294,7 +294,7 @@
   }
   .atlas-methods li[data-active="true"]::before,
   .atlas-methods li[data-active="true"]::after {
-    border-color: var(--brand-link);
+    border-color: var(--r-rust);
     border-top-width: 2px;
   }
   .atlas-methods button {

@@ -1,5 +1,19 @@
+.landing {
+  --r-paper: #faf9f5;
+  --r-ink: #20201d;
+  --r-muted-light: #595950;
+  --r-rule-light: #d9d7ce;
+  --r-sage: #ecebe4;
+}
+[data-theme="dark"] .landing {
+  --r-paper: #171715;
+  --r-ink: #f7f5ee;
+  --r-muted-light: #bab9b0;
+  --r-rule-light: #3c3c36;
+  --r-sage: #252522;
+}
 .site-header {
-  background: var(--brand-bg);
+  background: var(--r-paper);
 }
 .landing .site-nav {
   min-height: 66px;
@@ -15,8 +29,8 @@
   }
 }
 .site-nav nav {
-  border: 1px solid var(--brand-border);
-  background: color-mix(in srgb, var(--brand-bg) 97%, var(--brand-text));
+  border: 1px solid var(--r-rule-light);
+  background: color-mix(in srgb, var(--r-paper) 97%, var(--r-ink));
   padding: 2px 12px;
   border-radius: 32px;
   gap: 0;
@@ -28,31 +42,40 @@
 }
 .landing .nav-demo,
 .landing .primary-link {
-  background: var(--brand-action-bg);
-  color: var(--brand-action-text);
+  background: var(--r-ink);
+  color: var(--r-paper);
   border-radius: 40px;
-  border: 1px solid var(--brand-action-bg);
+  border: 1px solid var(--r-ink);
   padding-inline: 20px;
   font-weight: 600;
 }
 .landing .nav-demo:hover,
 .landing .primary-link:hover {
-  background: var(--brand-text);
-  color: var(--brand-bg);
-  border-color: var(--brand-text);
+  background: var(--r-rust);
+  color: var(--r-paper);
+  border-color: var(--r-rust);
 }
 .hero-stage {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-bottom: 1px solid var(--brand-border);
+  border-bottom: 1px solid var(--r-rule-light);
 }
 .hero-field {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='12'%3E%3Cpath stroke='%23A7B9AA' d='M.5 0v12'/%3E%3Cpath stroke='%23A7B9AA' stroke-linecap='round' stroke-dasharray='.1 11.9' d='M6 6h77'/%3E%3C/svg%3E");
-  opacity: 0.23;
+  background-image:
+    radial-gradient(var(--r-rule-light) 1px, transparent 1px),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 83px,
+      color-mix(in srgb, var(--r-rule-light) 53%, transparent) 83px 84px
+    );
+  background-size:
+    12px 12px,
+    84px 100%;
+  mask-image: radial-gradient(ellipse at 50% 50%, transparent 22%, #000 78%);
 }
 .hero-scene {
   position: relative;
@@ -70,15 +93,15 @@
   align-items: center;
   gap: 9px;
   margin-bottom: 26px;
-  font: 500 12px var(--rivalt-font-mono);
-  color: var(--brand-muted);
+  font: 500 12px var(--r-mono);
+  color: var(--r-muted-light);
 }
 .hero-category i {
   width: 10px;
   height: 10px;
-  background: var(--brand-accent);
+  background: var(--r-signal);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-accent) 13%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--r-signal) 13%, transparent);
 }
 .hero-message h1 {
   font-size: clamp(68px, 8.1vw, 125px);
@@ -87,7 +110,7 @@
   line-height: 0.92;
 }
 .hero-message h1 em {
-  color: var(--brand-link);
+  color: var(--r-rust);
   font-style: normal;
 }
 .hero-message .hero-lead {
@@ -101,10 +124,10 @@
   gap: 12px;
 }
 .hero-message .text-link {
-  border: 1px solid var(--brand-border);
+  border: 1px solid var(--r-rule-light);
   border-radius: 32px;
   padding: 0 18px;
-  background: var(--brand-bg);
+  background: var(--r-paper);
   min-height: 46px;
 }
 .landing .opportunity {
@@ -130,9 +153,9 @@
 }
 .landing .market-structures article {
   padding: 0;
-  border: 1px solid var(--brand-border);
+  border: 1px solid var(--r-rule-light);
   border-radius: 18px;
-  background: var(--brand-bg);
+  background: var(--r-paper);
   display: flex;
   align-items: stretch;
 }
@@ -140,15 +163,15 @@
   padding: 19px clamp(16px, 2vw, 27px) 26px;
 }
 .landing .market-structures .direct-model {
-  border: 1px solid var(--brand-accent);
-  background: color-mix(in srgb, var(--brand-accent) 6%, var(--brand-bg));
+  border: 1px solid var(--r-signal);
+  background: color-mix(in srgb, var(--r-signal) 6%, var(--r-paper));
 }
 .model-copy .model-label {
   position: absolute;
   top: 12px;
   left: 12px;
-  color: var(--brand-link);
-  background: var(--brand-bg);
+  color: #27180f;
+  background: #ffe9da;
   padding: 6px 9px;
   border-radius: 30px;
   font-size: 10px;
@@ -163,13 +186,19 @@
   border-radius: 15px;
 }
 .landing .maker-chapter {
-  background: color-mix(in srgb, var(--brand-tint) 65%, var(--brand-bg));
+  background: color-mix(in srgb, var(--r-sage) 65%, var(--r-paper));
+}
+.landing :is(.ink-section, .demo-section) {
+  --r-base: #151513;
+  --r-panel: #252522;
+  --r-rule-dark: #45453e;
+  --r-muted-dark: #c4c3ba;
 }
 .landing .outlook {
   padding-block: clamp(42px, 6vw, 82px);
 }
 .landing-footer .brand img {
-  width: clamp(120px, 16vw, 225px);
+  width: clamp(100px, 16vw, 225px);
   height: auto;
 }
 @media (max-width: 700px) {
@@ -226,21 +255,21 @@
   }
 }
 .landing .demo-copy .primary-link {
-  background: var(--brand-link);
-  color: var(--brand-action-text);
+  background: var(--r-signal-light);
+  color: #191713;
   border-color: transparent;
 }
 .landing .demo-copy .primary-link:hover {
-  background: var(--rivalt-ivory);
+  background: #ffac8b;
 }
 .landing .demo-markets {
   overflow: hidden;
-  border: 1px solid var(--brand-border);
+  border: 1px solid var(--r-rule-dark);
   border-radius: 16px;
 }
 .landing .parallel-figure {
-  background: var(--brand-bg);
-  border: 1px solid var(--brand-border);
+  background: var(--r-paper);
+  border: 1px solid var(--r-rule-light);
   padding: clamp(16px, 2.6vw, 38px);
 }
 @media (min-width: 881px) {
@@ -258,30 +287,30 @@
   width: 100%;
   height: auto;
   border-radius: 17px 17px 0 0;
-  background: color-mix(in srgb, var(--brand-bg) 94%, var(--brand-text));
-  border-bottom: 1px solid var(--brand-border);
+  background: color-mix(in srgb, var(--r-paper) 94%, var(--r-ink));
+  border-bottom: 1px solid var(--r-rule-light);
 }
 .market-diagram text {
-  font: 12px var(--rivalt-font-mono);
-  fill: var(--brand-text);
+  font: 12px var(--r-mono);
+  fill: var(--r-ink);
 }
 .market-diagram .diagram-heading {
-  font: 600 15px var(--rivalt-font-sans);
+  font: 600 15px var(--r-font);
 }
 .market-diagram .diagram-muted {
-  fill: var(--brand-muted);
+  fill: var(--r-muted-light);
   font-size: 11px;
 }
 .market-diagram .depth-ask {
-  fill: color-mix(in srgb, var(--brand-negative) 22%, transparent);
+  fill: color-mix(in srgb, var(--r-down-ink) 22%, transparent);
 }
 .market-diagram .depth-bid {
-  fill: color-mix(in srgb, var(--brand-positive) 24%, transparent);
+  fill: color-mix(in srgb, var(--r-up-ink) 24%, transparent);
 }
 .market-diagram .diagram-guide,
 .market-diagram .reserve-guide {
   fill: none;
-  stroke: var(--brand-muted);
+  stroke: var(--r-muted-light);
   stroke-width: 1;
 }
 .market-diagram .reserve-guide {
@@ -290,15 +319,15 @@
 .market-diagram .reserve-curve,
 .market-diagram .quote-leg {
   fill: none;
-  stroke: var(--brand-link);
+  stroke: var(--r-rust);
   stroke-width: 2.5;
 }
 .market-diagram .reserve-point {
-  fill: var(--brand-link);
+  fill: var(--r-rust);
 }
 .market-diagram .fill-box {
-  fill: color-mix(in srgb, var(--brand-accent) 12%, var(--brand-bg));
-  stroke: var(--brand-link);
+  fill: color-mix(in srgb, var(--r-signal) 12%, var(--r-paper));
+  stroke: var(--r-rust);
 }
 .model-copy .model-label {
   position: static;
@@ -312,11 +341,11 @@
   gap: 8px;
   margin-bottom: 17px;
   padding-bottom: 11px;
-  border-bottom: 1px solid var(--brand-border);
+  border-bottom: 1px solid var(--r-rule-light);
 }
 .sequence-event {
-  background: color-mix(in srgb, var(--brand-accent) 9%, transparent);
-  border-inline-start: 2px solid var(--brand-accent);
+  background: color-mix(in srgb, var(--r-signal) 9%, transparent);
+  border-inline-start: 2px solid var(--r-signal);
   padding: 7px 10px;
   border-radius: 0 5px 5px 0;
   display: flex;
@@ -327,7 +356,7 @@
   font-size: 15px;
 }
 .routing-map .sequence-banner {
-  border-color: var(--brand-border);
+  border-color: var(--r-rule-dark);
 }
 .sequence-frame + .sequence-frame {
   margin-top: 28px;
@@ -368,9 +397,9 @@
 }
 .product-cards > div {
   padding: clamp(18px, 2.2vw, 32px);
-  border: 1px solid var(--brand-border);
+  border: 1px solid var(--r-rule-light);
   border-radius: 15px;
-  background: color-mix(in srgb, var(--brand-tint) 22%, var(--brand-bg));
+  background: color-mix(in srgb, var(--r-sage) 22%, var(--r-paper));
 }
 .product-cards dt {
   margin-bottom: 12px;
@@ -380,14 +409,14 @@
 }
 .product-cards dd {
   line-height: 1.55;
-  color: var(--brand-muted);
+  color: var(--r-muted-light);
 }
 @media (hover: hover) {
   .product-cards > div:hover {
-    border-color: var(--brand-accent);
-    background: color-mix(in srgb, var(--brand-accent) 8%, var(--brand-bg));
+    border-color: var(--r-signal);
+    background: color-mix(in srgb, var(--r-signal) 8%, var(--r-paper));
   }
-  .product-cards > div:hover dt { color: var(--brand-link); }
+  .product-cards > div:hover dt { color: var(--r-rust); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .product-cards > div { transition: border-color 160ms ease, background-color 160ms ease; }
@@ -400,7 +429,7 @@
   gap: 4px;
   align-items: center;
   min-height: 40px;
-  color: var(--brand-text);
+  color: var(--r-paper);
   text-decoration: underline;
   text-underline-offset: 4px;
   font-size: 13px;

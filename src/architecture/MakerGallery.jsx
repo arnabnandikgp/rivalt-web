@@ -233,7 +233,8 @@ export function MakerGallery() {
       <Strands outgoing active={active} />
       <div className="atlas-clearing">
         <h3>
-          <img src="/brand/logos/lockup-dark.svg" width="150" height="34" alt="Rivalt" />
+          <img src="/brand/mark-signal.svg" width="36" height="36" alt="" />
+          Rivalt
         </h3>
         <ul>
           {[

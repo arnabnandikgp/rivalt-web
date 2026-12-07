@@ -1,6 +1,37 @@
 .terminal {
+  --deep: #08080b;
+  --bg: #101014;
+  --panel: #101014;
+  --soft: #212129;
+  --line: #2a2b34;
+  --ink: #f3f3f6;
+  --muted: #a4b0c5;
+  --green: #77d98b;
+  --red: #f46968;
+  --orange: #ffa149;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+}
+:root[data-theme="light"] .terminal {
+  --deep: #e5e6eb;
+  --bg: #fff;
+  --panel: #fff;
+  --soft: #f0f1f5;
+  --line: #d4d7df;
+  --ink: #20222b;
+  --muted: #566174;
+  --green: #19763f;
+  --red: #b53838;
+  --orange: #a74d00;
+}
+.terminal canvas {
+  --r-rule-dark: var(--line);
+  --r-raised: var(--soft);
+  --r-muted-dark: var(--muted);
+  --r-up: var(--green);
+  --r-down: var(--red);
+  --r-signal-light: var(--green);
+  --r-ink: var(--deep);
 }
 .terminal .terminal-nav {
   height: 48px;
@@ -80,13 +111,13 @@
   padding: 5px 8px;
 }
 .terminal .intervals .active {
-  color: var(--brand-link);
+  color: var(--orange);
 }
 .terminal .chart-source {
   padding: 4px 7px;
-  border: 1px solid var(--brand-link);
+  border: 1px solid var(--orange);
   border-radius: 4px;
-  color: var(--brand-link);
+  color: var(--orange);
 }
 .terminal .chart-icon,
 .terminal .plot-rail button {
@@ -101,7 +132,7 @@
   opacity: 0.3;
 }
 .terminal .plot-rail button[aria-pressed="true"] {
-  color: var(--brand-link);
+  color: var(--orange);
   background: var(--soft);
 }
 .terminal .plot-layout {
@@ -242,7 +273,7 @@
   align-items: center;
 }
 .terminal .order-type strong {
-  border-bottom: 2px solid var(--brand-link);
+  border-bottom: 2px solid var(--orange);
   padding-inline: 12px;
 }
 .terminal .side-pick {
@@ -256,12 +287,12 @@
   border-radius: 6px;
 }
 .terminal .buy.active {
-  background: var(--green);
-  color: var(--brand-action-text);
+  background: #78d88a;
+  color: #112b17;
 }
 .terminal .sell.active {
-  background: var(--red);
-  color: var(--brand-action-text);
+  background: #e87a78;
+  color: #260b0b;
 }
 .terminal .ticket-capacity {
   display: flex;
@@ -283,7 +314,7 @@
   padding: 12px;
 }
 .terminal .quantity-box:focus-within {
-  border-color: var(--brand-link);
+  border-color: var(--orange);
 }
 .terminal .quantity-box .field-label {
   font-size: 12px;
@@ -330,7 +361,7 @@
 }
 .terminal .ticket-body > .action {
   min-height: 43px;
-  border: 1px solid var(--brand-link);
+  border: 1px solid var(--orange);
   background: var(--deep);
   color: var(--ink);
   font-size: 15px;

@@ -71,7 +71,7 @@ export function Landing() {
       </a>
       <header className="site-header">
         <div className="site-nav landing-wrap">
-          <Brand />
+          <Brand tone="ink" />
           <nav aria-label="Main">
             {links.map(([name, id]) => (
               <a key={id} href={"#" + id}>
@@ -162,7 +162,7 @@ export function Landing() {
             <MakerGallery />
           </div>
         </section>
-        <section id="execution" className="chapter ink-section" data-theme="dark">
+        <section id="execution" className="chapter ink-section">
           <div className="landing-wrap execution-spread">
             <div className="spread-copy">
               <p className="kicker">On-chain routing</p>
@@ -261,7 +261,7 @@ export function Landing() {
             </div>
           </dl>
         </section>
-        <section className="demo-section" data-theme="dark" id="markets">
+        <section className="demo-section" id="markets">
           <div className="landing-wrap">
             <div className="demo-copy">
               <div>
@@ -300,8 +300,7 @@ export function Landing() {
         </section>
       </main>
       <footer className="landing-wrap landing-footer">
-        <Brand />
-        <a href="/brand/kit.html">Brand kit</a>
+        <Brand tone="ink" />
         <a href="#overview">Back to top ↑</a>
       </footer>
     </div>

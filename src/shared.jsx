@@ -1,11 +1,10 @@
 import React, { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
-export function Brand() {
+export function Brand({ tone = "paper" }) {
   return (
     <a href="/" className="brand" aria-label="Rivalt home">
-      <img className="identity-light" src="/brand/logos/lockup-light.svg" width="1223" height="275" alt="" />
-      <img className="identity-dark" src="/brand/logos/lockup-dark.svg" width="1223" height="275" alt="" />
+      <img src={`/brand/lockup-${tone}.svg`} width="212" height="48" alt="" />
     </a>
   );
 }
