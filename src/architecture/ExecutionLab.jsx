@@ -34,11 +34,6 @@ const scenes = [
     depth: [0, 60, 100],
   },
   { ...eth, title: "Sell 10 ETH to go short", prices: [3000, 3005, 3010] },
-  {
-    ...eth,
-    title: "The pool cuts its bid before landing",
-    prices: [3000, 3005, 3000],
-  },
 ];
 // Compare full fills across every pair using funded depth. Buy limits include
 // the taker fee; sell limits apply to proceeds after that fee.

@@ -60,7 +60,7 @@ try {
   for (const op of ["On-chain JIT routing", "Financial admission", "Atomic clearing"]) {
     assert.ok(await atlas.getByText(op, { exact: true }).isVisible());
   }
-  for (const [id, scenes] of [["execution",5],["risk",3],["clearing",3]]) {
+  for (const [id, scenes] of [["execution",4],["risk",3],["clearing",3]]) {
     const panel = page.locator("#"+id);
     const banner = panel.locator(".sequence-banner");
     await banner.scrollIntoViewIfNeeded();
@@ -87,14 +87,13 @@ try {
     ["0.4 BTC","0 BTC","0.6 BTC"],
     ["No margin","0 BTC","1 BTC"],
     ["0 ETH","4 ETH","6 ETH"],
-    ["0 ETH","0 ETH","0 ETH"],
   ];
   for (const [i, expected] of fills.entries()) {
     assert.deepEqual(await routes.nth(i).locator(".leg-amount").allTextContents(), expected);
   }
   assert.doesNotMatch((await routes.allInnerTexts()).join(" "), /Illustrative order|Cost with fee|Proceeds after fee|Signed maximum|Signed minimum/);
   assert.match(await routes.nth(2).innerText(),/1 BTC from Passive pool/);
-  assert.match(await routes.nth(4).innerText(),/rolls back/);
+  assert.deepEqual(await routes.locator(".fill-label").allTextContents(), fills.map(() => "Atomic fill"));
   const risk = page.locator("#risk .sequence-frame");
   const parallel = page.locator("#clearing .sequence-frame");
   for(const [i,n] of [0,2,2].entries()) assert.equal(await risk.nth(i).locator(".band-review").count(),n);
@@ -220,7 +219,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "Maker gallery, JIT repricing and rollback, indexed risk, accounting locks, reduced motion, terminal and wallet flows, offline fallback and responsive layouts passed.",
+    "Maker gallery, JIT repricing and admission, indexed risk, accounting locks, reduced motion, terminal and wallet flows, offline fallback and responsive layouts passed.",
   );
 } finally {
   await browser.close();
