@@ -11,6 +11,7 @@ import { RiskIndex } from "./architecture/RiskIndex.jsx";
 import { ParallelClearing } from "./architecture/ParallelClearing.jsx";
 import { MarketStructures } from "./architecture/MarketStructures.jsx";
 import "./landing.css";
+import "./landing-studio.css";
 
 /* Research notes are retained for a future public documentation page.
 const repo = "https://github.com/arnabnandikgp/rivalt/blob/";
@@ -117,27 +118,23 @@ export function Landing() {
         </div>
       </header>
       <main id="overview">
-        <section className="intro landing-wrap" aria-labelledby="intro-title">
-          <div className="intro-copy">
-            <p className="kicker">
-              <span className="brand-rule" /> Solana perpetuals
-            </p>
-            <h1 id="intro-title">
-              Programmable liquidity for <em>perpetuals.</em>
-            </h1>
-            <p className="hero-lead">
-              Rivalt is a Solana perpetual exchange where independent market
-              makers compete for your order. The router picks the split on-chain
-              and clearing commits it in one transaction.
-            </p>
-            <div className="hero-actions">
-              <a className="primary-link" href="#architecture">
-                Explore architecture <ArrowRight size={17} />
-              </a>
-              <a className="text-link" href="/app">
-                Try the demo <ArrowUpRight size={15} />
-              </a>
+        <section className="hero-stage" aria-labelledby="intro-title">
+          <div className="hero-field" aria-hidden="true" />
+          <div className="hero-scene landing-wrap">
+            <img className="hero-object hero-ladder" src="/art/ladder.webp" alt="" />
+            <div className="hero-message">
+              <p className="hero-category"><i aria-hidden="true" />Solana perpetual exchange</p>
+              <h1 id="intro-title">Many makers.<br /><em>One market.</em></h1>
+              <p className="hero-lead">
+                Independent makers compete for your trade. Rivalt reads their
+                quotes on-chain and clears the winning split in one transaction.
+              </p>
+              <div className="hero-actions">
+                <a className="primary-link" href="/app">Try the demo <ArrowUpRight size={17} /></a>
+                <a className="text-link" href="#architecture">Explore architecture <ArrowRight size={16} /></a>
+              </div>
             </div>
+            <img className="hero-object hero-wheel" src="/art/convergence.webp" alt="" />
           </div>
           <RouteFigure />
         </section>
@@ -150,9 +147,7 @@ export function Landing() {
             <div>
               <p className="kicker">Market structure</p>
               <h2 id="architecture-title">
-                Spot liquidity evolved.
-                <br />
-                Perpetuals can too.
+                Three ways to price a trade.
               </h2>
             </div>
             <p>
@@ -179,12 +174,10 @@ export function Landing() {
                 </h2>
               </div>
               <p>
-                In many Solana perp markets, makers express their strategy
-                through the order types or pricing curves their venue supports.
-                Spot propAMMs give firms more freedom to design their own
-                quotes. Rivalt brings that freedom to perps. Makers choose which
-                sizes to offer and how to price them, while clearing
-                independently checks the capital behind each fill.
+                Spot propAMMs give makers room to design their own pricing.
+                Rivalt brings that freedom to perps. Compare four ways to quote
+                the same 60 lots. Each maker chooses its price and clearing
+                checks the capital behind it.
               </p>
             </div>
             <MakerGallery />

@@ -99,16 +99,7 @@
   background: var(--r-ink);
   color: var(--r-paper);
 }
-.intro {
-  display: grid;
-  grid-template-columns: 0.94fr 1.06fr;
-  gap: clamp(24px, 4.5vw, 72px);
-  padding-block: clamp(50px, 7vw, 110px);
-  align-items: center;
-}
 .kicker,
-.route-print figcaption,
-.route-caption,
 .chart-axis,
 .quote-chart figcaption,
 .figure-top span,
@@ -125,20 +116,6 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 18px;
-}
-.brand-rule {
-  display: inline-block;
-  width: 25px;
-  height: 2px;
-  background: var(--r-signal);
-}
-.intro h1 {
-  font-size: clamp(54px, 5.5vw, 85px);
-  max-width: 12ch;
-}
-.intro h1 em {
-  font-style: normal;
-  color: var(--r-rust);
 }
 .hero-lead {
   max-width: 42ch;
@@ -166,48 +143,6 @@
 }
 .text-link {
   border-bottom: 1px solid var(--r-rule-light);
-}
-.route-print {
-  margin: 0;
-  background: var(--r-base);
-  color: var(--r-paper);
-  padding: clamp(16px, 2vw, 29px) 0 0;
-  border-radius: 4px;
-  overflow: hidden;
-}
-.route-print figcaption,
-.route-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding-inline: clamp(16px, 2vw, 28px);
-}
-.route-print figcaption {
-  color: var(--r-muted-dark);
-}
-.route-print figcaption span:first-child {
-  color: var(--r-paper);
-}
-.route-print svg {
-  display: block;
-  width: 100%;
-  margin: clamp(10px, 2vw, 32px) 0 6px;
-}
-.plot-type {
-  font: 12px var(--r-mono);
-  letter-spacing: 0.04em;
-}
-.route-caption {
-  padding-block: 14px;
-  background: var(--r-panel);
-  border-top: 1px solid var(--r-rule-dark);
-  font-size: 10px;
-}
-.route-caption i {
-  flex: 1;
-  height: 1px;
-  background: var(--r-rule-dark);
 }
 .route-trace {
   opacity: 0;
@@ -306,29 +241,6 @@
 }
 .market-structures h3 {
   margin: 4px 0 8px;
-}
-.structure-drawing {
-  display: block;
-  width: 130px;
-  height: 47px;
-}
-.structure-drawing path,
-.structure-drawing ellipse,
-.pool-ring {
-  fill: none;
-}
-.structure-rule,
-.pool-ring {
-  stroke: var(--r-muted-light);
-  stroke-width: 2;
-}
-.structure-ink,
-.structure-rust {
-  stroke: var(--r-ink);
-  stroke-width: 4;
-}
-.structure-rust {
-  stroke: var(--r-rust);
 }
 .maker-chapter {
   border-block: 1px solid var(--r-rule-light);
@@ -797,13 +709,6 @@
   .site-nav {
     gap: 18px;
   }
-  .intro {
-    gap: 22px;
-    grid-template-columns: 1fr 1fr;
-  }
-  .intro h1 {
-    font-size: clamp(44px, 6.6vw, 58px);
-  }
   .hero-actions {
     gap: 10px 15px;
   }
@@ -846,7 +751,6 @@
   .nav-demo {
     min-height: 40px;
   }
-  .intro,
   .editorial-intro,
   .execution-spread,
   .risk-spread,
@@ -855,27 +759,11 @@
   .demo-copy {
     grid-template-columns: 1fr;
   }
-  .intro {
-    padding-top: 40px;
-    padding-bottom: 34px;
-    gap: 28px;
-  }
-  .intro h1 {
-    font-size: clamp(48px, 10.2vw, 66px);
-  }
   .hero-lead {
     margin-top: 16px;
   }
   .hero-actions {
     margin-top: 19px;
-  }
-  .route-print {
-    max-width: 520px;
-    width: 100%;
-    margin-inline: auto;
-  }
-  .route-print svg {
-    max-height: 250px;
   }
   .editorial-intro,
   .demo-copy {
@@ -895,10 +783,6 @@
     align-items: center;
     gap: 5px 14px;
     padding-top: 12px;
-  }
-  .structure-drawing {
-    grid-row: span 2;
-    width: 94px;
   }
   .market-structures h3 {
     margin: 0;
@@ -961,10 +845,6 @@
   .publication-status {
     max-width: 100px;
   }
-  .route-print figcaption,
-  .route-caption {
-    font-size: 9px;
-  }
 }
 
 @media (max-width: 700px) {
@@ -987,7 +867,7 @@
   --accent-text: var(--r-rust);
   color-scheme: dark;
 }
-[data-theme="dark"] .landing :is(.route-print, .ink-section, .demo-section) {
+[data-theme="dark"] .landing :is(.ink-section, .demo-section) {
   --r-paper: #f6f4eb;
   --r-ink: #18231f;
   --r-sage: #dce4d6;
@@ -1013,11 +893,6 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-}
-.market-structures .structure-drawing {
-  width: min(100%, 225px);
-  height: 83px;
-  margin-bottom: 15px;
 }
 .market-structures h3 {
   font-size: clamp(24px, 2.3vw, 35px);
@@ -1119,12 +994,6 @@
     gap: 4px 12px;
     align-items: center;
     padding: 18px 10px 12px;
-  }
-  .market-structures .structure-drawing {
-    width: 100%;
-    height: auto;
-    margin: 0;
-    grid-row: 1 / span 3;
   }
   .market-structures article > :is(h3, p, .model-label) {
     grid-column: 2;
