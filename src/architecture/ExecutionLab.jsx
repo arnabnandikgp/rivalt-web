@@ -34,12 +34,6 @@ const scenes = [
     prices: [3000, 3005, 3000],
   },
 ];
-const money = (cents) =>
-  (cents / 100).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-
 // Compare full fills across every pair using funded depth. Buy limits include
 // the taker fee; sell limits apply to proceeds after that fee.
 function chooseSplit(scene, book) {
@@ -102,7 +96,6 @@ function RouteFrame({ scene }) {
         <strong>
           {amount(scene.lots)} {buy ? "long" : "short"}
         </strong>
-        <span>Illustrative order</span>
       </div>
       <svg
         key={scene.title}
@@ -169,12 +162,6 @@ function RouteFrame({ scene }) {
                 .join(" + ")
             : "The order rolls back."}
         </h3>
-        <p>
-          {buy ? "Cost with fee" : "Proceeds after fee"} ·{" "}
-          {best ? money(best.cash) : "—"} USDC. Signed{" "}
-          {buy ? "maximum" : "minimum"} · {scene.limit.toLocaleString("en-US")}{" "}
-          USDC.
-        </p>
       </div>
     </>
   );

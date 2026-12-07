@@ -356,33 +356,11 @@
   align-items: center;
   gap: 10px;
 }
-.sequence-event small {
-  font: 11px var(--r-mono);
-  white-space: nowrap;
-  color: var(--r-muted-light);
-}
 .sequence-event strong {
   font-size: 15px;
 }
-.sequence-banner button {
-  width: 40px;
-  height: 40px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
 .routing-map .sequence-banner {
   border-color: var(--r-rule-dark);
-}
-.routing-map .sequence-event small {
-  color: var(--r-muted-dark);
-}
-.sequence-banner button svg, .routing-map .sequence-banner button svg {
-  width: 15px;
-  height: 15px;
-  margin: 0;
 }
 .sequence-frame + .sequence-frame {
   margin-top: 28px;

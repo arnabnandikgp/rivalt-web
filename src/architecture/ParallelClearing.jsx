@@ -48,7 +48,7 @@ function ClearingFrame({ mode }) {
         key={mode}
         viewBox="0 0 480 178"
         role="img"
-        aria-label={modes[mode].title}
+        aria-label={modes[mode].title + " " + modes[mode].note}
       >
         <text x="17" y="25">
           TRANSACTION
@@ -104,7 +104,6 @@ function ClearingFrame({ mode }) {
       </div>
       <div className="parallel-note">
         <strong>{modes[mode].title}</strong>
-        <p>{modes[mode].note}</p>
       </div>
     </>
   );

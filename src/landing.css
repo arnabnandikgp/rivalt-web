@@ -103,7 +103,6 @@
 .chart-axis,
 .quote-chart figcaption,
 .figure-top span,
-.lab-order span,
 .publication-status,
 .research-list a > span {
   font: 500 11px/1.4 var(--r-mono);
@@ -208,9 +207,7 @@
 }
 .market-structures p,
 .outlook p,
-.maker-workbench > p,
-.risk-explanation p,
-.parallel-note p {
+.maker-workbench > p {
   font-size: 15px;
   line-height: 1.55;
   color: var(--r-muted-light);
@@ -264,7 +261,6 @@
 .figure-top,
 .lab-order,
 .risk-metrics,
-.quote-result,
 .quote-chart figcaption {
   display: flex;
   align-items: center;
@@ -342,14 +338,6 @@
   fill: var(--r-paper);
   font-size: 16px;
 }
-.quote-result {
-  border-top: 1px solid var(--r-rule-light);
-  padding-top: 12px;
-  flex-wrap: wrap;
-}
-.quote-result output {
-  font: 500 14px var(--r-mono);
-}
 .ink-section {
   background: var(--r-base);
   color: var(--r-paper);
@@ -397,26 +385,13 @@
   font-weight: 580;
   letter-spacing: -0.05em;
 }
-.lab-order span {
-  font-size: 10px;
-  color: var(--r-muted-dark);
-  text-align: right;
-}
-.lab-result p {
-  color: var(--r-muted-dark);
-  line-height: 1.5;
-}
 .lab-result {
   border-left: 2px solid var(--r-signal-light);
   padding-left: 14px;
-  min-height: 84px;
+  min-height: 2.4em;
 }
 .lab-result h3 {
   font-size: 20px;
-}
-.lab-result p {
-  font-size: 14px;
-  margin-top: 6px;
 }
 .risk-instrument {
   background: var(--r-paper);
@@ -491,10 +466,6 @@
   border-top: 1px solid var(--r-rule-light);
   padding-top: 14px;
 }
-.risk-explanation p,
-.parallel-note p {
-  margin-top: 4px;
-}
 .parallel-chapter {
   background: var(--r-sage);
 }
@@ -541,7 +512,7 @@
   color: var(--r-muted-light);
 }
 .parallel-note {
-  min-height: 94px;
+  min-height: 2.4em;
 }
 .research-list {
   margin-top: 32px;
@@ -753,9 +724,6 @@
   .method-list button {
     min-height: 44px;
     padding-block: 9px;
-  }
-  .quote-result {
-    align-items: start;
   }
   .risk-metrics {
     gap: 18px;

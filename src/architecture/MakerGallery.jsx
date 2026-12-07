@@ -40,14 +40,6 @@ function marginal(method, lot) {
   if (method === 0) return lot <= 30 ? 100 : lot <= 70 ? 104 : 108;
   return lot <= 50 ? 100 + (lot - 1) * 0.04 : 102 + (lot - 51) * 0.12;
 }
-function gross(method, size) {
-  if (method === 2) return blocks.get(size);
-  if (method === 3) return size * (size <= 40 ? 101 : 105);
-  let cents = 0;
-  for (let lot = 1; lot <= size; lot++)
-    cents += Math.round(marginal(method, lot) * 100);
-  return cents / 100;
-}
 const x = (q) => 48 + 3.66 * q;
 const y = (p) => 148 - (p - 100) * 12;
 function PricePlot({ method, size }) {
@@ -141,8 +133,7 @@ function PricePlot({ method, size }) {
 
 export function MakerGallery() {
   const [method, setMethod] = useState(0);
-  const selected = methods[method],
-    total = gross(method, sampleLots);
+  const selected = methods[method];
   return (
     <div className="maker-gallery">
       <div
@@ -176,21 +167,11 @@ export function MakerGallery() {
                 "Block average per lot",
                 "Read-only quote request",
               ][method]
-            }{" "}
-            <span>Illustrative</span>
+            }
           </figcaption>
           <PricePlot method={method} size={sampleLots} />
           {method !== 3 && <div className="chart-axis">Quantity in lots</div>}
         </figure>
-        <div className="quote-result">
-          <span>Quote for {sampleLots} lots</span>
-          <output aria-live="polite">
-            {total === undefined
-              ? "No quote at this size"
-              : total.toLocaleString("en-US", { maximumFractionDigits: 2 }) +
-                " gross units"}
-          </output>
-        </div>
       </div>
     </div>
   );

@@ -40,24 +40,32 @@ try {
   }
   const maker = page.locator("#makers");
   assert.equal(await maker.getByRole("button", { name: /\d+ lots/ }).count(), 0);
-  for (const [method, expected] of [
-    ["Ladder", "6,120 gross units"],
-    ["Spline", "6,074.4 gross units"],
-    ["Sparse menu", "6,180 gross units"],
-    ["Maker program", "6,300 gross units"],
+  for (const [method, title] of [
+    ["Ladder", "Binding ladder"],
+    ["Spline", "Binding spline"],
+    ["Sparse menu", "Binding sparse menu"],
+    ["Maker program", "Proprietary quote program"],
   ]) {
     await maker.getByRole("button", { name: method, exact: true }).click();
-    await maker.getByText("Quote for 60 lots", { exact: true }).waitFor();
-    assert.equal(await maker.locator("output").textContent(), expected);
+    await maker.getByRole("heading", { name: title, exact: true }).waitFor();
+    assert.doesNotMatch(await maker.innerText(), /Quote for 60 lots|gross units/);
   }
-  for (const [id, label] of [["execution","routing"],["risk","risk"],["clearing","clearing"]]) {
+  for (const [id, scenes] of [["execution",4],["risk",3],["clearing",3]]) {
     const panel = page.locator("#"+id);
-    const event = panel.locator(".sequence-event strong");
-    await event.scrollIntoViewIfNeeded();
-    const initial = await event.textContent();
-    await page.waitForFunction(({id,initial}) => document.querySelector("#"+id+" .sequence-event strong")?.textContent !== initial, {id,initial}, {timeout:12000});
-    await panel.getByRole("button",{name:"Pause "+label+" sequence"}).click();
-    await panel.getByRole("button",{name:"Play "+label+" sequence"}).waitFor();
+    const banner = panel.locator(".sequence-banner");
+    await banner.scrollIntoViewIfNeeded();
+    assert.equal(await banner.getByRole("button").count(), 0);
+    const first = await banner.innerText();
+    const seen = new Set([first]);
+    let previous = first;
+    for (let i = 0; i < scenes; i++) {
+      await page.waitForFunction(({id,previous}) => document.querySelector("#"+id+" .sequence-banner").innerText !== previous, {id,previous}, {timeout:5500});
+      previous = await banner.innerText();
+      assert.doesNotMatch(previous, /\d+\s*\/\s*\d+/);
+      seen.add(previous);
+    }
+    assert.equal(previous, first);
+    assert.equal(seen.size, scenes);
   }
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
@@ -73,15 +81,13 @@ try {
   for (const [i, expected] of fills.entries()) {
     assert.deepEqual(await routes.nth(i).locator(".leg-amount").allTextContents(), expected);
   }
-  assert.match(await routes.nth(0).innerText(),/60,042.01/);
-  assert.match(await routes.nth(1).innerText(),/60,072.02/);
-  assert.match(await routes.nth(2).innerText(),/30,073.98/);
+  assert.doesNotMatch((await routes.allInnerTexts()).join(" "), /Illustrative order|Cost with fee|Proceeds after fee|Signed maximum|Signed minimum/);
   assert.match(await routes.nth(3).innerText(),/rolls back/);
   const risk = page.locator("#risk .sequence-frame");
   const parallel = page.locator("#clearing .sequence-frame");
   for(const [i,n] of [0,2,2].entries()) assert.equal(await risk.nth(i).locator(".band-review").count(),n);
   for(const [i,n] of [2,0,1].entries()) assert.equal(await parallel.nth(i).locator(".lock-node.hot").count(),n);
-  assert.match(await risk.nth(2).textContent(), /93 to 85/);
+  assert.match(await risk.nth(2).getByRole("img").getAttribute("aria-label"), /93 to 85/);
   assert.equal(await risk.first().locator(".risk-cursor").evaluate(el=>getComputedStyle(el).transitionDuration),"0s");
   assert.equal(await page.locator("#architecture .market-diagram").count(),3);
   await page.getByRole("link", { name: "Brand kit" }).click();

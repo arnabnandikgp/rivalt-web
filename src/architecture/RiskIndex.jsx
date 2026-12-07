@@ -53,7 +53,6 @@ function RiskFrame({ step }) {
     <>
       <div className="figure-top">
         <strong>Isolated longs</strong>
-        <span>Illustrative risk index</span>
       </div>
       <div className="risk-metrics">
         <span>
@@ -124,7 +123,6 @@ function RiskFrame({ step }) {
       </p>
       <div className="risk-explanation">
         <strong>{state.title}</strong>
-        <p>{state.body}</p>
       </div>
     </>
   );
