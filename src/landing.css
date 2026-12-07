@@ -376,7 +376,7 @@
 .figure-top,
 .lab-order,
 .risk-metrics,
-.quote-controls,
+.quote-result,
 .quote-chart figcaption {
   display: flex;
   align-items: center;
@@ -454,17 +454,15 @@
   fill: var(--r-paper);
   font-size: 16px;
 }
-.quote-controls {
+.quote-result {
   border-top: 1px solid var(--r-rule-light);
   padding-top: 12px;
   flex-wrap: wrap;
 }
-.size-selector,
 .case-select {
   display: flex;
   gap: 4px;
 }
-.size-selector button,
 .case-select button {
   border: 1px solid var(--r-rule-light);
   padding: 0 10px;
@@ -473,12 +471,12 @@
   min-height: 36px;
   border-radius: 2px;
 }
-:is(.size-selector, .case-select) button[aria-pressed="true"] {
+.case-select button[aria-pressed="true"] {
   background: var(--r-ink);
   color: var(--r-paper);
   border-color: var(--r-ink);
 }
-.quote-controls output {
+.quote-result output {
   font: 500 14px var(--r-mono);
 }
 .ink-section {
@@ -916,11 +914,10 @@
     min-height: 44px;
     padding-block: 9px;
   }
-  .size-selector button,
   .case-select button {
     min-height: 40px;
   }
-  .quote-controls {
+  .quote-result {
     align-items: start;
   }
   .risk-metrics {

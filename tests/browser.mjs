@@ -39,18 +39,17 @@ try {
     await page.locator(`.demo-markets .coin[src="/markets/${asset}.svg"]`).evaluate(image => image.decode());
   }
   const maker = page.locator("#makers");
-  async function quote(method, size, value) {
+  assert.equal(await maker.getByRole("button", { name: /\d+ lots/ }).count(), 0);
+  for (const [method, expected] of [
+    ["Ladder", "6,120 gross units"],
+    ["Spline", "6,074.4 gross units"],
+    ["Sparse menu", "6,180 gross units"],
+    ["Maker program", "6,300 gross units"],
+  ]) {
     await maker.getByRole("button", { name: method, exact: true }).click();
-    await maker
-      .getByRole("button", { name: size + " lots", exact: true })
-      .click();
-    assert.equal(await maker.locator("output").textContent(), value);
+    await maker.getByText("Quote for 60 lots", { exact: true }).waitFor();
+    assert.equal(await maker.locator("output").textContent(), expected);
   }
-  await quote("Ladder", 40, "4,040 gross units");
-  await quote("Spline", 40, "4,031.2 gross units");
-  await quote("Sparse menu", 40, "No quote at this size");
-  await quote("Sparse menu", 60, "6,180 gross units");
-  await quote("Maker program", 40, "4,040 gross units");
   const lab = page.locator("#execution");
   const fills = () => lab.locator(".leg-amount").allTextContents();
   assert.deepEqual(await fills(), ["40 lots", "60 lots", "0 lots"]);

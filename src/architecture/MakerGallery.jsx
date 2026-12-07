@@ -35,7 +35,7 @@ const blocks = new Map([
   [60, 6180],
   [100, 10600],
 ]);
-const sampleSizes = [20, 40, 60, 100];
+const sampleLots = 60;
 function marginal(method, lot) {
   if (method === 0) return lot <= 30 ? 100 : lot <= 70 ? 104 : 108;
   return lot <= 50 ? 100 + (lot - 1) * 0.04 : 102 + (lot - 51) * 0.12;
@@ -141,9 +141,8 @@ function PricePlot({ method, size }) {
 
 export function MakerGallery() {
   const [method, setMethod] = useState(0);
-  const [size, setSize] = useState(40);
   const selected = methods[method],
-    total = gross(method, size);
+    total = gross(method, sampleLots);
   return (
     <div className="maker-gallery">
       <div
@@ -180,25 +179,11 @@ export function MakerGallery() {
             }{" "}
             <span>Illustrative</span>
           </figcaption>
-          <PricePlot method={method} size={size} />
+          <PricePlot method={method} size={sampleLots} />
           {method !== 3 && <div className="chart-axis">Quantity in lots</div>}
         </figure>
-        <div className="quote-controls">
-          <div
-            className="size-selector"
-            role="group"
-            aria-label="Sample quote size"
-          >
-            {sampleSizes.map((q) => (
-              <button
-                key={q}
-                aria-pressed={size === q}
-                onClick={() => setSize(q)}
-              >
-                {q} lots
-              </button>
-            ))}
-          </div>
+        <div className="quote-result">
+          <span>Quote for {sampleLots} lots</span>
           <output aria-live="polite">
             {total === undefined
               ? "No quote at this size"
