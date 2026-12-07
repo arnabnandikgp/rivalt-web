@@ -1,36 +1,56 @@
-/* Portable identity tokens. Use light or dark semantic roles for each surface. */
+/* Rivalt Concept B — identity tokens. Map semantic roles into the existing app. */
 :root {
-  --r-paper: #f6f4eb;
-  --r-ink: #18231f;
-  --r-signal: #f15b35;
-  --r-signal-light: #ff805b;
-  --r-rust: #9a321b;
-  --r-sage: #dce4d6;
-  --r-muted-light: #526158;
-  --r-rule-light: #c4cbc0;
-  --r-base: #101814;
-  --r-panel: #1a2620;
-  --r-raised: #25342b;
-  --r-rule-dark: #394b40;
-  --r-muted-dark: #b0bdb2;
-  --r-up: #96dab1;
-  --r-down: #f5a99b;
-  --r-up-ink: #23623d;
-  --r-down-ink: #943e32;
-  --r-secondary-leg: #adc0dc;
-  --r-font: "DM Sans", Arial, sans-serif;
-  --r-mono: "IBM Plex Mono", monospace;
+  --rivalt-jade: #117C66;
+  --rivalt-pine: #102823;
+  --rivalt-ivory: #F3F0E6;
+  --rivalt-sage: #A7B9AA;
+  /* Derived UI colors, not replacements for the four core brand colors. */
+  --rivalt-jade-deep: #0B6653;
+  --rivalt-jade-light: #66C6AC;
+  --rivalt-paper-raised: #FAF8F2;
+  --rivalt-pine-raised: #19352E;
+  --rivalt-muted-light: #52675D;
+  --rivalt-muted-dark: #A7B9AA;
+  --rivalt-rule-light: #CBD4C8;
+  --rivalt-rule-dark: #36564C;
+  --rivalt-positive-light: #237447;
+  --rivalt-negative-light: #A83540;
+  --rivalt-positive-dark: #78D99D;
+  --rivalt-negative-dark: #FF9A9E;
+  --rivalt-font-sans: 'DM Sans', system-ui, sans-serif;
+  --rivalt-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
-
-rivalt-theme { display: inline-flex; }
-.theme-switch {
-  width: 42px; height: 42px; display: grid; place-items: center;
-  background: transparent; border: 1px solid currentColor; color: inherit;
-  border-radius: 50%; cursor: pointer;
+:root, [data-theme='light'] {
+  color-scheme: light;
+  --brand-bg: var(--rivalt-ivory);
+  --brand-surface: var(--rivalt-paper-raised);
+  --brand-text: var(--rivalt-pine);
+  --brand-muted: var(--rivalt-muted-light);
+  --brand-border: var(--rivalt-rule-light);
+  --brand-accent: var(--rivalt-jade);
+  --brand-link: var(--rivalt-jade-deep);
+  --brand-action-bg: var(--rivalt-jade-deep);
+  --brand-action-text: var(--rivalt-ivory);
+  --brand-focus: var(--rivalt-jade-deep);
+  --brand-route-active: var(--rivalt-jade);
+  --brand-route-idle: var(--rivalt-sage);
+  --brand-positive: var(--rivalt-positive-light);
+  --brand-negative: var(--rivalt-negative-light);
 }
-.theme-switch::before {
-  content: ""; display: block; width: 15px; height: 15px;
-  border: 1.5px solid currentColor; border-radius: 50%;
-  background: linear-gradient(90deg,currentColor 50%,transparent 50%);
+[data-theme='dark'] {
+  color-scheme: dark;
+  --brand-bg: var(--rivalt-pine);
+  --brand-surface: var(--rivalt-pine-raised);
+  --brand-text: var(--rivalt-ivory);
+  --brand-muted: var(--rivalt-muted-dark);
+  --brand-border: var(--rivalt-rule-dark);
+  --brand-accent: var(--rivalt-jade-light);
+  --brand-link: var(--rivalt-jade-light);
+  --brand-action-bg: var(--rivalt-jade-light);
+  --brand-action-text: var(--rivalt-pine);
+  --brand-focus: var(--rivalt-jade-light);
+  --brand-route-active: var(--rivalt-jade-light);
+  --brand-route-idle: var(--rivalt-rule-dark);
+  --brand-positive: var(--rivalt-positive-dark);
+  --brand-negative: var(--rivalt-negative-dark);
 }
-[data-theme="dark"] .theme-switch::before { transform: rotate(180deg); }

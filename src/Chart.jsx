@@ -37,7 +37,7 @@ export function Spark({ series }) {
       const low = Math.min(...nums),
         high = Math.max(...nums);
       const color =
-        nums.at(-1) >= nums[0] ? token("--r-up-ink") : token("--r-down-ink");
+        nums.at(-1) >= nums[0] ? token("--brand-positive") : token("--brand-negative");
       ctx.strokeStyle = color;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -93,21 +93,21 @@ export function CandleChart({
       for (let i = 0; i <= 4; i++) {
         const price = low + (spread * i) / 4,
           row = y(price);
-        line(left, row, right, row, token("--r-rule-dark"));
-        ctx.fillStyle = token("--r-muted-dark");
+        line(left, row, right, row, token("--brand-border"));
+        ctx.fillStyle = token("--brand-muted");
         ctx.fillText(usd(price, 0), right + 7, row + 3);
       }
       for (let i = 0; i < 4; i++) {
         const index = Math.floor((i * bars.length) / 4),
           x = left + (index + 0.5) * step;
-        line(x, top, x, bottom, token("--r-raised"));
-        ctx.fillStyle = token("--r-muted-dark");
+        line(x, top, x, bottom, token("--brand-border"));
+        ctx.fillStyle = token("--brand-muted");
         ctx.fillText(utc(bars[index].t), Math.max(2, x - 11), h - 7);
       }
       const maxVolume = Math.max(...bars.map((b) => b.volume));
       bars.forEach((b, i) => {
         const x = left + (i + 0.5) * step;
-        const color = b.close >= b.open ? token("--r-up") : token("--r-down");
+        const color = b.close >= b.open ? token("--brand-positive") : token("--brand-negative");
         const bw = Math.max(1, Math.min(13, step * 0.66));
         line(x, y(b.high), x, y(b.low), color);
         ctx.fillStyle = color;
@@ -124,11 +124,11 @@ export function CandleChart({
       });
       const lastY = y(current.close);
       ctx.setLineDash([3, 4]);
-      line(left, lastY, right, lastY, token("--r-signal-light"));
+      line(left, lastY, right, lastY, token("--brand-link"));
       ctx.setLineDash([]);
-      ctx.fillStyle = token("--r-signal-light");
+      ctx.fillStyle = token("--brand-link");
       ctx.fillRect(right, lastY - 9, 70, 18);
-      ctx.fillStyle = token("--r-ink");
+      ctx.fillStyle = token("--brand-action-text");
       ctx.fillText(usd(current.close), right + 3, lastY + 3);
       if (crosshair && cursor !== null) {
         const x =
@@ -136,7 +136,7 @@ export function CandleChart({
           (Math.min(bars.length - 1, Math.floor(cursor * bars.length)) + 0.5) *
             step;
         ctx.setLineDash([3, 3]);
-        line(x, top, x, bottom, token("--r-muted-dark"));
+        line(x, top, x, bottom, token("--brand-muted"));
         ctx.setLineDash([]);
       }
     },

@@ -70,7 +70,7 @@ export function Terminal({ markets }) {
         <span className="terminal-label">Terminal</span>
         <div className="wallet-group">
           <span className="demo-tag">
-            <i className="dot orange" />
+            <i className="dot accent" />
             Demo
           </span>
           <rivalt-theme></rivalt-theme>
@@ -216,7 +216,7 @@ export function Terminal({ markets }) {
           <span>
             <i
               className={
-                "dot " + (source === "Live oracle" ? "green" : "orange")
+                "dot " + (source === "Live oracle" ? "green" : "accent")
               }
             />
             {source} · Pyth · {date} {utc(point.time)} UTC

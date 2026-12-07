@@ -23,6 +23,15 @@ try {
     await page.screenshot({
       path: process.env.SCREEN_DIR + "/rivalt-home.png",
     });
+  async function checkHeaderLogo(theme) {
+    const logo = page.locator("header img.identity-" + theme);
+    await logo.evaluate(image => image.decode());
+    assert.ok(await logo.isVisible());
+    assert.equal(await logo.getAttribute("src"), "/brand/logos/lockup-" + theme + ".svg");
+    assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"),
+      theme === "light" ? "#F3F0E6" : "#102823");
+  }
+  await checkHeaderLogo(await page.locator("html").getAttribute("data-theme"));
   const sections = [
     ["Structure", "architecture"],
     ["Liquidity", "makers"],
@@ -81,6 +90,7 @@ try {
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   await page.reload();
   await page.getByRole("button", { name: "Switch to light mode" }).waitFor();
+  await checkHeaderLogo("dark");
   const routes = page.locator("#execution .sequence-frame");
   const fills = [
     ["0.4 BTC","0.6 BTC","0 BTC"],
@@ -101,10 +111,18 @@ try {
   assert.match(await risk.nth(2).getByRole("img").getAttribute("aria-label"), /93 to 85/);
   assert.equal(await risk.first().locator(".risk-cursor").evaluate(el=>getComputedStyle(el).transitionDuration),"0s");
   assert.equal(await page.locator("#architecture .market-diagram").count(),3);
-  assert.equal(await page.getByRole("link", { name: "Brand kit" }).count(), 0);
+  await page.getByRole("link", { name: "Brand kit" }).click();
+  await page.getByRole("heading", { name: "Brand kit" }).waitFor();
+  for (const url of await page.locator("a[download]").evaluateAll(links => links.map(link => link.href))) {
+    const response = await page.request.get(url);
+    assert.equal(response.status(), 200, url);
+    assert.doesNotMatch(response.headers()["content-type"], /text\/html/, url);
+  }
+  await page.getByRole("link", { name: "Return to Rivalt" }).click();
   await page.getByRole("link", { name: "Explore terminal" }).click();
   await page.getByRole("heading", { name: "Order intent" }).waitFor();
   await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await checkHeaderLogo("light");
   const depth = page.getByRole("button", { name: "Depth", exact: true });
   assert.equal(await depth.getAttribute("aria-pressed"), "true");
   await depth.click();
@@ -189,7 +207,7 @@ try {
   await fixture.getByRole("button", { name: "Connect wallet" }).waitFor();
   for (const width of [375, 768, 1280]) {
     await fixture.setViewportSize({ width, height: 850 });
-    for (const path of ["/", "/app"]) {
+    for (const path of ["/", "/brand/kit.html", "/app"]) {
       await fixture.goto(origin + path);
       await fixture.getByRole("main").waitFor();
       assert.ok(
@@ -198,7 +216,7 @@ try {
         ),
         path + " overflow at " + width,
       );
-      if (width === 375 && process.env.SCREEN_DIR)
+      if (width === 375 && path !== "/brand/kit.html" && process.env.SCREEN_DIR)
         await fixture.screenshot({
           path:
             process.env.SCREEN_DIR +

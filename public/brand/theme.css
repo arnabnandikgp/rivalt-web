@@ -1,0 +1,17 @@
+/* Site component styles shared by the application and the standalone brand page. */
+:root, [data-theme] {
+  --brand-tint: color-mix(in srgb, var(--rivalt-sage) 14%, var(--brand-bg));
+}
+rivalt-theme { display: inline-flex; }
+.theme-switch {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  background: transparent; border: 1px solid currentColor; color: inherit;
+  border-radius: 50%; cursor: pointer;
+}
+.theme-switch::before {
+  content: ""; width: 15px; height: 15px; box-sizing: border-box;
+  border: 1.5px solid currentColor; border-left-width: 7px; border-radius: 50%;
+}
+[data-theme="dark"] .theme-switch::before { transform: rotate(180deg); }
+:root:not([data-theme="dark"]) .identity-dark,
+:root[data-theme="dark"] .identity-light { display: none; }

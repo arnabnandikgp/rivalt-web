@@ -18,7 +18,7 @@
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#101814" : "#f6f4eb");
+      ?.setAttribute("content", theme === "dark" ? "#102823" : "#F3F0E6");
     window.dispatchEvent(new Event("rivalt-theme"));
   }
   apply(saved());

@@ -1,8 +1,8 @@
 @import "./fonts.css";
 :root {
-  font-family: var(--r-font);
-  color: var(--r-ink);
-  background: var(--r-paper);
+  font-family: var(--rivalt-font-sans);
+  color: var(--brand-text);
+  background: var(--brand-bg);
 }
 * {
   box-sizing: border-box;
@@ -16,7 +16,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--r-rule-light);
+  border-bottom: 1px solid var(--brand-border);
   padding: 22px 0;
 }
 img {
@@ -31,7 +31,7 @@ a {
   font-size: 14px;
 }
 a:focus-visible {
-  outline: 2px solid var(--r-rust);
+  outline: 2px solid var(--brand-link);
   outline-offset: 4px;
 }
 h1,
@@ -50,7 +50,7 @@ h2 {
   font-weight: 580;
 }
 p {
-  color: var(--r-muted-light);
+  color: var(--brand-muted);
   font-size: 15px;
   line-height: 1.55;
   max-width: 68ch;
@@ -59,7 +59,7 @@ p {
   margin: 0 0 36px;
 }
 section {
-  border-top: 1px solid var(--r-rule-light);
+  border-top: 1px solid var(--brand-border);
   padding: 22px 0;
   break-inside: avoid;
 }
@@ -70,23 +70,20 @@ section {
   gap: 12px;
 }
 figure {
+  color:var(--brand-text);
+  background:var(--brand-bg);
   margin: 0;
   min-height: 128px;
   display: grid;
   place-items: center;
   padding: 25px 10px 10px;
-  border: 1px solid var(--r-rule-light);
+  border: 1px solid var(--brand-border);
 }
 figure img {
   width: 145px;
 }
 figcaption {
   align-self: end;
-}
-.reverse {
-  background: var(--r-ink);
-  color: var(--r-paper);
-  border-color: var(--r-ink);
 }
 .files {
   display: flex;
@@ -101,7 +98,7 @@ figcaption {
 .swatches i {
   height: 45px;
   background: var(--swatch);
-  border: 1px solid var(--r-rule-light);
+  border: 1px solid var(--brand-border);
   display: block;
   margin-bottom: 5px;
 }
@@ -111,7 +108,7 @@ figcaption {
   font-size: 12px;
 }
 code {
-  font-family: var(--r-mono);
+  font-family: var(--rivalt-font-mono);
 }
 .type strong,
 .type code {
@@ -151,9 +148,5 @@ code {
 
 header rivalt-theme {margin-left:16px;}
 header > a:first-child {margin-right:auto;}
-:root[data-theme="dark"] {background:var(--r-base);color:var(--r-paper);color-scheme:dark;}
-[data-theme="dark"] p {color:var(--r-muted-dark);}
-[data-theme="dark"] header img {content:url("/brand/lockup-paper.svg");}
-[data-theme="dark"] .specimens figure:first-child {background:var(--r-paper);color:var(--r-ink);}
-[data-theme="dark"] .color-pair {color:var(--r-muted-dark);}
+
 @media print { header rivalt-theme {display:none;} }
