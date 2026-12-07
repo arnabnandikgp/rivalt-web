@@ -200,14 +200,6 @@
   padding-left: 12px;
   margin-left: 12px;
 }
-.liquidity-atlas figcaption {
-  max-width: 94ch;
-  text-align: center;
-  margin: 16px auto 0;
-  color: var(--r-muted-light);
-  font-size: 12px;
-  line-height: 1.45;
-}
 @media (prefers-reduced-motion: no-preference) {
   .atlas-pulse {
     animation: atlas-signal 4.8s linear infinite;

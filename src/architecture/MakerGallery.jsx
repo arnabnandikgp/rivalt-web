@@ -246,11 +246,6 @@ export function MakerGallery() {
           ))}
         </ul>
       </div>
-      <figcaption>
-        Funded pool prototypes use canonical quotes. Ladders and splines are
-        integrated pricing interfaces. Sparse quotes and proprietary programs
-        remain prototypes. Production pool integration is pending.
-      </figcaption>
     </figure>
   );
 }
