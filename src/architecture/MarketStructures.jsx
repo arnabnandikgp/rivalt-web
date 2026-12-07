@@ -10,12 +10,12 @@ const systems = [
   {
     Diagram: PoolDiagram,
     title: "Shared-pool AMM",
-    body: "Traders face a pool. Its inventory and pricing rules determine the terms of the trade.",
+    body: "One pool takes the other side. In this example, buying base changes its reserves and moves the next price.",
   },
   {
     Diagram: DirectDiagram,
     title: "Direct quoting",
-    body: "Makers publish prices against their own capital. Rivalt compares those quotes on-chain and can split one order across makers.",
+    body: "Firms and pools publish quotes against their own funded lanes. Rivalt can split a trade between them under one set of margin rules.",
   },
 ];
 export function MarketStructures() {

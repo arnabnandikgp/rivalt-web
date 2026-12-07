@@ -12,44 +12,13 @@ import { MarketStructures } from "./architecture/MarketStructures.jsx";
 import "./landing.css";
 import "./landing-studio.css";
 
-/* Research notes are retained for a future public documentation page.
-const repo = "https://github.com/arnabnandikgp/rivalt/blob/";
-const r02 =
-  repo + "3e06874c0e9c5234aa5d40897c6817bc25a90d99/research/r02/phase6/";
-const readings = [
-  [
-    "R01",
-    "Financial admission",
-    "Reuse a participant’s financial check when the quantity, notional and financial inputs match. Run the full settlement plan for the winner.",
-    r02 + "03-finance.md",
-  ],
-  [
-    "R02",
-    "Maker interfaces",
-    "Translate distinct pricing models into the same signed quantities and authenticated gross amounts.",
-    r02 + "01-architecture-decision.md",
-  ],
-  [
-    "R03",
-    "Parallel clearing",
-    "Move fee accrual off the common cash ledger. Coordinate the counters when the fees are spent.",
-    repo +
-      "9048e17b4f302c3894f9e20e98dfc196f65701bd/research/r03/02-results.md",
-  ],
-  [
-    "Risk",
-    "Indexed maintenance",
-    "Derive a risk key for each isolated position. Keep the index and the financial state in step as positions change.",
-    repo +
-      "1c42cc8b1b5fc36efa8884b391a8dab21bd8779b/docs/design/01-architecture-and-math.md#3-risk-key-derivation-isolated",
-  ],
-];
-*/
+const docs = "https://github.com/arnabnandikgp/rivalt/blob/8b677c92";
 const links = [
-  ["Architecture", "architecture"],
-  ["Makers", "makers"],
+  ["Structure", "architecture"],
+  ["Liquidity", "makers"],
   ["Execution", "execution"],
   ["Risk", "risk"],
+  ["Ecosystem", "ecosystem"],
 ];
 function MarketLinks() {
   const container = useRef(null);
@@ -121,15 +90,27 @@ export function Landing() {
           <div className="hero-field" aria-hidden="true" />
           <div className="hero-scene landing-wrap">
             <div className="hero-message">
-              <p className="hero-category"><i aria-hidden="true" />Perpetuals on Solana</p>
-              <h1 id="intro-title">Many makers.<br /><em>One venue.</em></h1>
+              <p className="hero-category">
+                <i aria-hidden="true" />
+                Perpetuals on Solana
+              </p>
+              <h1 id="intro-title">
+                Many makers.
+                <br />
+                <em>One venue.</em>
+              </h1>
               <p className="hero-lead">
-                Independent makers compete for your trade. Rivalt reads their
-                quotes on-chain and clears the winning split in one transaction.
+                Professional makers and independently funded pools compete for
+                your trade in one perpetual market. Rivalt routes at execution
+                and clears the fill in one transaction.
               </p>
               <div className="hero-actions">
-                <a className="primary-link" href="/app">Try the demo <ArrowUpRight size={17} /></a>
-                <a className="text-link" href="#architecture">Explore architecture <ArrowRight size={16} /></a>
+                <a className="primary-link" href="/app">
+                  Try the demo <ArrowUpRight size={17} />
+                </a>
+                <a className="text-link" href="#architecture">
+                  Explore architecture <ArrowRight size={16} />
+                </a>
               </div>
             </div>
           </div>
@@ -143,13 +124,14 @@ export function Landing() {
             <div>
               <p className="kicker">Market structure</p>
               <h2 id="architecture-title">
-                Three ways to price a trade.
+                Spot liquidity evolved. Perpetuals can too.
               </h2>
             </div>
             <p>
-              On Solana spot markets, a trading firm can run its own pricing
-              model and compete for flow through aggregators. Perps add a harder
-              question. Who can carry the position after the trade?
+              On Solana spot markets, a pool and a professional trading firm can
+              quote the same swap. Rivalt brings that competition into one perp
+              venue, where each quote must also have the capital to carry the
+              position.
             </p>
           </div>
           <MarketStructures />
@@ -162,18 +144,20 @@ export function Landing() {
           <div className="landing-wrap">
             <div className="editorial-intro">
               <div>
-                <p className="kicker">Maker liquidity</p>
+                <p className="kicker">Open Liquidity</p>
                 <h2 id="maker-title">
                   Different strategies.
                   <br />
-                  One execution venue.
+                  Different capital.
+                  <br />
+                  One market.
                 </h2>
               </div>
               <p>
-                Spot propAMMs give makers room to design their own pricing.
-                Rivalt brings that freedom to perps. Compare four ways to quote
-                the same 60 lots. Each maker chooses its price and clearing
-                checks the capital behind it.
+                Who funds a maker and how it quotes are separate choices. A firm
+                and a community pool can use the same curve, or compete with
+                different prices for the same order. Explore the combinations
+                below.
               </p>
             </div>
             <MakerGallery />
@@ -185,15 +169,14 @@ export function Landing() {
               <p className="kicker">On-chain routing</p>
               <h2>The route is decided when the trade lands.</h2>
               <p>
-                The SDK finds candidates. You sign the size, makers, fee ceiling
-                and price limit. When the order lands, clearing reads the latest
-                quotes and checks the trader and each maker at the proposed
-                size.
+                The SDK shortlists providers. You sign the candidates, size and
+                limits. At landing, clearing compares the permitted splits at
+                current prices and checks both sides’ margin.
               </p>
               <p>
-                Follow a BTC buy as one maker raises its ask. Then watch an ETH
-                sell take the highest funded bids. Each example compares whole-order
-                routes against the trader’s signed limit.
+                Follow a BTC buy as a firm reprices and a passive pool picks up
+                the order. Even the lowest ask drops out if its maker cannot
+                fund the position.
               </p>
             </div>
             <ExecutionLab />
@@ -202,17 +185,16 @@ export function Landing() {
         <section className="chapter landing-wrap risk-spread" id="risk">
           <div className="spread-copy">
             <p className="kicker">SVM risk engine</p>
-            <h2>Find the positions a price move puts at risk.</h2>
+            <h2>A risk engine designed for the SVM.</h2>
             <p>
-              Clearing groups isolated positions by a risk key derived from
-              their size, entry and collateral. The keys sit in indexed bands
-              spread across Solana accounts. A change in the oracle price or
-              funding moves the threshold across those bands.
+              Each isolated position has a risk key derived from its size, entry
+              and collateral. Clearing updates the position and its place in a
+              sharded on-chain index together.
             </p>
             <p>
-              Keepers can locate candidates directly. Clearing checks exact
-              maintenance before a liquidation. Cross-margin portfolios require
-              a separate, whole-account check.
+              When the oracle price moves, keepers can look in the affected
+              bands. Clearing checks exact maintenance before liquidation.
+              Cross-margin accounts receive a whole-portfolio check.
             </p>
             <details>
               <summary>When does a profit become cash?</summary>
@@ -235,77 +217,50 @@ export function Landing() {
                 Separate writes.
               </h2>
               <p>
-                On Solana, two trades can run in parallel when their account
-                access permits it. A common writable fee account can make
-                otherwise independent trades wait.
+                Solana can schedule independent fills together when their
+                accounts allow it. Rivalt keeps collateral in a common vault and
+                posts ordinary fill fees to separate counters. Spending fees
+                brings the counters back together.
               </p>
               <p>
-                Rivalt’s local integration keeps one collateral vault. Ordinary
-                fills post fees to separate counters where possible. Spending
-                those fees reconciles every counter for that market in the same
-                transaction.
-              </p>
-              <p>
-                Rivalt puts the Solana Virtual Machine (SVM) to work for perp
-                traders by letting independent fills settle side by side.
+                Two trades that need the same maker can still share a write
+                lock. The diagram shows where that dependency appears.
               </p>
             </div>
             <ParallelClearing />
           </div>
         </section>
-        {/*
         <section
-          className="chapter landing-wrap research-chapter"
-          id="research"
+          className="product-section landing-wrap"
+          id="ecosystem"
+          aria-labelledby="ecosystem-title"
         >
-          <div className="editorial-intro">
+          <h2 id="ecosystem-title">Trade. Earn. Build.</h2>
+          <dl className="product-lines">
             <div>
-              <p className="kicker">Research notes</p>
-              <h2>Inside the architecture.</h2>
+              <dt>Trade</dt>
+              <dd>
+                Sign one order and reach competing makers and pools. Clearing
+                checks their margin and commits the entire fill atomically.
+              </dd>
             </div>
-            <p>
-              Four design questions shaped the exchange. The notes trace each
-              decision back to its financial assumptions, implementation and
-              limits.
-            </p>
-          </div>
-          <div className="research-list">
-            {readings.map(([id, name, summary, url]) => (
-              <a key={id} href={url}>
-                <span>{id}</span>
-                <h3>{name}</h3>
-                <p>{summary}</p>
-                <ArrowUpRight size={19} />
-              </a>
-            ))}
-          </div>
-        </section>
-        */}
-        <section
-          className="outlook landing-wrap"
-          aria-label="Who Rivalt serves"
-        >
-          <div>
-            <h3>For makers</h3>
-            <p>
-              Compete on the sizes and prices you can fund. Reprice your
-              liquidity as your inventory changes.
-            </p>
-          </div>
-          <div>
-            <h3>For traders</h3>
-            <p>
-              Set one spending limit and reach multiple counterparties in a
-              single fill. A failed leg rolls back the order.
-            </p>
-          </div>
-          <div>
-            <h3>For builders</h3>
-            <p>
-              Explore new ways to quote against the same custody, margin and
-              settlement rules.
-            </p>
-          </div>
+            <div>
+              <dt>Earn</dt>
+              <dd>
+                In the proposed pool model, depositors share an independent
+                operator’s market-making gains and losses. Withdrawals depend on
+                available funded cash. Public deposits are not open.
+              </dd>
+            </div>
+            <div>
+              <dt>Build</dt>
+              <dd>
+                Design a proprietary quoting strategy, a passive AMM or an
+                independent pool. Rivalt supplies routing, margin checks and
+                settlement.
+              </dd>
+            </div>
+          </dl>
         </section>
         <section className="demo-section" id="markets">
           <div className="landing-wrap">
@@ -316,15 +271,24 @@ export function Landing() {
               </div>
               <div>
                 <p>
-                  Canonical maker execution is the local baseline. A separate
-                  integration has exercised binding ladders, splines and
-                  partitioned fee accounting on local validators. Independent
-                  maker onboarding and production activation remain open.
+                  The R01–R03 work on routing, maker interfaces and parallel
+                  clearing is complete and merged. Funded, stateful Open
+                  Liquidity prototypes demonstrated two independent pools
+                  competing with professional liquidity, including LP exits and
+                  redemptions. Production pool integration is pending.
                 </p>
                 <p>
-                  The browser terminal uses simulated liquidity. Connect a
-                  wallet to explore BTC and ETH order previews.
+                  The browser terminal uses simulated liquidity. Preview a BTC
+                  or ETH order and see how it splits across providers.
                 </p>
+                <div className="reading-links">
+                  <a href={docs + "/docs/unified-execution.md"}>
+                    Execution architecture <ArrowUpRight size={14} />
+                  </a>
+                  <a href={docs + "/research/open-liquidity/IMPLEMENTATION.md"}>
+                    Open Liquidity research <ArrowUpRight size={14} />
+                  </a>
+                </div>
                 <div className="hero-actions">
                   <a className="primary-link" href="/app">
                     Explore terminal <ArrowUpRight size={16} />

@@ -7,7 +7,7 @@ const btc = {
   side: "buy",
   lotsPerUnit: 100,
   lots: 100,
-  limit: 60100,
+  limit: 60120,
   feeLimit: 13,
   depth: [40, 60, 100],
 };
@@ -24,13 +24,19 @@ const scenes = [
   { ...btc, title: "Buy 1 BTC to go long", prices: [60000, 60050, 60100] },
   {
     ...btc,
-    title: "Maker B raises its ask before landing",
+    title: "Firm B raises its ask before landing",
     prices: [60000, 60200, 60100],
+  },
+  {
+    ...btc,
+    title: "Firm A has the lowest ask but no free margin",
+    prices: [60000, 60200, 60100],
+    depth: [0, 60, 100],
   },
   { ...eth, title: "Sell 10 ETH to go short", prices: [3000, 3005, 3010] },
   {
     ...eth,
-    title: "Maker C cuts its bid before landing",
+    title: "The pool cuts its bid before landing",
     prices: [3000, 3005, 3000],
   },
 ];
@@ -78,7 +84,7 @@ export function ExecutionLab() {
 
 function RouteFrame({ scene }) {
   const book = scene.prices.map((price, i) => ({
-    name: ["Maker A", "Maker B", "Maker C"][i],
+    name: ["Firm A", "Firm B", "Passive pool"][i],
     price,
     funded: scene.depth[i],
   }));
@@ -109,6 +115,7 @@ function RouteFrame({ scene }) {
               quoteLabel +
               " " +
               lane.price +
+              (lane.funded === 0 ? ", insufficient margin," : "") +
               " and fills " +
               amount(lots[i]),
           )
@@ -129,10 +136,10 @@ function RouteFrame({ scene }) {
               <path
                 className="flow"
                 pathLength="1"
-                d={`M92 ${y} H140 C202 ${y},225 ${end},${active ? 289 : 237} ${end} H${active ? 348 : 250}`}
+                d={`M120 ${y} H155 C202 ${y},225 ${end},${active ? 289 : 237} ${end} H${active ? 348 : 250}`}
               />
-              <text x="107" y={y - 9} className="leg-amount">
-                {amount(lots[i])}
+              <text x="131" y={y - 9} className="leg-amount">
+                {lane.funded === 0 ? "No margin" : amount(lots[i])}
               </text>
               {!active && (
                 <circle cx="250" cy={end} r="3" fill="currentColor" />

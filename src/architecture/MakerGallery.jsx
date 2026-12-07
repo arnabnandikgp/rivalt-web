@@ -1,17 +1,44 @@
 import React, { useState } from "react";
 
+const capitalSources = [
+  {
+    name: "Professional firm",
+    label: "Private capital",
+    detail:
+      "A trading firm commits its own collateral and carries the inventory on its own balance sheet.",
+  },
+  {
+    name: "Community pool",
+    label: "Pooled capital",
+    detail:
+      "LPs fund a passive pool together. Its strategy quotes within its mandate, and shareholders share the trading result.",
+  },
+  {
+    name: "Strategy vault",
+    label: "Managed capital",
+    detail:
+      "An independent operator manages committed capital under a vault mandate. The venue checks the funded lane on every fill.",
+  },
+];
 const methods = [
+  {
+    name: "Canonical curve",
+    title: "Canonical curve",
+    status: "Integrated",
+    detail:
+      "An anchor, spread, inventory adjustment and depth determine each lot’s price. The funded pool prototype used an oracle-linked anchor.",
+  },
   {
     name: "Ladder",
     title: "Binding ladder",
-    status: "Integrated locally",
+    status: "Integrated",
     detail:
       "Publish a price and depth for each step. Once a level is consumed, the next lot takes the next level’s price.",
   },
   {
     name: "Spline",
     title: "Binding spline",
-    status: "Integrated locally",
+    status: "Integrated",
     detail:
       "Publish regions with a starting price and a slope per lot. Clearing sums the marginal prices over the exact quantity taken.",
   },
@@ -37,13 +64,14 @@ const blocks = new Map([
 ]);
 const sampleLots = 60;
 function marginal(method, lot) {
-  if (method === 0) return lot <= 30 ? 100 : lot <= 70 ? 104 : 108;
+  if (method === "Canonical curve") return 100 + 3 * (lot - 1);
+  if (method === "Ladder") return lot <= 30 ? 100 : lot <= 70 ? 104 : 108;
   return lot <= 50 ? 100 + (lot - 1) * 0.04 : 102 + (lot - 51) * 0.12;
 }
 const x = (q) => 48 + 3.66 * q;
-const y = (p) => 148 - (p - 100) * 12;
+
 function PricePlot({ method, size }) {
-  if (method === 3)
+  if (method === "Maker program")
     return (
       <svg viewBox="0 0 450 200" aria-hidden="true" className="price-plot">
         <path d="M64 105H377" className="diagram-wire" />
@@ -76,19 +104,22 @@ function PricePlot({ method, size }) {
         </text>
       </svg>
     );
-  const sparse = method === 2;
+  const canonical = method === "Canonical curve";
+  const y = (price) => 148 - (price - 100) * (canonical ? 0.32 : 12);
+  const ticks = canonical ? [100, 250, 400] : [100, 104, 108];
+  const sparse = method === "Sparse menu";
   const unitPrice = (q) => (sparse ? blocks.get(q) / q : marginal(method, q));
   const prices = Array.from({ length: 100 }, (_, i) => [
     x(i + 1),
     y(marginal(method, i + 1)),
   ]);
   const line =
-    method === 0
+    method === "Ladder"
       ? `M${x(0)} ${y(100)}H${x(30)}V${y(104)}H${x(70)}V${y(108)}H${x(100)}`
       : "M" + prices.map((pair) => pair.join(" ")).join(" L");
   return (
     <svg className="price-plot" viewBox="0 0 450 200" aria-hidden="true">
-      {[100, 104, 108].map((p) => (
+      {ticks.map((p) => (
         <g key={p}>
           <path d={`M48 ${y(p)}H414`} className="chart-guide" />
           <text x="35" y={y(p) + 4} textAnchor="end">
@@ -133,46 +164,89 @@ function PricePlot({ method, size }) {
 
 export function MakerGallery() {
   const [method, setMethod] = useState(0);
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const source = capitalSources[sourceIndex];
   const selected = methods[method];
   return (
-    <div className="maker-gallery">
-      <div
-        className="method-list"
-        role="group"
-        aria-label="Quotation interface"
-      >
-        {methods.map((item, i) => (
-          <button
-            key={item.name}
-            aria-pressed={i === method}
-            onClick={() => setMethod(i)}
-          >
-            {item.name}
-            <span aria-hidden="true">↗</span>
-          </button>
-        ))}
-      </div>
-      <div className="maker-workbench">
-        <div className="bench-head">
-          <h3>{selected.title}</h3>
-          <span className="publication-status">{selected.status}</span>
+    <div className="liquidity-showcase">
+      <div className="capital-choice">
+        <h3>Who supplies the capital?</h3>
+        <div
+          role="group"
+          aria-label="Capital source"
+          className="capital-options"
+        >
+          {capitalSources.map((item, i) => (
+            <button
+              key={item.name}
+              aria-pressed={sourceIndex === i}
+              onClick={() => setSourceIndex(i)}
+            >
+              {item.name}
+            </button>
+          ))}
         </div>
-        <p>{selected.detail}</p>
-        <figure className="quote-chart">
-          <figcaption>
-            {
-              [
-                "Marginal ask per lot",
-                "Marginal ask per lot",
-                "Block average per lot",
-                "Read-only quote request",
-              ][method]
-            }
-          </figcaption>
-          <PricePlot method={method} size={sampleLots} />
-          {method !== 3 && <div className="chart-axis">Quantity in lots</div>}
-        </figure>
+        <p>{source.detail}</p>
       </div>
+      <div className="maker-gallery">
+        <div
+          className="method-list"
+          role="group"
+          aria-label="Quotation interface"
+        >
+          <h3>How does it quote?</h3>
+          {methods.map((item, i) => (
+            <button
+              key={item.name}
+              aria-pressed={i === method}
+              onClick={() => setMethod(i)}
+            >
+              {item.name}
+              <span aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+        <div className="maker-workbench">
+          <div className="bench-head">
+            <h3>{selected.title}</h3>
+            <span className="publication-status">{selected.status}</span>
+          </div>
+          <p>{selected.detail}</p>
+          <figure className="quote-chart">
+            <figcaption>
+              {selected.name === "Sparse menu"
+                ? "Block average per lot"
+                : selected.name === "Maker program"
+                  ? "Read-only quote request"
+                  : "Marginal ask per lot"}
+            </figcaption>
+            <PricePlot method={selected.name} size={sampleLots} />
+            {selected.name !== "Maker program" && (
+              <div className="chart-axis">Quantity in lots</div>
+            )}
+          </figure>
+        </div>
+      </div>
+      <figure
+        className="liquidity-flow"
+        aria-label="Selected funding and pricing flow into common clearing"
+      >
+        <div className="flow-inputs">
+          <span>{source.label}</span>
+          <span>{selected.name}</span>
+        </div>
+        <svg viewBox="0 0 60 66" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M0 14H8C25 14 22 33 44 33H60 M0 52H8C25 52 22 33 44 33" />
+        </svg>
+        <div className="flow-clearing">
+          <strong>Rivalt clearing</strong>
+          <span>Route · check margin · settle</span>
+        </div>
+        <figcaption>
+          Every source competes on executable terms. The pool prototype used
+          canonical quotes; other combinations illustrate the design space.
+        </figcaption>
+      </figure>
     </div>
   );
 }
