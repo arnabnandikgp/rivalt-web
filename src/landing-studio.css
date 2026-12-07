@@ -12,9 +12,6 @@
   --r-rule-light: #3c3c36;
   --r-sage: #252522;
 }
-.site-header {
-  background: var(--r-paper);
-}
 .landing .site-nav {
   min-height: 66px;
 }

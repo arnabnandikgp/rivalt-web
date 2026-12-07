@@ -20,7 +20,7 @@
 }
 .landing section[id],
 .landing main {
-  scroll-margin-top: 22px;
+  scroll-margin-top: calc(var(--landing-header-height, 0px) + 22px);
 }
 .landing p {
   text-wrap: pretty;
@@ -62,7 +62,20 @@
   overflow: hidden;
 }
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   border-bottom: 1px solid var(--r-rule-light);
+  background: var(--r-paper);
+}
+.site-header[data-scrolled] {
+  background: color-mix(in srgb, var(--r-paper) 85%, transparent);
+  backdrop-filter: blur(14px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: background-color 160ms ease;
+  }
 }
 .site-nav {
   min-height: 76px;

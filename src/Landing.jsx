@@ -76,10 +76,18 @@ export function Landing() {
         `${navigation.getBoundingClientRect().height}px`,
       );
     };
+    const updateHeaderSurface = () => {
+      navigation.toggleAttribute("data-scrolled", window.scrollY > 8);
+    };
     updateHeaderHeight();
+    updateHeaderSurface();
     const observer = new ResizeObserver(updateHeaderHeight);
     observer.observe(navigation);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", updateHeaderSurface, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateHeaderSurface);
+    };
   }, []);
 
   return (
