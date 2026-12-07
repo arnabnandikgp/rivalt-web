@@ -150,40 +150,48 @@
   margin: 17px auto 0;
   max-width: 52ch;
 }
-.landing .market-structures {
+.market-structures {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(22px, 2.5vw, 42px);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(8px, 1vw, 14px);
+  max-width: 1100px;
+  margin: 32px auto 0;
 }
-.landing .market-structures article {
-  padding: 0;
+.market-structures article {
   border: 1px solid var(--r-rule-light);
   border-radius: 18px;
   background: var(--r-paper);
-  display: flex;
-  align-items: stretch;
 }
 .model-copy {
-  padding: 19px clamp(16px, 2vw, 27px) 26px;
+  padding: 14px clamp(14px, 1.5vw, 20px) 18px;
 }
-.landing .market-structures .direct-model {
+.market-structures h3 {
+  font-size: clamp(20px, 2vw, 28px);
+  margin-bottom: 6px;
+}
+.market-structures .direct-model {
   border: 1px solid var(--r-signal);
   background: color-mix(in srgb, var(--r-signal) 6%, var(--r-paper));
 }
 .model-copy .model-label {
-  position: absolute;
-  top: 12px;
-  left: 12px;
+  display: inline-block;
+  margin-bottom: 6px;
   color: #27180f;
   background: #ffe9da;
   padding: 6px 9px;
   border-radius: 30px;
   font-size: 10px;
 }
-.landing .model-arrow {
-  top: 48%;
-  width: clamp(22px, 2.5vw, 42px);
-  font-size: 20px;
+.model-arrow {
+  display: grid;
+  place-items: center;
+  place-self: center;
+  width: 36px;
+  aspect-ratio: 1;
+  border: 1px solid var(--r-rust);
+  border-radius: 50%;
+  color: var(--r-rust);
+  background: color-mix(in srgb, var(--r-signal) 10%, var(--r-paper));
 }
 .landing
   :is(.execution-lab, .risk-instrument, .parallel-figure) {
@@ -232,31 +240,6 @@
     max-width: 33ch;
     margin-top: 20px;
   }
-  .landing .market-structures {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 23px;
-  }
-  .landing .market-structures article {
-    display: grid;
-    grid-template-columns: 29% minmax(0, 1fr);
-    align-items: stretch;
-    min-height: 145px;
-  }
-  .model-copy {
-    padding: 16px;
-  }
-  .model-copy .model-label {
-    position: static;
-    display: inline-block;
-    margin-bottom: 5px;
-    padding: 2px 6px;
-  }
-  .landing .model-arrow {
-    top: 100%;
-    left: 50%;
-    line-height: 23px;
-    transform: translateX(-50%) rotate(90deg);
-  }
 }
 .landing .demo-copy .primary-link {
   background: var(--r-signal-light);
@@ -290,6 +273,7 @@
   display: block;
   width: 100%;
   height: auto;
+  max-height: 176px;
   border-radius: 17px 17px 0 0;
   background: color-mix(in srgb, var(--r-paper) 94%, var(--r-ink));
   border-bottom: 1px solid var(--r-rule-light);
@@ -333,11 +317,6 @@
   fill: color-mix(in srgb, var(--r-signal) 12%, var(--r-paper));
   stroke: var(--r-rust);
 }
-.model-copy .model-label {
-  position: static;
-  display: inline-block;
-  margin: 0 0 8px;
-}
 .sequence-banner {
   display: flex;
   align-items: center;
@@ -378,10 +357,13 @@
     }
   }
 }
-@media (max-width: 700px) {
-  .landing .market-structures article {
-    display: flex;
-    gap: 0;
+@media (max-width: 800px) {
+  .market-structures {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+  }
+  .model-arrow svg {
+    transform: rotate(90deg);
   }
 }
 .reading-links {

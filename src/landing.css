@@ -196,24 +196,11 @@
   color: var(--r-muted-light);
   max-width: 54ch;
 }
-.market-structures {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
-  margin: 34px 0 32px;
-}
-.market-structures article {
-  border-top: 1px solid var(--r-rule-light);
-  padding-top: 15px;
-}
 .market-structures p,
 .outlook p {
   font-size: 15px;
   line-height: 1.55;
   color: var(--r-muted-light);
-}
-.market-structures h3 {
-  margin: 4px 0 8px;
 }
 .maker-chapter {
   border-block: 1px solid var(--r-rule-light);
@@ -589,21 +576,6 @@
   .kicker {
     margin-bottom: 12px;
   }
-  .market-structures {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-block: 22px;
-  }
-  .market-structures article {
-    display: grid;
-    grid-template-columns: 94px 1fr;
-    align-items: center;
-    gap: 5px 14px;
-    padding-top: 12px;
-  }
-  .market-structures h3 {
-    margin: 0;
-  }
   .risk-metrics {
     gap: 18px;
   }
@@ -674,43 +646,11 @@
 [data-theme="dark"] .landing .skip {
   color: #f6f4eb;
 }
-.market-structures {
-  grid-template-columns: 1fr 1fr 1.16fr;
-  gap: clamp(30px, 4vw, 62px);
-  margin-block: 38px 0;
-  align-items: stretch;
-}
-.market-structures article {
-  position: relative;
-  padding: 26px 4px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.market-structures h3 {
-  font-size: clamp(24px, 2.3vw, 35px);
-  margin-bottom: 10px;
-}
-.market-structures .direct-model {
-  padding: 26px clamp(16px, 2vw, 30px) 24px;
-  border: 1px solid var(--r-signal);
-  border-top: 3px solid var(--r-signal);
-  background: color-mix(in srgb, var(--r-signal) 9%, var(--r-paper));
-}
 .model-label {
   color: var(--r-rust);
   font: 600 11px var(--r-mono);
   text-transform: uppercase;
   letter-spacing: 0.055em;
-}
-.model-arrow {
-  position: absolute;
-  top: 45%;
-  left: 100%;
-  width: clamp(30px, 4vw, 62px);
-  text-align: center;
-  font-size: 26px;
-  color: var(--r-muted-light);
 }
 .routing-map {
   margin: 0;
@@ -760,30 +700,6 @@
   .site-nav {
     grid-template-columns: 1fr auto auto;
     column-gap: 10px;
-  }
-  .market-structures {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-  .market-structures article {
-    display: grid;
-    grid-template-columns: minmax(66px, 0.3fr) 1fr;
-    gap: 4px 12px;
-    align-items: center;
-    padding: 18px 10px 12px;
-  }
-  .market-structures article > :is(h3, p, .model-label) {
-    grid-column: 2;
-  }
-  .market-structures .direct-model {
-    padding: 18px 10px;
-  }
-  .model-arrow {
-    top: 100%;
-    left: calc(50% - 16px);
-    width: 32px;
-    height: 34px;
-    transform: rotate(90deg);
   }
   .routing-map svg text {
     font-size: 17px;

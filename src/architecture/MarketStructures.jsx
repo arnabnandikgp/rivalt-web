@@ -1,4 +1,5 @@
 import React from "react";
+import { ArrowRight } from "lucide-react";
 import { BookDiagram, PoolDiagram, DirectDiagram } from "./MarketDiagrams.jsx";
 
 const systems = [
@@ -22,19 +23,21 @@ export function MarketStructures() {
   return (
     <div className="market-structures">
       {systems.map((v, i) => (
-        <article key={v.title} className={i === 2 ? "direct-model" : undefined}>
-          <v.Diagram />
-          <div className="model-copy">
-            {i === 2 && <span className="model-label">Rivalt’s approach</span>}
-            <h3>{v.title}</h3>
-            <p>{v.body}</p>
-          </div>
-          {i < 2 && (
+        <React.Fragment key={v.title}>
+          {i > 0 && (
             <span className="model-arrow" aria-hidden="true">
-              →
+              <ArrowRight size={22} strokeWidth={2.5} />
             </span>
           )}
-        </article>
+          <article className={i === 2 ? "direct-model" : undefined}>
+            <v.Diagram />
+            <div className="model-copy">
+              {i === 2 && <span className="model-label">Rivalt’s approach</span>}
+              <h3>{v.title}</h3>
+              <p>{v.body}</p>
+            </div>
+          </article>
+        </React.Fragment>
       ))}
     </div>
   );
