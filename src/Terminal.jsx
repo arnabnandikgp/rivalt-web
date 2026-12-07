@@ -1,6 +1,15 @@
 import React, { useMemo, useState } from "react";
-import { ChevronDown, Layers3, ChartCandlestick } from "lucide-react";
-import { assets, usd, compact, makeBook, utc } from "./market.js";
+import {
+  ChevronDown,
+  Layers3,
+  Crosshair,
+  ChartColumn,
+  ZoomIn,
+  ZoomOut,
+  Maximize,
+  Minimize,
+} from "lucide-react";
+import { assets, usd, compact, makeBook, groupBars, utc } from "./market.js";
 import { Brand, Coin } from "./shared.jsx";
 import { CandleChart } from "./Chart.jsx";
 import { Wallet } from "./Wallet.jsx";
@@ -8,6 +17,7 @@ import { Wallet } from "./Wallet.jsx";
 import { OrderBook } from "./OrderBook.jsx";
 import { OrderTicket } from "./OrderTicket.jsx";
 import { Positions } from "./Positions.jsx";
+import "./terminal-layout.css";
 
 function Stat({ label, children, tone }) {
   return (
@@ -22,10 +32,30 @@ export function Terminal({ markets }) {
   const [symbol, setSymbol] = useState(
     Object.hasOwn(assets, query) ? query : "BTC",
   );
-  const [minutes, setMinutes] = useState(15),
-    [depth, setDepth] = useState(false);
+  const [minutes, setMinutes] = useState(5),
+    [depth, setDepth] = useState(
+      () => matchMedia("(min-width: 1050px)").matches,
+    );
+  const [count, setCount] = useState(144);
+  const [volume, setVolume] = useState(true);
+  const [crosshair, setCrosshair] = useState(true);
+  const [expanded, setExpanded] = useState(false);
+  React.useEffect(() => {
+    if (!expanded) return;
+    const close = (e) => {
+      if (e.key === "Escape") setExpanded(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [expanded]);
   const { point, series, source } = markets[symbol],
     mid = series.at(-1).close;
+  const availableBars = useMemo(
+    () => groupBars(series, minutes).length,
+    [series, minutes],
+  );
+  const visibleBars = Math.min(availableBars, count);
+  const minimumBars = Math.min(availableBars, 12);
   const book = useMemo(() => makeBook(symbol, mid), [symbol, mid]);
   const change = (mid / series[0].open - 1) * 100;
   const date = new Date(point.time * 1000).toISOString().slice(0, 10);
@@ -47,7 +77,7 @@ export function Terminal({ markets }) {
           <Wallet />
         </div>
       </header>
-      <main className="desk">
+      <main className={"desk trade-grid" + (depth ? " with-depth" : "")}>
         <section className="ticker" aria-label="Market overview">
           <div className="instrument">
             <Coin symbol={symbol} />
@@ -72,13 +102,13 @@ export function Terminal({ markets }) {
               <small>{assets[symbol].name} perpetual</small>
             </div>
           </div>
-          <Stat label="Demo mid">${usd(mid)}</Stat>
+          <Stat label="Last · demo">${usd(mid)}</Stat>
           <Stat label="24h change" tone={change >= 0 ? "positive" : "negative"}>
             {change >= 0 ? "+" : ""}
             {change.toFixed(2)}%
           </Stat>
-          <Stat label="Risk mark">{usd(point.value)}</Stat>
-          <Stat label="Oracle index">{usd(point.value)}</Stat>
+          <Stat label="Mark">{usd(point.value)}</Stat>
+          <Stat label="Index">{usd(point.value)}</Stat>
           <Stat label="Funding / 8h · demo">
             {symbol === "BTC" ? "+0.0100%" : "−0.0040%"}
           </Stat>
@@ -92,53 +122,96 @@ export function Terminal({ markets }) {
             ${compact(series.reduce((v, b) => v + b.volume, 0))}
           </Stat>
         </section>
-        <div className="workspace">
-          <div className="analysis-pane">
-            <div className={"visuals" + (depth ? " show-book" : "")}>
-              <section className="chart panel">
-                <div className="chart-head">
-                  <div className="panel-title">
-                    <ChartCandlestick size={17} />
-                    <h2>Price chart</h2>
-                  </div>
-                  <div className="chart-tools">
-                    <div className="intervals">
-                      {[5, 15, 60].map((m) => (
-                        <button
-                          key={m}
-                          onClick={() => setMinutes(m)}
-                          className={minutes === m ? "active" : ""}
-                          aria-pressed={minutes === m}
-                        >
-                          {m === 60 ? "1h" : m + "m"}
-                        </button>
-                      ))}
-                    </div>
-                    <button
-                      className={"depth-toggle" + (depth ? " active" : "")}
-                      aria-pressed={depth}
-                      onClick={() => setDepth(!depth)}
-                    >
-                      <Layers3 size={14} />
-                      Depth
-                    </button>
-                  </div>
-                </div>
-                <div className="chart-caption">
-                  <span>{symbol}/USD</span>Demo market price
-                </div>
-                <CandleChart
-                  symbol={symbol}
-                  series={series}
-                  minutes={minutes}
-                />
-              </section>
-              {depth && <OrderBook book={book} symbol={symbol} mid={mid} />}
+        <section
+          className={"chart panel trade-chart" + (expanded ? " expanded" : "")}
+          aria-label="Price chart"
+        >
+          <div className="chart-head">
+            <div className="intervals">
+              {[5, 15, 60].map((m) => (
+                <button
+                  key={m}
+                  onClick={() => setMinutes(m)}
+                  className={minutes === m ? "active" : ""}
+                  aria-pressed={minutes === m}
+                >
+                  {m === 60 ? "1h" : m + "m"}
+                </button>
+              ))}
             </div>
-            <Positions markets={markets} />
+            <div className="chart-tools">
+              <span className="chart-source">Demo price</span>
+              <button
+                className={"depth-toggle" + (depth ? " active" : "")}
+                aria-pressed={depth}
+                onClick={() => setDepth(!depth)}
+              >
+                <Layers3 size={14} />
+                Depth
+              </button>
+              <button
+                className="chart-icon"
+                aria-label={expanded ? "Restore chart" : "Expand chart"}
+                onClick={() => setExpanded(!expanded)}
+              >
+                {expanded ? <Minimize size={16} /> : <Maximize size={16} />}
+              </button>
+            </div>
           </div>
-          <OrderTicket key={symbol} symbol={symbol} book={book} mid={mid} />
-        </div>
+          <div className="plot-layout">
+            <div className="plot-rail" role="group" aria-label="Chart tools">
+              <button
+                aria-label="Crosshair"
+                aria-pressed={crosshair}
+                onClick={() => setCrosshair(!crosshair)}
+              >
+                <Crosshair />
+              </button>
+              <button
+                aria-label="Volume bars"
+                aria-pressed={volume}
+                onClick={() => setVolume(!volume)}
+              >
+                <ChartColumn />
+              </button>
+              <button
+                aria-label="Zoom in"
+                disabled={visibleBars <= minimumBars}
+                onClick={() =>
+                  setCount(Math.max(minimumBars, Math.floor(visibleBars / 2)))
+                }
+              >
+                <ZoomIn />
+              </button>
+              <button
+                aria-label="Zoom out"
+                disabled={visibleBars >= availableBars}
+                onClick={() =>
+                  setCount(Math.min(availableBars, visibleBars * 2))
+                }
+              >
+                <ZoomOut />
+              </button>
+            </div>
+            <div className="plot-surface">
+              <CandleChart
+                symbol={symbol}
+                series={series}
+                minutes={minutes}
+                count={count}
+                volume={volume}
+                crosshair={crosshair}
+              />
+            </div>
+          </div>
+          <div className="plot-foot">
+            <span>{symbol}/USD · Simulated candles</span>
+            <span>UTC · Auto scale</span>
+          </div>
+        </section>
+        {depth && <OrderBook book={book} symbol={symbol} mid={mid} />}
+        <Positions markets={markets} />
+        <OrderTicket key={symbol} symbol={symbol} book={book} mid={mid} />
         <div className="feed-status" role="status">
           <span>
             <i

@@ -54,12 +54,19 @@ export function Spark({ series }) {
   return <canvas ref={ref} className="spark" aria-hidden="true" />;
 }
 
-export function CandleChart({ series, minutes, symbol }) {
+export function CandleChart({
+  series,
+  minutes,
+  symbol,
+  count,
+  volume,
+  crosshair,
+}) {
   const [cursor, setCursor] = useState(null);
-  const bars = groupBars(series, minutes).slice(-72);
+  const bars = groupBars(series, minutes).slice(-count);
   const current = bars.at(-1);
   const selected =
-    cursor === null
+    !crosshair || cursor === null
       ? current
       : bars[Math.min(bars.length - 1, Math.floor(cursor * bars.length))];
   const ref = useCanvas(
@@ -111,8 +118,8 @@ export function CandleChart({ series, minutes, symbol }) {
           Math.max(1, Math.abs(y(b.open) - y(b.close))),
         );
         ctx.globalAlpha = 0.35;
-        const vol = (b.volume / maxVolume) * 23;
-        ctx.fillRect(x - bw / 2, bottom - vol, bw, vol);
+        const vol = (b.volume / maxVolume) * (bottom - top) * 0.14;
+        if (volume) ctx.fillRect(x - bw / 2, bottom - vol, bw, vol);
         ctx.globalAlpha = 1;
       });
       const lastY = y(current.close);
@@ -123,7 +130,7 @@ export function CandleChart({ series, minutes, symbol }) {
       ctx.fillRect(right, lastY - 9, 70, 18);
       ctx.fillStyle = token("--r-ink");
       ctx.fillText(usd(current.close), right + 3, lastY + 3);
-      if (cursor !== null) {
+      if (crosshair && cursor !== null) {
         const x =
           left +
           (Math.min(bars.length - 1, Math.floor(cursor * bars.length)) + 0.5) *
@@ -133,7 +140,7 @@ export function CandleChart({ series, minutes, symbol }) {
         ctx.setLineDash([]);
       }
     },
-    [series, minutes, cursor],
+    [series, minutes, cursor, count, volume, crosshair],
   );
   return (
     <>
@@ -153,6 +160,7 @@ export function CandleChart({ series, minutes, symbol }) {
           symbol + " demo candlesticks. Latest close $" + usd(current.close)
         }
         onPointerMove={(e) => {
+          if (!crosshair) return;
           const rect = e.currentTarget.getBoundingClientRect();
           setCursor(
             Math.max(

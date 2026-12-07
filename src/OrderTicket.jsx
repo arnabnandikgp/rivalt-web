@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { ArrowUpRight, Check, Info, GitMerge } from "lucide-react";
-import { assets, usd, preview } from "./market.js";
+import { ArrowUpRight, Check, Info } from "lucide-react";
+import { assets, usd, preview, maxOrderLots } from "./market.js";
 import { Modal } from "./shared.jsx";
 
 export function OrderTicket({ symbol, book, mid }) {
@@ -9,13 +9,20 @@ export function OrderTicket({ symbol, book, mid }) {
   const [review, setReview] = useState(null);
   const result = preview(symbol, side, size, book, mid);
   const ok = !result.error;
+  const { step, decimals } = assets[symbol];
+  const maxLots = maxOrderLots(book[side]);
+  const lots = Math.round(Number(size) / step);
+  const setLots = (amount) => setSize((amount * step).toFixed(decimals));
   return (
     <section className="ticket panel">
       <div className="panel-title">
-        <GitMerge size={16} />
         <h2>Order intent</h2>
       </div>
       <div className="ticket-body">
+        <div className="order-type">
+          <strong>Market</strong>
+          <span>Fill or kill</span>
+        </div>
         <div className="side-pick">
           {["buy", "sell"].map((s) => (
             <button
@@ -28,56 +35,44 @@ export function OrderTicket({ symbol, book, mid }) {
             </button>
           ))}
         </div>
-        <div className="order-type">
-          Market <span>Fill or kill</span>
+        <div className="ticket-capacity">
+          <span>Routable depth</span>
+          <b>
+            {(maxLots * step).toFixed(decimals)} {symbol}
+          </b>
         </div>
-        <label className="field-label" htmlFor="size">
-          Order size
-        </label>
-        <div className="size-input">
-          <input
-            id="size"
-            autoComplete="off"
-            inputMode="decimal"
-            value={size}
-            aria-invalid={!ok}
-            aria-describedby={ok ? undefined : "size-error"}
-            onChange={(e) => setSize(e.target.value)}
-          />
-          <b>{symbol}</b>
+        <div className="quantity-box">
+          <label className="field-label" htmlFor="size">
+            Order size
+          </label>
+          <div className="size-input">
+            <b>{symbol}</b>
+            <input
+              id="size"
+              autoComplete="off"
+              inputMode="decimal"
+              value={size}
+              aria-invalid={!ok}
+              aria-describedby={ok ? undefined : "size-error"}
+              onChange={(e) => setSize(e.target.value)}
+            />
+          </div>
+          <div className="size-value">{ok ? "$" + usd(result.value) : "—"}</div>
+          <div className="size-controls">
+            <input
+              aria-label="Order size in lots"
+              type="range"
+              min="0"
+              max={maxLots}
+              value={
+                Number.isFinite(lots) ? Math.max(0, Math.min(maxLots, lots)) : 0
+              }
+              aria-valuetext={size + " " + symbol}
+              onChange={(e) => setLots(Number(e.target.value))}
+            />
+            <button onClick={() => setLots(maxLots)}>Max</button>
+          </div>
         </div>
-        <div className="presets">
-          {(symbol === "BTC"
-            ? ["0.1", "0.5", "1", "3"]
-            : ["1", "5", "10", "30"]
-          ).map((q) => (
-            <button
-              key={q}
-              className={size === q ? "chosen" : ""}
-              onClick={() => setSize(q)}
-            >
-              {q}
-            </button>
-          ))}
-        </div>
-        <dl className="summary">
-          <div>
-            <dt>Est. fill price</dt>
-            <dd>{ok ? "$" + usd(result.average) : "—"}</dd>
-          </div>
-          <div>
-            <dt>Price impact</dt>
-            <dd>{ok ? result.impact.toFixed(3) + "%" : "—"}</dd>
-          </div>
-          <div>
-            <dt>Taker fee · 2 bps</dt>
-            <dd>{ok ? "$" + usd(result.fee) : "—"}</dd>
-          </div>
-          <div>
-            <dt>Order value</dt>
-            <dd>{ok ? "$" + usd(result.value) : "—"}</dd>
-          </div>
-        </dl>
         {ok ? (
           <div className="route">
             <div className="field-label">Maker allocation</div>
@@ -112,6 +107,24 @@ export function OrderTicket({ symbol, book, mid }) {
         >
           Preview order <ArrowUpRight size={16} />
         </button>
+        <dl className="summary">
+          <div>
+            <dt>Est. fill price</dt>
+            <dd>{ok ? "$" + usd(result.average) : "—"}</dd>
+          </div>
+          <div>
+            <dt>Price impact</dt>
+            <dd>{ok ? result.impact.toFixed(3) + "%" : "—"}</dd>
+          </div>
+          <div>
+            <dt>Taker fee · 2 bps</dt>
+            <dd>{ok ? "$" + usd(result.fee) : "—"}</dd>
+          </div>
+          <div>
+            <dt>Order value</dt>
+            <dd>{ok ? "$" + usd(result.value) : "—"}</dd>
+          </div>
+        </dl>
         <div className="ticket-note">
           <Info size={13} />
           Simulation only · No funds required

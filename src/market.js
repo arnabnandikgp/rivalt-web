@@ -144,6 +144,25 @@ export function ladder(levels) {
   }
   return rows;
 }
+function makerPairs(levels) {
+  return makers.flatMap((maker, index) =>
+    makers
+      .slice(index + 1)
+      .map((other) =>
+        levels.filter(
+          (level) => level.maker === maker || level.maker === other,
+        ),
+      ),
+  );
+}
+export function maxOrderLots(levels) {
+  return Math.max(
+    0,
+    ...makerPairs(levels).map((pair) =>
+      pair.reduce((sum, level) => sum + level.lots, 0),
+    ),
+  );
+}
 export function preview(symbol, side, input, book, mid) {
   const { step, decimals } = assets[symbol];
   const quantity = Number(input);
@@ -159,45 +178,35 @@ export function preview(symbol, side, input, book, mid) {
         "Enter a positive size in increments of " + step + " " + symbol + ".",
     };
   const levels = book[side];
-  let best,
-    capacity = 0;
-  for (let a = 0; a < makers.length; a++) {
-    for (let b = a + 1; b < makers.length; b++) {
-      const available = levels.filter(
-        (level) => level.maker === makers[a] || level.maker === makers[b],
-      );
-      capacity = Math.max(
-        capacity,
-        available.reduce((sum, level) => sum + level.lots, 0),
-      );
-      let left = lots,
-        cost = 0;
-      const legs = new Map();
-      for (const level of available) {
-        const take = Math.min(level.lots, left);
-        cost += take * level.cents;
-        legs.set(level.maker, (legs.get(level.maker) || 0) + take);
-        left -= take;
-        if (left === 0) break;
-      }
-      if (
-        !left &&
-        (!best || (side === "buy" ? cost < best.cost : cost > best.cost))
-      )
-        best = {
-          cost,
-          legs: [...legs].map(([maker, size]) => ({
-            maker,
-            quantity: size * step,
-          })),
-        };
+  let best;
+  for (const available of makerPairs(levels)) {
+    let left = lots,
+      cost = 0;
+    const legs = new Map();
+    for (const level of available) {
+      const take = Math.min(level.lots, left);
+      cost += take * level.cents;
+      legs.set(level.maker, (legs.get(level.maker) || 0) + take);
+      left -= take;
+      if (left === 0) break;
     }
+    if (
+      !left &&
+      (!best || (side === "buy" ? cost < best.cost : cost > best.cost))
+    )
+      best = {
+        cost,
+        legs: [...legs].map(([maker, size]) => ({
+          maker,
+          quantity: size * step,
+        })),
+      };
   }
   if (!best)
     return {
       error:
         "Maximum two-maker size is " +
-        (capacity * step).toFixed(decimals) +
+        (maxOrderLots(levels) * step).toFixed(decimals) +
         " " +
         symbol +
         ".",

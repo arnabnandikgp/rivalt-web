@@ -118,23 +118,36 @@ try {
   await page.getByRole("heading", { name: "Order intent" }).waitFor();
   await page.getByRole("button", { name: "Switch to light mode" }).click();
   const depth = page.getByRole("button", { name: "Depth", exact: true });
-  assert.equal(await depth.getAttribute("aria-pressed"), "false");
+  assert.equal(await depth.getAttribute("aria-pressed"), "true");
+  await depth.click();
+  assert.equal(await page.getByRole("heading", { name: "Maker depth" }).count(), 0);
   await depth.click();
   await page.getByRole("heading", { name: "Maker depth" }).waitFor();
-  await page.getByLabel("Order size").fill("0.5");
+  await page.getByRole("button", {name:"Change depth units"}).click();
+  await page.getByRole("button", {name:"Max",exact:true}).click();
+  assert.equal(await page.getByRole("button", {name:"Preview order"}).isEnabled(), true);
+  await page.getByRole("button",{name:"Expand chart"}).click();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button",{name:"Expand chart"}).waitFor();
+  await page.getByLabel("Order size", {exact:true}).fill("0.5");
   await page.getByRole("button", { name: "Preview order" }).click();
   const dialog = page.getByRole("dialog");
   assert.match(await dialog.textContent(), /Kestrel/);
   assert.match(await dialog.textContent(), /Meridian/);
   await page.keyboard.press("Escape");
-  await page.getByLabel("Order size").fill("4.5");
+  await page.getByLabel("Order size", {exact:true}).fill("4.5");
   assert.equal(
     await page.getByRole("button", { name: "Preview order" }).isDisabled(),
     true,
   );
   await page.getByRole("button", { name: "Sell / Short" }).click();
-  await page.getByLabel("Order size").fill("0.5");
+  await page.getByLabel("Order size", {exact:true}).fill("0.5");
   await page.getByRole("button", { name: "1h", exact: true }).click();
+  const zoomOut = page.getByRole("button", { name: "Zoom out" });
+  assert.equal(await zoomOut.isDisabled(), true);
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  assert.equal(await zoomOut.isEnabled(), true);
+  await zoomOut.click();
   await page.getByRole("button", { name: "Position history" }).click();
   await page
     .getByRole("columnheader", { name: "Realized P&L", exact: true })
