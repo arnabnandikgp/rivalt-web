@@ -2,9 +2,10 @@
 :root {
   --r-paper: #f6f4eb;
   --r-ink: #18231f;
-  --r-signal: #f15b35;
-  --r-signal-light: #ff805b;
-  --r-rust: #9a321b;
+  --r-signal: #117c66;
+  --r-signal-light: #66c6ac;
+  --r-jade-deep: #0b6653;
+  --r-rust: var(--r-jade-deep);
   --r-sage: #dce4d6;
   --r-muted-light: #526158;
   --r-rule-light: #c4cbc0;
