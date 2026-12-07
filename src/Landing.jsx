@@ -122,7 +122,7 @@ export function Landing() {
           <div className="hero-scene landing-wrap">
             <div className="hero-message">
               <p className="hero-category"><i aria-hidden="true" />Perpetuals on Solana</p>
-              <h1 id="intro-title">Many makers.<br /><em>One market.</em></h1>
+              <h1 id="intro-title">Many makers.<br /><em>One venue.</em></h1>
               <p className="hero-lead">
                 Independent makers compete for your trade. Rivalt reads their
                 quotes on-chain and clears the winning split in one transaction.
@@ -244,6 +244,10 @@ export function Landing() {
                 fills post fees to separate counters where possible. Spending
                 those fees reconciles every counter for that market in the same
                 transaction.
+              </p>
+              <p>
+                Rivalt puts the Solana Virtual Machine (SVM) to work for perp
+                traders by letting independent fills settle side by side.
               </p>
             </div>
             <ParallelClearing />

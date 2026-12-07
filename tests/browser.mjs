@@ -16,7 +16,7 @@ try {
   await page.goto(origin);
   assert.match(
     await page.getByRole("heading", { level: 1 }).textContent(),
-    /Many makers\.\s*One market\./,
+    /Many makers\.\s*One venue\./,
   );
   await page.evaluate(() => document.fonts.ready);
   if (process.env.SCREEN_DIR)
