@@ -301,9 +301,6 @@ export function Landing() {
       </main>
       <footer className="landing-wrap landing-footer">
         <Brand tone="ink" />
-        <a href="/brand/kit.html">
-          Brand kit <ArrowUpRight size={14} />
-        </a>
         <a href="#overview">Back to top ↑</a>
       </footer>
     </div>

@@ -18,7 +18,7 @@ function installPrices(server) {
 export default defineConfig({
   build: {
     rollupOptions: {
-      input: ["index.html", "brand/kit.html", "brand/convergence.html"],
+      input: ["index.html", "brand/convergence.html"],
     },
   },
   plugins: [

@@ -4,7 +4,7 @@ The symbol is **Forum**. Three curved arms meet at an open ring, representing in
 
 ## Assets
 
-The [brand sheet](brand/kit.html) is available at `/brand/kit.html` on the running site. It links to standalone vectors and a square PNG. The horizontal lockups use outlined lettering and render independently of installed fonts.
+The horizontal lockups use outlined lettering and render independently of installed fonts.
 
 | Use | Asset | Placement |
 |---|---|---|
