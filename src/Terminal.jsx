@@ -83,7 +83,6 @@ export function Terminal({ markets }) {
           </button>
         </div>
         <div className="wallet-group">
-          <rivalt-theme></rivalt-theme>
           <Wallet />
         </div>
       </header>

@@ -104,7 +104,8 @@ try {
   assert.equal(await page.getByRole("link", { name: "Brand kit" }).count(), 0);
   await page.getByRole("link", { name: "Explore terminal" }).click();
   await page.getByRole("heading", { name: "Order intent" }).waitFor();
-  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  assert.equal(await page.getByRole("button", { name: /switch to .* mode/i }).count(), 0);
   assert.ok(await page.getByRole("button", { name: "Portfolio" }).isDisabled());
   const market = page.getByLabel("Market", { exact: true });
   assert.deepEqual(await market.locator("option").allTextContents(), ["BTC", "ETH"]);
