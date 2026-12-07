@@ -113,7 +113,7 @@ export function Landing() {
                 Perpetuals on Solana
               </p>
               <h1 id="intro-title">
-                Many makers.
+                <span>Many makers.</span>
                 <br />
                 <em>One venue.</em>
               </h1>

@@ -85,8 +85,9 @@
 .hero-message {
   position: relative;
   z-index: 1;
-  width: min(100%, 700px);
+  width: min(100%, 820px);
   margin-inline: auto;
+  container-type: inline-size;
 }
 .hero-category {
   display: inline-flex;
@@ -104,10 +105,13 @@
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--r-signal) 13%, transparent);
 }
 .hero-message h1 {
-  font-size: clamp(68px, 8.1vw, 125px);
+  font-size: min(clamp(68px, 8.1vw, 125px), 16cqi);
   font-weight: 570;
   letter-spacing: -0.067em;
   line-height: 0.92;
+}
+.hero-message h1 > :is(span, em) {
+  white-space: nowrap;
 }
 .hero-message h1 em {
   color: var(--r-rust);
@@ -219,7 +223,7 @@
     padding: 50px 18px 54px;
   }
   .hero-message h1 {
-    font-size: clamp(58px, 12vw, 80px);
+    font-size: min(clamp(58px, 12vw, 80px), 16cqi);
   }
   .hero-category {
     margin-bottom: 17px;
