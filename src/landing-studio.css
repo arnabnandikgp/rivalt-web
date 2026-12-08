@@ -173,8 +173,8 @@
 .model-copy .model-label {
   display: inline-block;
   margin-bottom: 6px;
-  color: #27180f;
-  background: #ffe9da;
+  color: var(--r-signal-ink);
+  background: #e9edff;
   padding: 6px 9px;
   border-radius: 30px;
   font-size: 10px;
@@ -244,7 +244,7 @@
   border-color: transparent;
 }
 .landing .demo-copy .primary-link:hover {
-  background: #ffac8b;
+  background: #c4cdff;
 }
 .landing .demo-markets {
   overflow: hidden;

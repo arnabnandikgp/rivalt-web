@@ -1,6 +1,6 @@
 # Rivalt identity
 
-The symbol is the **Concept B convergence mark**. Its branches represent independent makers quoting into one clearing venue. Signal orange (`#F15B35`) is the primary mark color on both Paper and Ink. Pair the symbol with the Rivalt wordmark for introductions and use it alone for app icons and avatars.
+The symbol is the **Concept B convergence mark**. Its branches represent independent makers quoting into one clearing venue. Periwinkle (`#899AFF`) is the primary mark color on both Paper and Ink. Pair the symbol with the Rivalt wordmark for introductions and use it alone for app icons and avatars.
 
 ## Assets
 
@@ -22,10 +22,10 @@ Earlier sketches and color studies are available in the [design archive](brand/c
 |---|---|---|
 | Ink | #18231F | Wordmark, primary text and dark surfaces |
 | Paper | #F6F4EB | Editorial background and text on Ink |
-| Signal | #F15B35 | Symbol, route strands and graphic emphasis |
+| Periwinkle | #899AFF | Symbol, route strands and graphic emphasis |
 | Sage | #DCE4D6 | Supporting surfaces and secondary strands |
 
-Use Rust for small accent text on Paper and Signal Light for interactions on Ink. Market gains and losses use their own green and red tokens. Pair color with signs, names or quantities whenever it carries financial meaning.
+Use deep periwinkle (`#4254A8`) for small accent text on Paper and pale periwinkle (`#A8B4FF`) for interactions on Ink. Market gains and losses use their own green and red tokens. Maker allocation markers have their own colors. Pair color with signs, names or quantities whenever it carries financial meaning.
 
 Set display and body copy in DM Sans and prices, quantities and technical labels in IBM Plex Mono. Use one headline, one short explanation and one primary action in the hero. Explain execution and risk through observable mechanics. Scope performance figures to the workload and runtime that produced them. Name simulated market data where visitors encounter it.
 

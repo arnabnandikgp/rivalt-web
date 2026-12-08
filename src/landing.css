@@ -641,7 +641,7 @@
   --r-muted-light: #bac6bd;
   --r-rule-light: #44554b;
   --r-sage: #26372e;
-  --r-rust: #ff946e;
+  --r-rust: var(--r-signal);
   --accent-text: var(--r-rust);
   color-scheme: dark;
 }
@@ -650,8 +650,8 @@
   --r-ink: #18231f;
   --r-sage: #dce4d6;
 }
-[data-theme="dark"] .landing .primary-link:hover {
-  color: #f6f4eb;
+[data-theme="dark"] .landing :is(.primary-link, .nav-demo):hover {
+  color: #191713;
 }
 [data-theme="dark"] .landing .brand img {
   content: url("/brand/lockup-paper.svg");
