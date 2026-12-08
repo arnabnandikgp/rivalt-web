@@ -12,7 +12,6 @@ import { MarketStructures } from "./architecture/MarketStructures.jsx";
 import "./landing.css";
 import "./landing-studio.css";
 
-const docs = "https://github.com/arnabnandikgp/rivalt/blob/8b677c92";
 const links = [
   ["Structure", "architecture"],
   ["Liquidity", "makers"],
@@ -291,33 +290,22 @@ export function Landing() {
             </div>
           </dl>
         </section>
-        <section className="demo-section" id="markets">
+        <section
+          className="demo-section"
+          id="markets"
+          aria-labelledby="markets-title"
+        >
           <div className="landing-wrap">
             <div className="demo-copy">
               <div>
-                <p className="kicker">Development status</p>
-                <h2>Explore Rivalt.</h2>
+                <h2 id="markets-title">Explore Rivalt.</h2>
               </div>
               <div>
                 <p>
-                  The R01–R03 work on routing, maker interfaces and parallel
-                  clearing is complete and merged. Funded, stateful Open
-                  Liquidity prototypes demonstrated two independent pools
-                  competing with professional liquidity, including LP exits and
-                  redemptions. Production pool integration is pending.
+                  Preview a BTC or ETH perpetual order and see how one trade
+                  can draw liquidity from multiple providers. The terminal uses
+                  simulated liquidity.
                 </p>
-                <p>
-                  The browser terminal uses simulated liquidity. Preview a BTC
-                  or ETH order and see how it splits across providers.
-                </p>
-                <div className="reading-links">
-                  <a href={docs + "/docs/unified-execution.md"}>
-                    Execution architecture <ArrowUpRight size={14} />
-                  </a>
-                  <a href={docs + "/research/open-liquidity/IMPLEMENTATION.md"}>
-                    Open Liquidity research <ArrowUpRight size={14} />
-                  </a>
-                </div>
                 <div className="hero-actions">
                   <a className="primary-link" href="/app">
                     Explore terminal <ArrowUpRight size={16} />

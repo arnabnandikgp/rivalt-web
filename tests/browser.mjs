@@ -40,8 +40,9 @@ try {
     await page.locator(`.demo-markets .coin[src="/markets/${asset}.svg"]`).evaluate(image => image.decode());
   }
   assert.equal(await page.locator("main > section").count(), 8);
-  await page.getByRole("link", {name:"Open Liquidity research"}).waitFor();
-  await page.getByRole("link", {name:"Execution architecture"}).waitFor();
+  const markets = page.getByRole("region", { name: "Explore Rivalt." });
+  assert.match(await markets.innerText(), /The terminal uses simulated liquidity/);
+  assert.equal(await markets.locator('a[href^="https://"]').count(), 0);
   const maker = page.locator("#makers");
   const atlas = maker.getByRole("figure", { name: "Open Liquidity architecture" });
   for (const name of ["Professional market makers", "Community liquidity pools", "Strategy vaults"]) {
@@ -102,7 +103,7 @@ try {
   assert.equal(await risk.first().locator(".risk-cursor").evaluate(el=>getComputedStyle(el).transitionDuration),"0s");
   assert.equal(await page.locator("#architecture .market-diagram").count(),3);
   assert.equal(await page.getByRole("link", { name: "Brand kit" }).count(), 0);
-  await page.getByRole("link", { name: "Explore terminal" }).click();
+  await markets.getByRole("link", { name: "Explore terminal" }).click();
   await page.getByRole("heading", { name: "Order intent" }).waitFor();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   assert.equal(await page.getByRole("button", { name: /switch to .* mode/i }).count(), 0);
