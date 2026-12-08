@@ -232,8 +232,8 @@
 .terminal .book-cols,
 .terminal .depth-row {
   padding-inline: 8px;
-  grid-template-columns: 1fr 0.83fr 1fr;
-  font: 400 12px var(--body);
+  grid-template-columns: 1.25fr 1fr 1fr 1fr;
+  font: 400 11px var(--body);
 }
 .terminal .book-cols {
   margin: 2px 0 6px;
@@ -241,6 +241,17 @@
 .terminal .depth-row {
   flex: 1;
   min-height: 17px;
+}
+.terminal .depth-fill {
+  color: var(--muted);
+}
+.terminal .depth-row[data-filled] {
+  background: color-mix(in srgb, var(--orange) 12%, var(--panel));
+  box-shadow: inset 2px 0 var(--orange);
+}
+.terminal .depth-row[data-filled] .depth-fill {
+  color: var(--orange);
+  font-weight: 650;
 }
 .terminal .depth-row i {
   left: 0;

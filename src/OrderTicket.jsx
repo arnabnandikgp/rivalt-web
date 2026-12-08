@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Check, ChevronDown, Info } from "lucide-react";
-import { assets, usd, preview, maxOrderLots } from "./market.js";
+import { assets, usd } from "./market.js";
 import { Modal } from "./shared.jsx";
 
 const marginModes = {
@@ -10,18 +10,18 @@ const marginModes = {
 
 export function OrderTicket({
   symbol,
-  book,
-  mid,
+  side,
+  size,
+  setSide,
+  setSize,
+  result,
+  maxLots,
   marginMode,
   onMarginModeChange,
 }) {
-  const [side, setSide] = useState("buy"),
-    [size, setSize] = useState(symbol === "BTC" ? "0.5" : "15");
   const [review, setReview] = useState(null);
-  const result = preview(symbol, side, size, book, mid);
   const ok = !result.error;
   const { step, decimals } = assets[symbol];
-  const maxLots = maxOrderLots(book[side]);
   const lots = Math.round(Number(size) / step);
   const setLots = (amount) => setSize((amount * step).toFixed(decimals));
   return (

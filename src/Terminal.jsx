@@ -9,7 +9,16 @@ import {
   Maximize,
   Minimize,
 } from "lucide-react";
-import { assets, usd, compact, makeBook, groupBars, utc } from "./market.js";
+import {
+  assets,
+  usd,
+  compact,
+  makeBook,
+  groupBars,
+  maxOrderLots,
+  preview,
+  utc,
+} from "./market.js";
 import { Brand, Coin } from "./shared.jsx";
 import { CandleChart } from "./Chart.jsx";
 import { Wallet } from "./Wallet.jsx";
@@ -32,6 +41,8 @@ export function Terminal({ markets }) {
   const [symbol, setSymbol] = useState(
     Object.hasOwn(assets, query) ? query : "BTC",
   );
+  const [side, setSide] = useState("buy");
+  const [size, setSize] = useState(() => assets[symbol].demoSize);
   const [minutes, setMinutes] = useState(5);
   const [depth, setDepth] = useState(false);
   const [quoteTick, setQuoteTick] = useState(0);
@@ -66,10 +77,13 @@ export function Terminal({ markets }) {
     () => makeBook(symbol, mid, quoteTick),
     [symbol, mid, quoteTick],
   );
+  const quote = preview(symbol, side, size, book, mid);
   const change = (mid / series[0].open - 1) * 100;
   const date = new Date(point.time * 1000).toISOString().slice(0, 10);
   function changeMarket(s) {
     setSymbol(s);
+    setSide("buy");
+    setSize(assets[s].demoSize);
     history.replaceState(null, "", "/app?market=" + s);
   }
   return (
@@ -226,13 +240,25 @@ export function Terminal({ markets }) {
             <span>UTC · Auto scale</span>
           </div>
         </section>
-        {depth && <OrderBook book={book} symbol={symbol} mid={mid} />}
+        {depth && (
+          <OrderBook
+            book={book}
+            symbol={symbol}
+            mid={mid}
+            orderSide={side}
+            fills={quote.fills}
+          />
+        )}
         <Positions markets={markets} />
         <OrderTicket
           key={symbol}
           symbol={symbol}
-          book={book}
-          mid={mid}
+          side={side}
+          size={size}
+          setSide={setSide}
+          setSize={setSize}
+          result={quote}
+          maxLots={maxOrderLots(book[side], symbol)}
           marginMode={marginMode}
           onMarginModeChange={setMarginMode}
         />

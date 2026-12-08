@@ -3,8 +3,8 @@ export const snapshot = {
   ETH: { value: 1309.89815849, time: 1796484656 },
 };
 export const assets = {
-  BTC: { name: "Bitcoin", step: 0.001, decimals: 3, scale: 1 },
-  ETH: { name: "Ethereum", step: 0.01, decimals: 2, scale: 3 },
+  BTC: { name: "Bitcoin", step: 0.001, decimals: 3, scale: 1, demoSize: "0.5" },
+  ETH: { name: "Ethereum", step: 0.01, decimals: 2, scale: 3, demoSize: "15" },
 };
 export const makers = ["Kestrel", "Meridian", "Orbit"];
 export const usd = (n, digits = 2) =>
@@ -162,7 +162,10 @@ function makerPairs(levels) {
       ),
   );
 }
-export function maxOrderLots(levels) {
+export function maxOrderLots(levels, symbol) {
+  if (symbol === "BTC") {
+    return levels.reduce((sum, level) => sum + level.lots, 0);
+  }
   return Math.max(
     0,
     ...makerPairs(levels).map((pair) =>
@@ -185,24 +188,34 @@ export function preview(symbol, side, input, book, mid) {
         "Enter a positive size in increments of " + step + " " + symbol + ".",
     };
   const levels = book[side];
+  // The browser demo showcases a three-maker route for BTC orders above 1 BTC.
+  const useAllMakers = symbol === "BTC" && lots > 1 / step;
   let best;
-  for (const available of makerPairs(levels)) {
+  for (const available of useAllMakers ? [levels] : makerPairs(levels)) {
     let left = lots,
       cost = 0;
     const legs = new Map();
+    const fills = [];
+    const remainingMakers = new Set(useAllMakers ? makers : []);
     for (const level of available) {
-      const take = Math.min(level.lots, left);
+      // Leave one lot for each maker whose best level is still ahead.
+      remainingMakers.delete(level.maker);
+      const take = Math.min(level.lots, left - remainingMakers.size);
+      if (!take) continue;
       cost += take * level.cents;
       legs.set(level.maker, (legs.get(level.maker) || 0) + take);
+      fills.push({ cents: level.cents, lots: take });
       left -= take;
       if (left === 0) break;
     }
     if (
       !left &&
+      remainingMakers.size === 0 &&
       (!best || (side === "buy" ? cost < best.cost : cost > best.cost))
     )
       best = {
         cost,
+        fills,
         legs: [...legs].map(([maker, size]) => ({
           maker,
           quantity: size * step,
@@ -212,8 +225,8 @@ export function preview(symbol, side, input, book, mid) {
   if (!best)
     return {
       error:
-        "Maximum two-maker size is " +
-        (maxOrderLots(levels) * step).toFixed(decimals) +
+        "Maximum demo size is " +
+        (maxOrderLots(levels, symbol) * step).toFixed(decimals) +
         " " +
         symbol +
         ".",
@@ -226,6 +239,7 @@ export function preview(symbol, side, input, book, mid) {
     value,
     fee: value * 0.0002,
     legs: best.legs,
+    fills: ladder(best.fills),
     impact: ((side === "buy" ? average - mid : mid - average) / mid) * 100,
   };
 }

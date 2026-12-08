@@ -28,12 +28,40 @@ test("a small order uses one maker and a larger order earns the cheaper split", 
   const sell = preview("BTC", "sell", "0.5", book, mid);
   assert.equal(sell.average, 2 * mid - split.average);
 });
-test("three published books can show greater depth than one atomic route", () => {
+test("BTC previews use three makers above one BTC and show the chosen price levels", () => {
+  const atThreshold = preview("BTC", "buy", "1.0", book, mid);
+  assert.deepEqual(atThreshold.fills, [
+    { cents: 5000350, lots: 240, cumulative: 240 },
+    { cents: 5000700, lots: 520, cumulative: 760 },
+    { cents: 5001900, lots: 240, cumulative: 1000 },
+  ]);
+
+  const aboveThreshold = preview("BTC", "buy", "1.001", book, mid);
+  assert.deepEqual(aboveThreshold.fills, [
+    { cents: 5000350, lots: 240, cumulative: 240 },
+    { cents: 5000700, lots: 520, cumulative: 760 },
+    { cents: 5001000, lots: 241, cumulative: 1001 },
+  ]);
+  assert.equal(aboveThreshold.legs.length, 3);
+  assert.equal(preview("BTC", "buy", "5.2", book, mid).legs.length, 3);
+  assert.match(preview("BTC", "buy", "5.201", book, mid).error, /5.200 BTC/);
+});
+test("three-maker BTC preview leaves a lot for the third maker when cheaper depth could fill", () => {
+  const buy = [
+    { maker: "Kestrel", cents: 5000100, lots: 700 },
+    { maker: "Meridian", cents: 5000200, lots: 500 },
+    { maker: "Orbit", cents: 5000300, lots: 10 },
+  ];
+  const result = preview("BTC", "buy", "1.001", { buy }, mid);
+  assert.deepEqual(result.fills.map(({ lots }) => lots), [700, 300, 1]);
+});
+test("ETH published depth can exceed one two-maker route", () => {
+  const ethBook = makeBook("ETH", 1500);
   for (const side of ["buy", "sell"]) {
-    const rows = ladder(book[side]);
-    assert.equal(rows.at(-1).cumulative, 5200);
-    assert.match(preview("BTC", side, "4.5", book, mid).error, /3.950 BTC/);
-    assert.equal(preview("BTC", side, "3.95", book, mid).legs.length, 2);
+    const rows = ladder(ethBook[side]);
+    assert.equal(rows.at(-1).cumulative, 15600);
+    assert.match(preview("ETH", side, "120", ethBook, 1500).error, /118.50 ETH/);
+    assert.equal(preview("ETH", side, "118.50", ethBook, 1500).legs.length, 2);
   }
 });
 test("invalid sizes cannot be rounded into a larger or smaller trade", () => {
@@ -65,7 +93,7 @@ test("simulated quotes move near-mid quantities while preserving prices and capa
       );
       assert.deepEqual(updated[side].slice(6), opening[side].slice(6));
       assert.ok(updated[side].every(({ lots }) => Number.isInteger(lots) && lots > 0));
-      assert.equal(maxOrderLots(updated[side]), maxOrderLots(opening[side]));
+      assert.equal(maxOrderLots(updated[side], symbol), maxOrderLots(opening[side], symbol));
     }
   }
 });

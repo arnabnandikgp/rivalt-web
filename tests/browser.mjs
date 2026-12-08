@@ -125,6 +125,15 @@ try {
   await page.getByRole("heading", { name: "Maker depth" }).waitFor();
   assert.equal(await depth.getAttribute("aria-expanded"), "true");
   await page.getByRole("button", { name: "Change depth units" }).click();
+  const orderSize = page.getByLabel("Order size", { exact: true });
+  const highlightedAsks = page.locator(".book .ask[data-filled] .depth-fill");
+  const highlightedBids = page.locator(".book .bid[data-filled] .depth-fill");
+  const highlightedQuantity = async (rows) =>
+    (await rows.allTextContents()).reduce((sum, quantity) => sum + Number(quantity), 0);
+  await orderSize.fill("1.001");
+  assert.equal(await page.locator(".route-leg").count(), 3);
+  assert.ok(Math.abs(await highlightedQuantity(highlightedAsks) - 1.001) < 1e-9);
+  assert.equal(await highlightedBids.count(), 0);
   const bestBidSize = ".book .book-mid + .bid span:nth-of-type(2)";
   const initialSize = await page.locator(bestBidSize).textContent();
   await page.waitForFunction(
@@ -152,13 +161,17 @@ try {
   assert.match(await dialog.textContent(), /Meridian/);
   assert.match(await dialog.textContent(), /Margin mode\s*Isolated/);
   await page.keyboard.press("Escape");
-  await page.getByLabel("Order size", {exact:true}).fill("4.5");
+  await orderSize.fill("5.3");
   assert.equal(
     await page.getByRole("button", { name: "Preview order" }).isDisabled(),
     true,
   );
+  assert.equal(await highlightedAsks.count(), 0);
   await page.getByRole("button", { name: "Sell / Short" }).click();
-  await page.getByLabel("Order size", {exact:true}).fill("0.5");
+  await page.getByRole("button", { name: "Change depth units" }).click();
+  await orderSize.fill("0.5");
+  assert.equal(await highlightedAsks.count(), 0);
+  assert.ok(Math.abs(await highlightedQuantity(highlightedBids) - 0.5) < 1e-9);
   await page.getByRole("button", { name: "1h", exact: true }).click();
   const zoomOut = page.getByRole("button", { name: "Zoom out" });
   assert.equal(await zoomOut.isDisabled(), true);
