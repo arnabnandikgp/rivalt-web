@@ -61,7 +61,7 @@ export function OrderBook({ book, symbol, mid, orderSide, fills = [] }) {
           {cash ? "USD" : symbol} ⇄
         </button>
       </div>
-      <div className="book-label">Aggregated simulated quotes</div>
+      <div className="book-label">Aggregated quotes</div>
       <div className="book-cols">
         <span>Price ($)</span>
         <span>Size</span>
