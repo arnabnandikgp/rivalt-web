@@ -9,6 +9,8 @@
   --green: #77d98b;
   --red: #f46968;
   --orange: #ffa149;
+  --meridian-color: var(--r-secondary-leg);
+  --orbit-color: #c6a4ed;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -23,6 +25,17 @@
   --green: #19763f;
   --red: #b53838;
   --orange: #a74d00;
+  --meridian-color: #486b9a;
+  --orbit-color: #70489e;
+}
+.terminal .maker-swatch[data-maker="Kestrel"] {
+  background-color: var(--orange);
+}
+.terminal .maker-swatch[data-maker="Meridian"] {
+  background-color: var(--meridian-color);
+}
+.terminal .maker-swatch[data-maker="Orbit"] {
+  background-color: var(--orbit-color);
 }
 .terminal canvas {
   --r-rule-dark: var(--line);

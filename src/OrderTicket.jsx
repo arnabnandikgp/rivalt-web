@@ -123,24 +123,29 @@ export function OrderTicket({
         {ok ? (
           <div className="route">
             <div className="field-label">Maker allocation</div>
-            <div className="route-bar">
-              {result.legs.map((l, i) => (
+            <div className="route-bar" aria-hidden="true">
+              {result.legs.map((leg) => (
                 <i
-                  key={l.maker}
-                  className={"leg-" + i}
-                  style={{ width: (l.quantity / result.quantity) * 100 + "%" }}
+                  key={leg.maker}
+                  className="maker-swatch"
+                  data-maker={leg.maker}
+                  style={{ width: (leg.quantity / result.quantity) * 100 + "%" }}
                 />
               ))}
             </div>
-            {result.legs.map((l, i) => (
-              <div className="route-leg" key={l.maker}>
+            {result.legs.map((leg) => (
+              <div className="route-leg" key={leg.maker}>
                 <span>
-                  <i className={"dot leg-" + i} />
-                  {l.maker}
+                  <i
+                    className="dot maker-swatch"
+                    data-maker={leg.maker}
+                    aria-hidden="true"
+                  />
+                  {leg.maker}
                 </span>
                 <b>
-                  {l.quantity.toFixed(decimals)} {symbol} ·{" "}
-                  {((l.quantity / result.quantity) * 100).toFixed(1)}%
+                  {leg.quantity.toFixed(decimals)} {symbol} ·{" "}
+                  {((leg.quantity / result.quantity) * 100).toFixed(1)}%
                 </b>
               </div>
             ))}

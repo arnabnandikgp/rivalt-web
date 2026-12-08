@@ -100,15 +100,11 @@ button:disabled {
   display: inline-block;
   flex: none;
 }
-.orange,
-.leg-0 {
+.orange {
   background: var(--orange);
 }
 .green {
   background: var(--green);
-}
-.leg-1 {
-  background: var(--r-secondary-leg);
 }
 .terminal-nav {
   display: flex;
@@ -450,6 +446,9 @@ a.action:hover {
 .route-bar {
   display: flex;
   gap: 4px;
+}
+.route-bar .maker-swatch {
+  min-inline-size: 2px;
 }
 .side-pick button {
   flex: 1;
