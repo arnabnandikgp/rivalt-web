@@ -1,16 +1,12 @@
 .landing {
   --r-paper: #faf9f5;
-  --r-ink: #20201d;
-  --r-muted-light: #595950;
-  --r-rule-light: #d9d7ce;
-  --r-sage: #ecebe4;
 }
 [data-theme="dark"] .landing {
   --r-paper: #171715;
   --r-ink: #f7f5ee;
   --r-muted-light: #bab9b0;
   --r-rule-light: #3c3c36;
-  --r-sage: #252522;
+  --r-subtle: #252522;
 }
 .landing .site-nav {
   min-height: 66px;
@@ -195,13 +191,7 @@
   border-radius: 15px;
 }
 .landing .maker-chapter {
-  background: color-mix(in srgb, var(--r-sage) 65%, var(--r-paper));
-}
-.landing :is(.ink-section, .demo-section) {
-  --r-base: #151513;
-  --r-panel: #252522;
-  --r-rule-dark: #45453e;
-  --r-muted-dark: #c4c3ba;
+  background: color-mix(in srgb, var(--r-subtle) 65%, var(--r-paper));
 }
 .landing .outlook {
   padding-block: clamp(42px, 6vw, 82px);
@@ -382,7 +372,7 @@
   padding: clamp(18px, 2.2vw, 32px);
   border: 1px solid var(--r-rule-light);
   border-radius: 15px;
-  background: color-mix(in srgb, var(--r-sage) 22%, var(--r-paper));
+  background: color-mix(in srgb, var(--r-subtle) 22%, var(--r-paper));
 }
 .product-cards dt {
   margin-bottom: 12px;

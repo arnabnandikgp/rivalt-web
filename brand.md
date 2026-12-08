@@ -20,10 +20,11 @@ Earlier sketches and color studies are available in the [design archive](brand/c
 
 | Color | Hex | Job |
 |---|---|---|
-| Ink | #18231F | Wordmark, primary text and dark surfaces |
+| Ink | #20201D | Wordmark and primary text |
 | Paper | #F6F4EB | Editorial background and text on Ink |
 | Periwinkle | #899AFF | Symbol, route strands and graphic emphasis |
-| Sage | #DCE4D6 | Supporting surfaces and secondary strands |
+| Soft gray | #ECEBE4 | Supporting surfaces |
+| Slate blue | #ADC0DC | Secondary route strand |
 
 Use deep periwinkle (`#4254A8`) for small accent text on Paper and pale periwinkle (`#A8B4FF`) for interactions on Ink. Market gains and losses use their own green and red tokens. Maker allocation markers have their own colors. Pair color with signs, names or quantities whenever it carries financial meaning.
 

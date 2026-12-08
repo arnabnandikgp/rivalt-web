@@ -45,8 +45,13 @@
   --r-muted-dark: var(--muted);
   --r-up: var(--green);
   --r-down: var(--red);
-  --r-signal-light: var(--green);
+  --r-signal-light: var(--orange);
   --r-ink: var(--deep);
+}
+:root[data-theme="light"] .terminal canvas {
+  --r-up: var(--r-up-ink);
+  --r-down: var(--r-down-ink);
+  --r-ink: var(--panel);
 }
 .terminal .terminal-nav {
   height: 48px;

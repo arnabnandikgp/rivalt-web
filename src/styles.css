@@ -643,7 +643,7 @@ dialog {
   box-shadow: 0 24px 90px #0009;
 }
 dialog::backdrop {
-  background: #080907b8;
+  background: #08080bb8;
 }
 dialog p,
 .callout {
@@ -813,7 +813,6 @@ dialog .summary {
   width: 99px;
 }
 
-:root[data-theme="light"] { color-scheme:light; --bg:#fffdf6; --deep:var(--r-paper); --panel:#f1f3eb; --soft:#e1e7dc; --line:#bac5b9; --ink:var(--r-ink); --muted:var(--r-muted-light); --orange:var(--r-rust); --green:var(--r-up-ink); --red:var(--r-down-ink); }
+:root[data-theme="light"] { color-scheme:light; --bg:#fffdf6; --deep:var(--r-paper); --panel:#f3f1ec; --soft:var(--r-subtle); --line:var(--r-rule-light); --ink:var(--r-ink); --muted:var(--r-muted-light); --orange:var(--r-rust); --green:var(--r-up-ink); --red:var(--r-down-ink); }
 [data-theme="light"] .terminal .brand img {content:url("/brand/lockup-ink.svg");}
 [data-theme="light"] :is(.terminal,.dialog) .action {color:#fff;background:var(--r-rust);}
-[data-theme="light"] .terminal canvas {--r-rule-dark:#bac5b9;--r-muted-dark:#526158;--r-raised:#dce4d6;--r-up:#23623d;--r-down:#943e32;--r-signal-light:var(--r-rust);--r-ink:#fffdf6;}
